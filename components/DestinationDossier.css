@@ -5,7 +5,7 @@
 .destination-facts dt,.destination-related-card>p { color: var(--brass); font-size: .64rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .destination-facts dd { margin: 10px 0 0; color: var(--ink); font-family: var(--font-display); font-size: clamp(1rem,1.35vw,1.3rem); line-height: 1.45; }
 .destination-tour-jump { display:flex; min-height:88px; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; padding:14px max(24px,calc((100vw - var(--max))/2)); border-top:var(--rule-fine); border-bottom:var(--rule-fine); background:var(--bone); color:var(--ink); text-decoration:none; }
-.destination-tour-jump>span { color:var(--ink); font-size:.95rem; font-weight:500; }
+.destination-tour-jump>span { color:#11100e; font-size:1.1rem; font-weight:500; }
 .destination-tour-jump strong { display:inline-flex; min-height:50px; align-items:center; justify-content:center; gap:12px; padding:0 20px; border:1px solid var(--brass); border-radius:2px; background:var(--brass); color:var(--ink); font-size:.66rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; transition:background 180ms var(--ease),color 180ms var(--ease); }
 .destination-tour-jump strong svg { transition:transform 180ms var(--ease); }
 .destination-tour-jump:hover strong,.destination-tour-jump:focus-visible strong { background:#765723; border-color:#765723; color:var(--bone); }
