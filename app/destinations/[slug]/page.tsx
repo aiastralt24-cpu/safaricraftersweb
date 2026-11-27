@@ -159,7 +159,8 @@ export default async function DestinationDetailPage({ params }: Props) {
   const faqs = getDestinationFaqs(destination);
   const pairings = getDestinationPairings(destination);
   const relatedJourneys = getRelatedJourneys(destination);
-  const relatedExpeditions = getDestinationExpeditions(destination);
+  // Destination pages should surface explicitly linked planned tours as well as published tours.
+  const relatedExpeditions = getDestinationExpeditions(destination, true);
   const parentAtlas = getRegionalAtlases().find((item) => item.continent === destination.continent);
   const parentCountry = getCountryAtlas().find((item) => item.continent === destination.continent && item.country === destination.country);
   const breadcrumbs = [
