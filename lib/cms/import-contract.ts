@@ -29,7 +29,7 @@ export const journeyTemplate = {
       {key:"intro",label:"Introduction",required:true,guidance:{unit:"words",min:100,max:250}},
       {key:"region",label:"Region",required:true},
       {key:"duration",label:"Duration",required:true},
-      {key:"bestMonths",label:"Best months",required:true},
+      {key:"bestMonths",label:"Recommended months",required:true},
       {key:"groupSize",label:"Group size"},
       {key:"difficulty",label:"Activity level"},
       {key:"price",label:"Verified price guidance"},

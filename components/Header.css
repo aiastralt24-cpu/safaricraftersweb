@@ -43,7 +43,7 @@
 
 .site-header.is-scrolled .brand-mark-image { filter: none; }
 .site-header.is-scrolled .header-context { color: rgba(var(--rgb-bone), 0.62); }
-.site-header.is-scrolled .header-cta { border-color: transparent; border-left: 1px solid rgba(var(--rgb-bone), 0.18); color: var(--bone); }
+.site-header.is-scrolled .header-cta { border: 1px solid var(--brass-light); color: var(--night); background: var(--brass-light); }
 .site-header.is-scrolled .menu-button { border-color: rgba(var(--rgb-bone), 0.18); background: transparent; color: var(--bone); }
 .site-header.is-scrolled .header-link:hover,
 .site-header.is-scrolled .header-link:focus-visible,
@@ -100,9 +100,11 @@ a.header-context:focus-visible { color: var(--brass-light); }
 }
 
 .header-cta {
-  border: var(--rule-fine-light);
+  border: 1px solid var(--brass-light);
   padding: 12px 18px;
-  color: var(--bone);
+  color: var(--night);
+  background: var(--brass-light);
+  box-shadow: 0 4px 18px rgba(var(--rgb-black), 0.24);
   font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.22em;

@@ -369,6 +369,12 @@ export function getDestination(slug: string) {
   return destinations.find((item) => item.slug === slug);
 }
 
+export function getDestinationExpeditions(destinationOrDestinations: Destination | Destination[]) {
+  const destinationList = Array.isArray(destinationOrDestinations) ? destinationOrDestinations : [destinationOrDestinations];
+  const references = new Set(destinationList.flatMap((destination) => destination.expeditions.map((reference) => reference.trim().toLowerCase())));
+  return expeditions.filter((expedition) => expedition.publicationStatus !== "preview" && (references.has(expedition.slug.toLowerCase()) || references.has(expedition.title.trim().toLowerCase())));
+}
+
 const dedicatedDestinationCombos: Record<string, DestinationCombo[]> = {
   amboseli: [
     { title: "Masai Mara & Amboseli", description: "Big cats and elephants. The perfect introduction to Kenya.", imageSlug: "masai-mara", href: "/plan?destination=amboseli&combo=masai-mara" },

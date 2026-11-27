@@ -62,7 +62,7 @@ type Row={id:string;title:string;locale?:string;path:string;currentRevision:stri
 type RecordDetail=Row&{type:string;locale:string;payload:Record<string,unknown>;permissions:Record<string,boolean>;history:{id:string;createdAt:string}[]};
 type Review={reviewDigest:string;review:{valid:boolean;issues:{sheet:string;row:number;field:string;message:string;severity:string}[];pages:{sourceKey:string;unchanged:boolean;diffs:{field:string;before:unknown;after:unknown}[]}[]}};
 const editable=['title','description','intro','region','duration','bestMonths','groupSize','difficulty','price','buttonLabel','seoTitle','seoDescription'] as const;
-const labels:Record<string,string>={title:'Title',description:'Summary',intro:'Introduction',region:'Region',duration:'Duration',bestMonths:'Best months',groupSize:'Group size',difficulty:'Activity level',price:'Price guidance',buttonLabel:'Enquiry button label',seoTitle:'SEO title',seoDescription:'SEO description'};
+const labels:Record<string,string>={title:'Title',description:'Summary',intro:'Introduction',region:'Region',duration:'Duration',bestMonths:'Recommended months',groupSize:'Group size',difficulty:'Activity level',price:'Price guidance',buttonLabel:'Enquiry button label',seoTitle:'SEO title',seoDescription:'SEO description'};
 const templateLinks=<div className="cms-downloads"><a href="/cms/templates/journey-v1.xlsx" download>Excel template</a><a href="/cms/templates/journey-v1.docx" download>Word template</a></div>;
 export function CmsWorkspace({config}:{config:{url:string;key:string}|null}){
   const auth=useMemo(()=>config?createClient(config.url,config.key,{auth:{storageKey:'safari-cms-auth',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}}):null,[config]);

@@ -6,7 +6,7 @@ export function CmsJourney({journey}:{journey:PublishedJourney}){
  const hero=journey.media?.find(item=>item.role==='hero'),mobile=journey.media?.find(item=>item.role==='mobileHero'),gallery=journey.media?.filter(item=>item.role==='gallery')??[];
  const faqs=distinctTourFaqs(journey.faqs || []);
  const intro=uniqueTourCopy(journey.intro.split(/\n\s*\n/),[journey.description]).join('\n\n');
- const facts=[['Duration',journey.duration],['Region',journey.region],['Best months',journey.bestMonths],['Group size',journey.groupSize],['Activity level',journey.difficulty],['Price guidance',journey.price]].filter(([,value])=>value);
+ const facts=[['Duration',journey.duration],['Region',journey.region],['Recommended months',journey.bestMonths],['Group size',journey.groupSize],['Activity level',journey.difficulty],['Price guidance',journey.price]].filter(([,value])=>value);
  return <article className='cms-public-journey'><header className={`cms-journey-hero ${hero?'has-image':''}`}>
  {hero&&<picture>{mobile&&<source media='(max-width: 640px)' srcSet={publishedMediaUrl(mobile.assetId)}/>}<img src={publishedMediaUrl(hero.assetId)} alt={hero.alt} fetchPriority='high'/></picture>}
  <div className='cms-journey-heading'><nav aria-label='Breadcrumb'><Link href='/'>Home</Link><span> / </span><Link href='/journeys'>Journeys</Link></nav><p className='cms-journey-eyebrow'>{journey.region}</p><h1>{journey.title}</h1><p>{journey.description}</p></div></header>

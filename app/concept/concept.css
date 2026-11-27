@@ -3988,6 +3988,7 @@ body:has(.concept-page) .site-header {
   min-width: clamp(310px, 29vw, 410px);
   aspect-ratio: 4 / 5;
   overflow: hidden;
+  border-radius: 20px;
   background: #20241f;
   color: var(--bone);
   scroll-snap-align: start;

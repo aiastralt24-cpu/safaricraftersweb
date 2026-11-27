@@ -1,0 +1,238 @@
+{
+  "results": [
+    {
+      "route": "/journeys/big-cats-of-india",
+      "width": 1440,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/heart-of-the-wildcentral-indias-six-park-safari",
+      "width": 1440,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/deserts-lions-dunesan-expedition-into-indias-wild-heart",
+      "width": 1440,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/history-majesty-the-wildgolden-triangle-safari",
+      "width": 1440,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/whiskers-stripes-and-roarssafari-adventures-with-indias-big-cats",
+      "width": 1440,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/phantoms-of-the-wild-indias-elusive-small-cats-safari",
+      "width": 1440,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/where-sky-meets-earthladakh-realm-of-the-snow-leopard",
+      "width": 1440,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/royal-rajasthan-safari",
+      "width": 1440,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/pink-city-panther-trails-jaipurs-regal-heritage-and-wild-heart",
+      "width": 1440,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/palaces-and-tigers",
+      "width": 1440,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/southern-splendourwhere-forests-hills-wildlife-converge",
+      "width": 1440,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/where-rivers-forests-tigers-thriveterrific-terai",
+      "width": 1440,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/trail-of-the-himalayan-firefox-a-red-panda-rhino-expedition",
+      "width": 1440,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/roar-trumpet-wingbeat-uttarakhands-wilderness-circuit",
+      "width": 1440,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/photo-expeditions/the-pantanal-wetlands",
+      "width": 1440,
+      "status": 200,
+      "priceMealsAndTerms": true
+    },
+    {
+      "route": "/destinations/kamchatka",
+      "width": 1440,
+      "sharedLayout": true,
+      "scoopExpanded": true
+    },
+    {
+      "route": "/photo-expeditions/kamchatka-wildlife-photography-expedition",
+      "width": 1440,
+      "sharedTourLayout": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/big-cats-of-india",
+      "width": 390,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/heart-of-the-wildcentral-indias-six-park-safari",
+      "width": 390,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/deserts-lions-dunesan-expedition-into-indias-wild-heart",
+      "width": 390,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/history-majesty-the-wildgolden-triangle-safari",
+      "width": 390,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/whiskers-stripes-and-roarssafari-adventures-with-indias-big-cats",
+      "width": 390,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/phantoms-of-the-wild-indias-elusive-small-cats-safari",
+      "width": 390,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/where-sky-meets-earthladakh-realm-of-the-snow-leopard",
+      "width": 390,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/royal-rajasthan-safari",
+      "width": 390,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/pink-city-panther-trails-jaipurs-regal-heritage-and-wild-heart",
+      "width": 390,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/palaces-and-tigers",
+      "width": 390,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/southern-splendourwhere-forests-hills-wildlife-converge",
+      "width": 390,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/where-rivers-forests-tigers-thriveterrific-terai",
+      "width": 390,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/trail-of-the-himalayan-firefox-a-red-panda-rhino-expedition",
+      "width": 390,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/journeys/roar-trumpet-wingbeat-uttarakhands-wilderness-circuit",
+      "width": 390,
+      "status": 200,
+      "difficultyVisible": true,
+      "dailyPlanExpanded": true
+    },
+    {
+      "route": "/photo-expeditions/the-pantanal-wetlands",
+      "width": 390,
+      "status": 200,
+      "priceMealsAndTerms": true
+    },
+    {
+      "route": "/destinations/kamchatka",
+      "width": 390,
+      "sharedLayout": true,
+      "scoopExpanded": true
+    },
+    {
+      "route": "/photo-expeditions/kamchatka-wildlife-photography-expedition",
+      "width": 390,
+      "sharedTourLayout": true,
+      "dailyPlanExpanded": true
+    }
+  ],
+  "errors": [],
+  "featuredJourneys": 12
+}

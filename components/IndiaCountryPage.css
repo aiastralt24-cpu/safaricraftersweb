@@ -73,6 +73,7 @@
   position: relative;
   display: block;
   overflow: hidden;
+  border-radius: 18px;
   background: var(--ink);
 }
 

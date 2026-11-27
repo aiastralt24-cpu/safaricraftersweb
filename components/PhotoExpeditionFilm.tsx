@@ -28,7 +28,7 @@ export function PhotoExpeditionFilm({ expeditions }: { expeditions: Expedition[]
         titleSize="compact"
         copy="Small groups, specialist mentorship and patient time in the field."
         image={listingHeroImage(expeditions[0].image, expeditions[0].gallery, expeditions.map(item => item.image))}
-        meta="Photography Tours"
+        showCredit={false}
         variant="destination"
         breadcrumbs={[{ label: "Home", href: "/" }, { label: "Photography Tours" }]}
       />

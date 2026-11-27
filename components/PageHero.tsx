@@ -7,16 +7,17 @@ type PageHeroProps = {
   title: string;
   titleSize?: "default" | "compact";
   accent?: string;
-  copy: string;
+  copy?: string;
   image: ImageAsset;
   meta?: string;
   focalPoint?: string;
   showImage?: boolean;
+  showCredit?: boolean;
   variant?: "default" | "destination";
   breadcrumbs?: BreadcrumbItem[];
 };
 
-export function PageHero({ title, titleSize = "default", accent, copy, image, meta, focalPoint, showImage = true, variant = "default", breadcrumbs }: PageHeroProps) {
+export function PageHero({ title, titleSize = "default", accent, image, focalPoint, showImage = true, variant = "default", breadcrumbs }: PageHeroProps) {
   const accents: Record<string, string> = {
     "Field craft, framed.": "framed.",
     "Journeys, designed.": "designed.",
@@ -37,8 +38,6 @@ export function PageHero({ title, titleSize = "default", accent, copy, image, me
   const accentStart = emphasis ? title.indexOf(emphasis) : -1;
   const titleLength = title.replace(/\s+/g, " ").trim().length;
   const titleScale = titleLength >= 36 ? " page-hero-title-long" : titleLength >= 25 ? " page-hero-title-medium" : "";
-  const showCredit = showImage && image.credit !== "AI-generated destination illustration";
-
   return (
     <section className={`page-hero${titleSize === "compact" ? " page-hero-title-compact" : ""}${showImage ? "" : " page-hero-textual"}${variant === "destination" ? ` page-hero-destination${titleScale}` : ""}`}>
       {showImage ? <Image
@@ -53,12 +52,9 @@ export function PageHero({ title, titleSize = "default", accent, copy, image, me
       <div className="page-hero-scrim" />
       <div className="container page-hero-content reveal">
         {variant !== "destination" && breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} variant="hero" /> : null}
-        {meta ? <p className="page-hero-meta">{meta}</p> : null}
         <h1 className="h1">{emphasis && accentStart >= 0 ? <>{title.slice(0, accentStart)}<em className="editorial-accent editorial-accent-light">{emphasis}</em>{title.slice(accentStart + emphasis.length)}</> : title}</h1>
-        <p className="page-hero-description">{copy}</p>
         {variant === "destination" && breadcrumbs?.length ? <Breadcrumbs items={breadcrumbs} variant="hero" /> : null}
       </div>
-      {showCredit ? <p className="page-hero-credit">{image.credit}</p> : null}
     </section>
   );
 }

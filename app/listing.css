@@ -251,6 +251,9 @@
   font-size: var(--type-small);
 }
 
+/* Journal imagery reads better as a landscape editorial frame than a portrait tile. */
+.journal-listing-grid .editorial-card-image { aspect-ratio: 4 / 3; overflow: hidden; border-radius: 18px; }
+
 .listing-grid {
   align-items: stretch;
   gap: 56px 34px;
@@ -298,7 +301,7 @@
 .country-guide-featured { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(24px, 3vw, 42px); }
 .country-guide-featured.is-single { max-width: 760px; grid-template-columns: 1fr; }
 .country-guide-featured article { display: grid; min-width: 0; align-content: start; gap: 10px; }
-.country-guide-card-image { position: relative; display: block; aspect-ratio: 4 / 3; margin-bottom: 10px; overflow: hidden; background: var(--ink); }
+.country-guide-card-image { position: relative; display: block; aspect-ratio: 4 / 3; margin-bottom: 10px; overflow: hidden; border-radius: 18px; background: var(--ink); }
 .country-guide-card-image img { object-fit: cover; filter: saturate(.82) contrast(1.03); transition: transform 700ms var(--ease), filter 700ms var(--ease); }
 .country-guide-card-image:hover img,
 .country-guide-card-image:focus-visible img { transform: scale(1.02); filter: saturate(.94) contrast(1.02); }
@@ -362,7 +365,7 @@
 }
 
 .atlas-region-cards article { display: grid; align-content: start; gap: 11px; scroll-margin-top: 24px; }
-.atlas-region-card-image { position: relative; display: block; aspect-ratio: 16 / 10; margin-bottom: 14px; overflow: hidden; background: var(--ink); }
+.atlas-region-card-image { position: relative; display: block; aspect-ratio: 16 / 10; margin-bottom: 14px; overflow: hidden; border-radius: 18px; background: var(--ink); }
 .atlas-region-card-image img { object-fit: cover; filter: saturate(.86) contrast(1.03); transition: transform 700ms var(--ease), filter 700ms var(--ease); }
 .atlas-region-card-image:hover img { transform: scale(1.018); filter: saturate(.96); }
 .atlas-region-cards .eyebrow { margin: 0; }
@@ -565,14 +568,15 @@
   .country-guide-featured.is-single .country-guide-card-link { align-self:start; justify-self:start; }
 }
 .journal-listing-grid:has(> :only-child) { grid-template-columns: minmax(0, 1fr); }
+.journal-listing-grid:has(> :only-child) > :only-child { width: 100%; max-width: 860px; justify-self: center; }
 @media (min-width: 761px) {
   .journal-listing-grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .journal-listing-grid > :last-child:nth-child(3n + 1) { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 40px; }
-  .journal-listing-grid > :last-child:nth-child(3n + 1) .editorial-card-image { grid-column: 1; grid-row: 1 / 5; height: 100%; min-height: 320px; aspect-ratio: auto; margin-bottom: 0; }
-  .journal-listing-grid > :last-child:nth-child(3n + 1) > :not(.editorial-card-image) { grid-column: 2; }
+  .journal-listing-grid > :last-child:nth-child(3n + 1):not(:only-child) { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: 40px; }
+  .journal-listing-grid > :last-child:nth-child(3n + 1):not(:only-child) .editorial-card-image { grid-column: 1; grid-row: 1 / 5; height: 100%; min-height: 320px; aspect-ratio: auto; margin-bottom: 0; }
+  .journal-listing-grid > :last-child:nth-child(3n + 1):not(:only-child) > :not(.editorial-card-image) { grid-column: 2; }
 }
 
 @media (min-width: 761px) {
-  .journal-listing-grid > :last-child:nth-child(3n + 1) > .eyebrow { align-self: end; }
-  .journal-listing-grid > :last-child:nth-child(3n + 1) > .brass-link { align-self: start; justify-self: start; }
+  .journal-listing-grid > :last-child:nth-child(3n + 1):not(:only-child) > .eyebrow { align-self: end; }
+  .journal-listing-grid > :last-child:nth-child(3n + 1):not(:only-child) > .brass-link { align-self: start; justify-self: start; }
 }

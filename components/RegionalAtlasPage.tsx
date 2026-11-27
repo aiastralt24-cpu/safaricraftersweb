@@ -11,9 +11,9 @@ import africaAtlasImages from "@/content/africa-atlas-images.json";
 import { getAtlasHeroImage } from "@/lib/media";
 import {
   destinations,
-  expeditions,
   getCountriesByAtlas,
   getDestination,
+  getDestinationExpeditions,
   getDestinationsByAtlas,
   journeys,
   type Destination,
@@ -60,9 +60,7 @@ export function RegionalAtlasPage({ atlas }: { atlas: RegionalAtlas }) {
   const collectionCards = distinctListingImages(collection.map(place => ({...place, gallery: getDestination(place.slug)?.gallery || []})), [heroImage.src, ...featured.map(place => place.image.src)]);
   const destinationTitles = new Set(regionDestinations.map((item) => item.title.toLowerCase()));
   const relatedJourneys = journeys.filter((journey) => journey.destinations.some((name) => destinationTitles.has(name.toLowerCase())));
-  const relatedExpeditions = expeditions.filter((expedition) => regionDestinations.some((destination) =>
-    destination.expeditions.some((name) => name.toLowerCase() === expedition.title.toLowerCase())
-  ));
+  const relatedExpeditions = getDestinationExpeditions(regionDestinations);
   const isSingleDestination = regionDestinations.length === 1;
   const singleDestination = regionDestinations[0];
   const singleTravelOption = relatedExpeditions[0]
@@ -114,7 +112,7 @@ export function RegionalAtlasPage({ atlas }: { atlas: RegionalAtlas }) {
                 <h3>{singleDestination.title}</h3>
                 <p>{concise(singleDestination.intro, 42)}</p>
                 <dl>
-                  <div><dt>Best time</dt><dd>{singleDestination.bestMonths}</dd></div>
+                  <div><dt>Recommended months</dt><dd>{singleDestination.bestMonths}</dd></div>
                   <div><dt>Come for</dt><dd>{singleDestination.bestFor.slice(0, 2).join(" · ")}</dd></div>
                 </dl>
                 <Link className="text-link" href={`/destinations/${singleDestination.slug}`}>Explore {singleDestination.title} <ArrowUpRight aria-hidden="true" /></Link>
@@ -185,34 +183,36 @@ export function RegionalAtlasPage({ atlas }: { atlas: RegionalAtlas }) {
           </section>
         )}
 
-        {!isSingleDestination && !isArcticBeyond && collectionCards.length > 0 && <section className="container regional-atlas-section" aria-labelledby={`${atlas.slug}-collection`}>
-          <header className="regional-atlas-heading" data-atlas-reveal>
-            <p className="eyebrow">{isIndia ? "More places to explore" : "The country collection"}</p>
-            <h2 id={`${atlas.slug}-collection`}>{isIndia ? "Beyond the signature places." : `Explore ${atlas.shortTitle} by country.`}</h2>
-            <p>{isIndia ? "Choose a destination to discover its wildlife, landscapes and field brief." : "Choose a country to discover its landscapes, wildlife and places to explore."}</p>
-          </header>
-          <div className="regional-atlas-index">
-            {collectionCards.map((place, index) => (
-              <Link
-                className="regional-atlas-place-card"
-                key={place.slug}
-                href={`/destinations/${place.slug}`}
-                data-atlas-reveal
-                style={{ "--atlas-delay": `${(index % 3) * 60}ms` } as CSSProperties}
-              >
-                <Image
-                  src={place.image.src}
-                  alt={place.image.alt}
-                  fill
-                  sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"
-                />
-                <span className="regional-atlas-place-shade" aria-hidden="true" />
-                <span className="regional-atlas-place-copy">
-                  <strong>{place.title}</strong>
-                </span>
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-            ))}
+        {!isSingleDestination && !isArcticBeyond && collectionCards.length > 0 && <section className="regional-atlas-section regional-atlas-collection" aria-labelledby={`${atlas.slug}-collection`}>
+          <div className="container">
+            <header className="regional-atlas-heading" data-atlas-reveal>
+              <p className="eyebrow">{isIndia ? "More places to explore" : "The country collection"}</p>
+              <h2 id={`${atlas.slug}-collection`}>{isIndia ? "Beyond the signature places." : `Explore ${atlas.shortTitle} by country.`}</h2>
+              <p>{isIndia ? "Choose a destination to discover its wildlife, landscapes and field brief." : "Choose a country to discover its landscapes, wildlife and places to explore."}</p>
+            </header>
+            <div className="regional-atlas-index">
+              {collectionCards.map((place, index) => (
+                <Link
+                  className="regional-atlas-place-card"
+                  key={place.slug}
+                  href={`/destinations/${place.slug}`}
+                  data-atlas-reveal
+                  style={{ "--atlas-delay": `${(index % 3) * 60}ms` } as CSSProperties}
+                >
+                  <Image
+                    src={place.image.src}
+                    alt={place.image.alt}
+                    fill
+                    sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw"
+                  />
+                  <span className="regional-atlas-place-shade" aria-hidden="true" />
+                  <span className="regional-atlas-place-copy">
+                    <strong>{place.title}</strong>
+                  </span>
+                  <ArrowUpRight aria-hidden="true" />
+                </Link>
+              ))}
+            </div>
           </div>
         </section>}
 

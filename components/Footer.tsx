@@ -27,7 +27,7 @@ const travelStyleLinks = [
 ];
 
 const companyLinks = [
-  { label: "Corporate Journeys & MICE", href: "/mice" },
+  { label: "Corporate & MICE", href: "/mice" },
   { label: "Begin Planning", href: "/plan" },
   { label: "Our Specialists", href: "/specialists" },
   { label: "Guest Notes", href: "/reviews" },

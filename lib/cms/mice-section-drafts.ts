@@ -9,7 +9,7 @@ export function createMiceSection(kind:MiceSectionKind,id:string):Composition['s
  if(!controls)throw Error('Invalid MICE section identity.');
  const titles={eyebrow:'',heading:{lines:[{runs:[{text:'',emphasis:false}]}]}},items=[{id:'item-1',title:'',copy:''}];
  const data={
- miceHero:{...titles,copy:'',image:image(),focalPoint:focalPoint(),breadcrumbs:[{id:'home',label:'Home',href:'/'},{id:'current',label:'Corporate Journeys & MICE'}]},
+ miceHero:{...titles,copy:'',image:image(),focalPoint:focalPoint(),breadcrumbs:[{id:'home',label:'Home',href:'/'},{id:'current',label:'Corporate & MICE'}]},
  miceIntroduction:{...titles,paragraphs:[{id:'paragraph-1',text:''}],button:button()},
  miceFormats:{accessibleLabel:'Corporate travel formats',items},
  miceDestinations:{...titles,copy:'',items:[{id:'destination-1',title:'',copy:'',image:image(),focalPoint:focalPoint(),button:button()}]},

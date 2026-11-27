@@ -1,4 +1,4 @@
-.regional-atlas { background: var(--bone); color: var(--ink); overflow: hidden; }
+.regional-atlas { background: #fff; color: var(--ink); overflow: hidden; }
 .regional-atlas-intro { display: grid; grid-template-columns: minmax(0, .9fr) minmax(280px, .65fr); gap: 24px clamp(40px, 7vw, 120px); align-items: end; padding-top: clamp(84px, 10vw, 148px); padding-bottom: clamp(84px, 10vw, 148px); }
 .regional-atlas-intro .eyebrow { grid-column: 1 / -1; margin: 0; }
 .regional-atlas-intro h2,
@@ -28,7 +28,7 @@
 .regional-atlas-featured { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(58px, 7vw, 98px) clamp(26px, 4vw, 58px); }
 .regional-atlas-featured.is-single { max-width: 760px; grid-template-columns: 1fr; }
 .regional-atlas-featured article { display: grid; align-content: start; gap: 11px; }
-.regional-atlas-featured-image { position: relative; display: block; aspect-ratio: 16 / 10; margin-bottom: 12px; overflow: hidden; background: var(--ink); }
+.regional-atlas-featured-image { position: relative; display: block; aspect-ratio: 16 / 10; margin-bottom: 12px; overflow: hidden; border-radius: 18px; background: var(--ink); }
 .regional-atlas-featured h3 a { display: inline-flex; min-height: 44px; align-items: center; }
 .regional-atlas-explore { display: inline-flex; align-items: center; gap: 10px; width: fit-content; min-height: 44px; margin-top: 8px; border-bottom: 1px solid currentColor; font-size: var(--type-small); }
 .regional-atlas-single { padding-top: clamp(78px, 8vw, 118px); padding-bottom: clamp(88px, 9vw, 132px); border-top: var(--rule-fine); }
@@ -75,6 +75,7 @@
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(16px, 2.2vw, 34px);
 }
+.regional-atlas-collection { background: var(--bone); }
 .regional-atlas-place-card {
   position: relative;
   display: block;

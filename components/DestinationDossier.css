@@ -1,15 +1,22 @@
 .destination-dossier { background: var(--bone); color: var(--ink); }
-.destination-facts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); width: 100%; margin: 0; padding: 0 max(24px,calc((100vw - var(--max))/2)); border-bottom: var(--rule-fine); background: #f6f1e8; }
+.destination-facts { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); width: 100%; margin: 0; padding: 0 max(24px,calc((100vw - var(--max))/2)); border-bottom: var(--rule-fine); background: #fff; }
 .destination-facts>div { padding: 34px 28px 38px 0; }
 .destination-facts>div+div { padding-left: 28px; border-left: var(--rule-fine); }
 .destination-facts dt,.destination-related-card>p { color: var(--brass); font-size: .64rem; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; }
 .destination-facts dd { margin: 10px 0 0; color: var(--ink); font-family: var(--font-display); font-size: clamp(1rem,1.35vw,1.3rem); line-height: 1.45; }
+.destination-tour-jump { display:flex; min-height:76px; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; padding:10px max(24px,calc((100vw - var(--max))/2)); border-bottom:var(--rule-fine); background:#fff; color:var(--ink); text-decoration:none; }
+.destination-tour-jump>span { color:var(--mute); font-size:.8rem; }
+.destination-tour-jump strong { display:inline-flex; min-height:50px; align-items:center; justify-content:center; gap:12px; padding:0 20px; border:1px solid var(--brass); border-radius:2px; background:var(--brass); color:var(--ink); font-size:.66rem; font-weight:700; letter-spacing:.15em; text-transform:uppercase; transition:background 180ms var(--ease),color 180ms var(--ease); }
+.destination-tour-jump strong svg { transition:transform 180ms var(--ease); }
+.destination-tour-jump:hover strong,.destination-tour-jump:focus-visible strong { background:#765723; border-color:#765723; color:var(--bone); }
+.destination-tour-jump:hover strong svg,.destination-tour-jump:focus-visible strong svg { transform:translateY(3px); }
+.destination-tour-jump:focus-visible { outline:2px solid #765723; outline-offset:4px; }
 .destination-opening { display: grid; grid-template-columns: minmax(0,.85fr) minmax(380px,1fr); gap: clamp(54px,10vw,150px); padding-top: clamp(100px,12vw,176px); padding-bottom: clamp(112px,14vw,200px); }
 .destination-opening h2,.destination-chapters-heading h2,.destination-philosophy h2,.destination-related-journeys h2,.destination-plan h2,.destination-faq-section h2,.destination-pairings h2 { margin: 12px 0 0; font-family: var(--font-display); font-size: clamp(3.25rem,6.4vw,7rem); font-weight: 300; letter-spacing: -.035em; line-height: .94; text-wrap: balance; }
 .destination-opening-prose { display: grid; gap: 25px; align-self: end; color: var(--mute); font-size: clamp(1.05rem,1.35vw,1.25rem); line-height: 1.82; }
 .destination-opening-prose p { margin: 0; }
 .destination-opening > .editorial-prose-expandable { align-self: end; }
-.destination-chapters { padding: clamp(95px,11vw,160px) 0; background: #e9e1d4; }
+.destination-chapters { padding: clamp(95px,11vw,160px) 0; background: var(--bone); }
 .destination-chapters-heading { max-width: 1060px; margin-bottom: clamp(64px,8vw,112px); text-align: center; }
 .destination-chapters-heading h2 { font-size: clamp(3.1rem,5.7vw,6rem); }
 .destination-chapter-list { display: grid; gap: clamp(40px,6vw,86px); }
@@ -22,7 +29,7 @@
 .destination-chapter-copy>span { margin-bottom: auto; color: var(--brass); font-family: var(--font-display); font-size: 1.2rem; }
 .destination-chapter-copy h3 { max-width: 12ch; margin: 15px 0 26px; font-family: var(--font-display); font-size: clamp(2.5rem,4vw,4.75rem); font-weight: 300; letter-spacing: -.03em; line-height: .94; }
 .destination-chapter-copy>p:last-child { margin: 0; color: var(--mute); font-size: 1rem; line-height: 1.78; }
-.destination-field-notes { padding: clamp(90px,11vw,156px) 0; background: #e9e1d4; }
+.destination-field-notes { padding: clamp(90px,11vw,156px) 0; background: #fff; }
 .destination-field-notes-heading { display: grid; grid-template-columns: 180px minmax(0,1fr) minmax(260px,.56fr); gap: clamp(28px,5vw,76px); align-items: end; margin-bottom: clamp(46px,6vw,76px); }
 .destination-field-notes-heading h2 { margin: 0; max-width: 760px; font-family: var(--font-display); font-size: clamp(3rem,5.5vw,5.8rem); font-weight: 300; letter-spacing: -.035em; line-height: .94; text-wrap: balance; }
 .destination-field-notes-heading>p:last-child { max-width: 38ch; margin: 0 0 7px; color: var(--mute); line-height: 1.7; }
@@ -41,7 +48,7 @@
 .destination-field-note-panel>p:not(.eyebrow) { margin: 0; color: var(--mute); line-height: 1.76; }
 @keyframes destination-note-image-in { from { opacity: .45; transform: scale(1.025); } to { opacity: 1; transform: scale(1); } }
 @keyframes destination-note-copy-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
-.destination-photo-journal { padding: clamp(88px,10vw,140px) 0 clamp(96px,11vw,150px); background: var(--bone); overflow: hidden; }
+.destination-photo-journal { padding: clamp(56px,6vw,84px) 0 clamp(32px,4vw,56px); background: var(--bone); overflow: hidden; }
 .destination-photo-heading { display: grid; grid-template-columns: 180px minmax(0,1fr) minmax(260px,.56fr); gap: clamp(28px,5vw,76px); align-items: end; margin-bottom: clamp(46px,6vw,76px); }
 .destination-photo-heading h2 { margin: 0; max-width: 760px; font-family: var(--font-display); font-size: clamp(3rem,5.5vw,5.8rem); font-weight: 300; letter-spacing: -.035em; line-height: .94; text-wrap: balance; }
 .destination-photo-heading>p:last-child { max-width: 38ch; margin: 0 0 7px; color: var(--mute); line-height: 1.7; }
@@ -64,7 +71,7 @@
 .destination-wildlife-story { display: grid; grid-template-columns: minmax(0,1fr) minmax(380px,.86fr); gap: clamp(52px,8vw,128px); align-items: center; padding-top: clamp(104px,13vw,180px); padding-bottom: clamp(104px,13vw,180px); }
 .destination-wildlife-story-image { position: relative; min-height: 680px; overflow: hidden; }
 .destination-wildlife-story-image img { object-fit: cover; filter: saturate(.84) contrast(1.03); }
-.destination-wildlife-story h2 { max-width: 12ch; margin: 14px 0 34px; font-family: var(--font-display); font-size: clamp(3rem,5vw,5.6rem); font-weight: 300; letter-spacing: -.04em; line-height: .94; text-wrap: balance; }
+.destination-wildlife-story h2 { max-width: 20ch; margin: 14px 0 34px; font-family: var(--font-display); font-size: clamp(38px,4.4vw,66px); font-weight: 300; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
 .destination-wildlife-story .editorial-prose { display: grid; gap: 22px; color: var(--mute); line-height: 1.78; }
 .destination-wildlife-story .editorial-prose p { margin: 0; }
 .destination-scoop { padding: clamp(84px,9vw,132px) 0; background: #171a17; color: var(--bone); }
@@ -125,7 +132,7 @@
 .destination-statement { padding: clamp(110px,15vw,220px) 24px; background: #ded5c8; text-align: center; }
 .destination-statement blockquote { max-width: 1080px; margin: 30px auto 0; font-family: var(--font-display); font-size: clamp(3rem,6.2vw,6.8rem); font-weight: 300; letter-spacing: -.035em; line-height: .98; }
 .destination-related-journeys,.destination-pairings { padding-top: clamp(110px,13vw,180px); padding-bottom: clamp(110px,13vw,180px); }
-.destination-combos { padding: clamp(96px,11vw,158px) 0; border-top: var(--rule-fine); background: rgba(var(--rgb-brass),.035); }
+.destination-combos { padding: clamp(96px,11vw,158px) 0; border-top: var(--rule-fine); background: #fff; }
 .destination-combos-heading { display: grid; grid-template-columns: minmax(0,.92fr) minmax(280px,.56fr); gap: 20px clamp(42px,7vw,120px); align-items: end; margin-bottom: clamp(46px,6vw,78px); }
 .destination-combos-heading .eyebrow { grid-column: 1 / -1; margin: 0; }
 .destination-combos-heading h2 { max-width: 10ch; margin: 0; font-family: var(--font-display); font-size: clamp(3.2rem,5.6vw,5.8rem); font-weight: 300; letter-spacing: -.04em; line-height: .94; }
@@ -162,7 +169,7 @@
 .destination-editorial-heading>p:last-child { max-width: 38ch; margin: 0 0 7px; color: var(--mute); line-height: 1.7; }
 .destination-editorial-heading h2>span { display: block; }
 .destination-card-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 28px; }
-.destination-related-image { position: relative; display: block; aspect-ratio: 4/3; overflow: hidden; background: var(--ink); }
+.destination-related-image { position: relative; display: block; aspect-ratio: 4/3; overflow: hidden; border-radius: 18px; background: var(--ink); }
 .destination-related-card>p { margin: 20px 0 10px; }
 .destination-related-card h3 { margin: 0; font-family: var(--font-display); font-size: clamp(1.8rem,3vw,3.2rem); font-weight: 300; line-height: 1; }
 .destination-related-card h3 a { display: inline-flex; min-height: 44px; align-items: center; }
@@ -179,13 +186,46 @@
 .destination-faqs details { border-bottom: var(--rule-fine); }
 .destination-faqs summary { min-height: 76px; padding: 24px 40px 22px 0; cursor: pointer; font-family: var(--font-display); font-size: 1.3rem; }
 .destination-faqs p { max-width: 66ch; margin: 0 0 28px; color: var(--mute); line-height: 1.75; }
-.destination-pairings { padding-top: 0; }
+.destination-pairings { margin-top: 0; padding-top: clamp(56px,6vw,84px); }
+.destination-photography-tours { scroll-margin-top: 96px; padding: clamp(64px,8vw,112px) 0; background: var(--bone); }
+.destination-photography-tours-heading { display: grid; grid-template-columns: minmax(0,1.2fr) minmax(260px,.8fr); gap: 18px clamp(36px,7vw,100px); align-items: end; margin-bottom: clamp(32px,4vw,56px); }
+.destination-photography-tours-heading .eyebrow { grid-column: 1 / -1; margin: 0; }
+.destination-photography-tours-heading h2 { max-width: 16ch; margin: 0; font-family: var(--font-display); font-size: clamp(38px,4.4vw,66px); font-weight: 300; letter-spacing: -.035em; line-height: 1.04; text-wrap: balance; }
+.destination-photography-tours-heading>p:last-child { max-width: 42ch; margin: 0; color: var(--mute); line-height: 1.72; }
+.destination-photography-tours-heading.no-intro { grid-template-columns: minmax(0,1fr); }
+.destination-photography-tours-heading.no-intro h2 { max-width: none; }
+.destination-photography-tour-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: clamp(18px,2.5vw,32px); }
+.destination-photography-tour { display: grid; min-width: 0; grid-template-rows: auto 1fr; overflow: hidden; border: 1px solid rgba(var(--rgb-ink),.08); border-radius: 18px; background: #f7f3ec; }
+.destination-photography-tour-image { position: relative; display: block; aspect-ratio: 4/3; overflow: hidden; background: var(--ink); }
+.destination-photography-tour-image img { object-fit: cover; transition: transform 700ms var(--ease); }
+.destination-photography-tour-image:hover img,.destination-photography-tour-image:focus-visible img { transform: scale(1.025); }
+.destination-photography-tour-image>span { position: absolute; left: 18px; bottom: 18px; padding: 9px 12px; border: 1px solid rgba(var(--rgb-bone),.24); border-radius: 2px; background: rgba(var(--rgb-night),.76); color: var(--bone); font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.destination-photography-tour-copy { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; padding: clamp(22px,2.8vw,36px); }
+.destination-photography-tour-route { max-width: 100%; margin: 0 0 14px; color: #765723; font-size: .78rem; font-weight: 600; letter-spacing: .025em; line-height: 1.55; overflow-wrap: anywhere; }
+.destination-photography-tour h3 { margin: 0; font-family: var(--font-display); font-size: clamp(1.8rem,2.6vw,2.8rem); font-weight: 300; letter-spacing: -.025em; line-height: 1.02; }
+.destination-photography-tour h3 a { color: inherit; }
+.destination-photography-tour-description { margin: 16px 0 24px; color: var(--mute); line-height: 1.68; }
+.destination-photography-tour dl { display: grid; width: 100%; grid-template-columns: 1fr 1fr; gap: 16px; margin: auto 0 0; padding-top: 18px; border-top: var(--rule-fine); }
+.destination-photography-tour dl div { min-width: 0; }
+.destination-photography-tour dt { margin-bottom: 7px; color: var(--brass); font-size: .6rem; font-weight: 700; letter-spacing: .13em; text-transform: uppercase; }
+.destination-photography-tour dd { overflow-wrap: anywhere; margin: 0; color: var(--ink); font-family: var(--font-display); font-size: 1.12rem; line-height: 1.2; }
+.destination-photography-tour-link { display: inline-flex; min-height: 48px; align-items: center; gap: 12px; margin-top: 24px; padding: 0 17px; border: 1px solid var(--brass); border-radius: 2px; background: var(--brass); color: var(--ink); font-size: .66rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; transition: background 180ms var(--ease),color 180ms var(--ease); }
+.destination-photography-tour-link:hover,.destination-photography-tour-link:focus-visible { background: transparent; color: #765723; }
+.destination-photography-tour-link svg { transition: transform 180ms var(--ease); }
+.destination-photography-tour-link:hover svg,.destination-photography-tour-link:focus-visible svg { transform: translate(3px,-3px); }
+.destination-photography-tour-grid:has(>.destination-photography-tour:only-child) { grid-template-columns: minmax(0,1fr); }
+.destination-photography-tour-grid:has(>.destination-photography-tour:only-child) .destination-photography-tour { grid-template-columns: minmax(0,1.08fr) minmax(0,.92fr); grid-template-rows: 1fr; }
+.destination-photography-tour-grid:has(>.destination-photography-tour:only-child) .destination-photography-tour-image { height: 100%; min-height: clamp(380px,42vw,560px); aspect-ratio: auto; }
+.destination-photography-tour-grid:has(>.destination-photography-tour:only-child) .destination-photography-tour-copy { justify-content: center; padding: clamp(32px,5vw,72px); }
+.destination-photography-tour-grid:has(>.destination-photography-tour:only-child) .destination-photography-tour h3 { max-width: 14ch; font-size: clamp(2.3rem,4vw,4.2rem); line-height: .98; }
+.destination-photography-tour-grid:has(>.destination-photography-tour:only-child) .destination-photography-tour-description { max-width: 46ch; }
 @media (max-width:900px) {
   .destination-facts { grid-template-columns: repeat(2,1fr); }
   .destination-facts>div:nth-child(3) { border-left: 0; border-top: var(--rule-fine); }
   .destination-facts>div:nth-child(4) { border-top: var(--rule-fine); }
   .destination-opening,.destination-philosophy,.destination-plan-inner,.destination-faq-section,.destination-wildlife-story { grid-template-columns: 1fr; }
   .destination-wildlife-story-image { min-height: 0; aspect-ratio: 4/3; }
+  .destination-wildlife-story h2 { max-width: 20ch; font-size: clamp(2rem,6vw,3rem); line-height: 1; }
   .destination-photo-heading { grid-template-columns: 150px minmax(0,1fr); }
   .destination-photo-heading>p:last-child { grid-column: 2; }
   .destination-related-journeys header { grid-template-columns: 150px minmax(0,1fr); }
@@ -254,7 +294,7 @@
   .destination-photo-journal { padding-top: 78px; padding-bottom: 90px; }
   .destination-photo-journal.is-compact { padding-top: 60px; padding-bottom: 76px; }
   .destination-photo-journal.is-compact .destination-photo-heading { display: block; margin-bottom: 34px; }
-  .destination-photo-journal.is-compact .destination-photo-heading h2 { max-width: 10ch; font-size: clamp(2.8rem,12vw,3.65rem); white-space: normal; }
+  .destination-photo-journal.is-compact .destination-photo-heading h2 { max-width: none; font-size: clamp(2.8rem,12vw,3.65rem); white-space: normal; }
   .destination-photo-journal.is-compact .destination-photo-heading h2>span { display: inline; white-space: normal; }
   .destination-photo-journal.is-compact .destination-photo-heading>p:last-child { margin-top: 18px; }
   .destination-photo-journal .gallery-grid.destination-story-gallery { width: auto; margin: 0 20px; padding: 0; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; }
@@ -268,7 +308,6 @@
   .destination-faq-section { gap: 48px; }
   .destination-wildlife-story { padding-top: 80px; padding-bottom: 92px; }
   .destination-wildlife-story-image { aspect-ratio: 4/3; }
-  .destination-wildlife-story h2 { font-size: clamp(2.8rem,13vw,4rem); }
   .destination-scoop header { display: block; }
   .destination-scoop h2 { margin-top: 14px; font-size: clamp(3.4rem,16vw,4.8rem); }
   .destination-scoop-list summary { grid-template-columns: 38px minmax(0,1fr); gap: 16px; }
@@ -390,3 +429,28 @@
 }
 
 @media(min-width:761px){.destination-card-grid.has-two{grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+.destination-editorial-heading.no-intro,
+.destination-pairings .destination-editorial-heading.no-intro { grid-template-columns: minmax(0,1fr); }
+
+.destination-photography-tour-grid:has(>.destination-photography-tour:nth-child(2):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+@media (max-width:900px) {
+  .destination-photography-tours-heading { grid-template-columns: minmax(0,1.2fr) minmax(240px,.8fr); column-gap: 48px; }
+  .destination-photography-tours-heading .eyebrow { grid-column: 1/-1; }
+  .destination-photography-tour-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .destination-photography-tour-grid:has(>.destination-photography-tour:only-child) { grid-template-columns: minmax(0,1fr); }
+  .destination-photography-tour-grid:has(>.destination-photography-tour:only-child) .destination-photography-tour { grid-template-columns: minmax(0,1fr); grid-template-rows: auto 1fr; }
+  .destination-photography-tour-grid:has(>.destination-photography-tour:only-child) .destination-photography-tour-image { height: auto; min-height: 0; aspect-ratio: 16/9; }
+  .destination-photography-tour-grid:has(>.destination-photography-tour:only-child) .destination-photography-tour-copy { padding: clamp(28px,5vw,48px); }
+  .destination-photography-tour-grid:has(>.destination-photography-tour:only-child) .destination-photography-tour h3 { max-width: 18ch; font-size: clamp(2rem,5vw,3.4rem); line-height: 1; }
+}
+@media (max-width:620px) {
+  .destination-photography-tours { padding: 72px 0 84px; }
+  .destination-photography-tours-heading { display: block; margin-bottom: 32px; }
+  .destination-photography-tours-heading h2 { margin-top: 12px; font-size: clamp(32px,8vw,50px); }
+  .destination-photography-tours-heading>p:last-child { margin-top: 20px; }
+  .destination-photography-tour-grid,.destination-photography-tour-grid:has(>.destination-photography-tour:nth-child(2):last-child) { grid-template-columns: minmax(0,1fr); }
+  .destination-photography-tour-grid:has(>.destination-photography-tour:only-child) .destination-photography-tour { grid-template-columns: minmax(0,1fr); grid-template-rows: auto 1fr; }
+  .destination-photography-tour-grid:has(>.destination-photography-tour:only-child) .destination-photography-tour-image { height: auto; min-height: 0; aspect-ratio: 4/3; }
+  .destination-photography-tour-copy { padding: 24px; }
+}

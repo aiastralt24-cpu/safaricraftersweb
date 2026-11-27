@@ -51,6 +51,15 @@ const primaryMenuItems = [
     image: photoExpedition.image
   },
   {
+    key: "mice",
+    label: "Corporate & MICE",
+    href: "/mice",
+    image: {
+      src: "/assets/destinations/kanha/field-photographs/8a6eba1b2e6a.webp",
+      alt: "A safari vehicle travelling through sunlit forest in Kanha, India"
+    }
+  },
+  {
     key: "guided-bespoke-safaris",
     label: "Bespoke Safaris",
     href: "/guided-bespoke-safaris",
@@ -75,7 +84,6 @@ const primaryMenuItems = [
 ];
 
 const secondaryMenuItems = [
-  { key: "mice", label: "Corporate Journeys", href: "/mice" },
   {
     key: "journal",
     label: "Journal",

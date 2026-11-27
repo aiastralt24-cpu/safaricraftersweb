@@ -138,7 +138,7 @@ export default async function JourneyDetailPage({ params }: Props) {
               ) : null}
               <dt>Group size</dt>
               <dd>{journey.groupSize}</dd>
-              <dt>Best months</dt>
+              <dt>Recommended months</dt>
               <dd>{journey.bestMonths}</dd>
               {journey.statesOrRegions?.length ? (
                 <>

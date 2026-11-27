@@ -7,7 +7,7 @@ import { createPortal } from "react-dom";
 import type { ImageAsset } from "@/lib/data";
 import "./MediaGallery.css";
 
-export function MediaGallery({ images, label = "Gallery", variant = "grid", maxImages, initialCount }: { images: ImageAsset[]; label?: string; variant?: "grid" | "story"; maxImages?: number; initialCount?: number }) {
+export function MediaGallery({ images, label = "Gallery", variant = "grid", maxImages, initialCount, showCredits = true }: { images: ImageAsset[]; label?: string; variant?: "grid" | "story"; maxImages?: number; initialCount?: number; showCredits?: boolean }) {
   const galleryId = useId();
   const [expanded, setExpanded] = useState(false);
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -15,8 +15,8 @@ export function MediaGallery({ images, label = "Gallery", variant = "grid", maxI
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const triggerRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const galleryImages = [...new Map(images.map(image => [image.src, image])).values()].slice(0, maxImages === undefined ? (variant === "story" ? 12 : 9) : Math.max(1, Math.min(30, Math.floor(maxImages))));
-
-  const visibleImages = initialCount && !expanded ? galleryImages.slice(0, initialCount) : galleryImages;
+  const revealLimit = initialCount ?? 6;
+  const visibleImages = !expanded && galleryImages.length > revealLimit ? galleryImages.slice(0, revealLimit) : galleryImages;
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -83,14 +83,14 @@ export function MediaGallery({ images, label = "Gallery", variant = "grid", maxI
           </button>
         ))}
       </div>
-      {initialCount && galleryImages.length > initialCount ? <button type="button" className="gallery-view-more" aria-expanded={expanded} aria-controls={galleryId} onClick={(event) => { const button = event.currentTarget; setExpanded(!expanded); if (expanded) requestAnimationFrame(() => button.scrollIntoView({block: "end", behavior: "instant"})); }}>{expanded ? "View less" : "View more"}<span aria-hidden="true">{expanded ? " −" : " +"}</span></button> : null}
+      {galleryImages.length > revealLimit ? <button type="button" className="gallery-view-more" aria-expanded={expanded} aria-controls={galleryId} onClick={(event) => { const button = event.currentTarget; setExpanded(!expanded); if (expanded) requestAnimationFrame(() => button.scrollIntoView({block: "end", behavior: "instant"})); }}>{expanded ? "Show less" : "Show more"}<span aria-hidden="true">{expanded ? " −" : " +"}</span></button> : null}
       {activeIndex !== null ? createPortal((
         <div className="media-lightbox" role="dialog" aria-modal="true" aria-label={`${label} image viewer`} onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
           <button ref={closeButtonRef} className="media-lightbox-close" type="button" onClick={close} aria-label="Close image viewer"><X aria-hidden="true" size={22} /><span>Close</span></button>
           {visibleImages.length > 1 ? <button className="media-lightbox-previous" type="button" onClick={() => move(-1)} aria-label="Previous image"><ChevronLeft aria-hidden="true" size={28} /></button> : null}
           <figure>
             <div className="media-lightbox-image"><img key={visibleImages[activeIndex].src} src={visibleImages[activeIndex].src} alt={visibleImages[activeIndex].alt} loading="eager" decoding="async" /></div>
-            <figcaption><p>{visibleImages[activeIndex].alt}</p><span>{visibleImages[activeIndex].credit} · {activeIndex + 1} / {visibleImages.length}</span></figcaption>
+            <figcaption><p>{visibleImages[activeIndex].alt}</p><span>{showCredits && visibleImages[activeIndex].credit ? `${visibleImages[activeIndex].credit} · ` : ""}{activeIndex + 1} / {visibleImages.length}</span></figcaption>
           </figure>
           {visibleImages.length > 1 ? <button className="media-lightbox-next" type="button" onClick={() => move(1)} aria-label="Next image"><ChevronRight aria-hidden="true" size={28} /></button> : null}
         </div>

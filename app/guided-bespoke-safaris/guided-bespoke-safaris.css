@@ -1,5 +1,5 @@
 .guided-page {
-  --guided-gutter: clamp(20px, 4.2vw, 72px);
+  --guided-gutter: max(20px, calc((100vw - var(--max)) / 2));
   --guided-canvas: 1480px;
   background: var(--bone);
   color: var(--soil);
@@ -371,7 +371,7 @@
 }
 
 @media (max-width: 760px) {
-  .guided-page { --guided-gutter: 18px; }
+  .guided-page { --guided-gutter: 20px; }
   .guided-hero { min-height: 0; padding-top: 78px; grid-template-columns: 1fr; }
   .guided-hero-media { position: relative; inset: auto; min-height: clamp(300px, 42svh, 420px); grid-row: 1; border-radius: 18px 18px 0 0; }
   .guided-hero-media::after { display: none; }

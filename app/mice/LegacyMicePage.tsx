@@ -8,7 +8,7 @@ import { breadcrumbSchema } from "@/lib/structured-data";
 import "../forms.css";
 import "./mice.css";
 
-export const metadata: Metadata = { title: "Corporate Travel & MICE | India & International", description: "Corporate travel and MICE in India and internationally: employee retreats, dealer incentives, distributor meets, channel partner journeys and client hospitality.", alternates: { canonical: "/mice" } };
+export const metadata: Metadata = { title: "Corporate & MICE | India & International", description: "Corporate travel and MICE in India and internationally: employee retreats, dealer incentives, distributor meets, channel partner journeys and client hospitality.", alternates: { canonical: "/mice" } };
 const formats = [
   { number: "01", title: "Incentive travel", copy: "Recognise employees, dealers, distributors and channel partners with incentive travel in India or overseas. Shape each reward journey around the achievement and the people behind it." },
   { number: "02", title: "Retreats, offsites & partner meets", copy: "Bring employees, dealers or distributors together for a company offsite, leadership retreat or partner meet. Balance business conversations with shared experiences and time to recharge." },
@@ -17,8 +17,8 @@ const formats = [
 ];
 export default function MicePage() {
   return <main className="mice-page">
-    <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Corporate Journeys & MICE", path: "/mice" }])} />
-    <PageHero title="Together, beyond the everyday." accent="Together," copy="Corporate travel and incentive journeys for employees, dealers, distributors, channel partners and clients—across India and international destinations." image={{src:"/assets/safari-crafters/golden-triangle-ae04a20e.jpg",alt:"Heritage architecture in India",credit:"Safari Crafters archive"}} meta="India & International · MICE" variant="destination" breadcrumbs={[{label:"Home",href:"/"},{label:"Corporate Journeys & MICE"}]} />
+    <JsonLd data={breadcrumbSchema([{ name: "Home", path: "/" }, { name: "Corporate & MICE", path: "/mice" }])} />
+    <PageHero title="Together, beyond the everyday." accent="Together," copy="Corporate travel and incentive journeys for employees, dealers, distributors, channel partners and clients—across India and international destinations." image={{src:"/assets/safari-crafters/golden-triangle-ae04a20e.jpg",alt:"Heritage architecture in India",credit:"Safari Crafters archive"}} meta="India & International · MICE" variant="destination" breadcrumbs={[{label:"Home",href:"/"},{label:"Corporate & MICE"}]} />
     <section className="container mice-intro"><div><p className="eyebrow">Corporate travel with purpose</p><h2>Reward achievement.<br /><em className="editorial-accent">Strengthen relationships.</em></h2></div><div><p>From dealer incentive trips in India to international client hospitality, a meaningful corporate journey begins with a clear purpose. Reward performance, build partner relationships, thank your clients or bring employees together.</p><p>Our corporate travel and MICE planning starts with your brief. Tell us what you want to achieve, and we’ll explore destinations, accommodation and experiences around your group’s priorities. You don’t need a finished itinerary to begin.</p><Link className="button button-solid" href="#corporate-enquiry">Plan a corporate journey</Link></div></section>
     <section className="mice-formats container" aria-label="Corporate travel formats">{formats.map(item => <article key={item.number}><span>{item.number}</span><h2>{item.title}</h2><p>{item.copy}</p></article>)}</section>
     <section className="container mice-destinations" aria-labelledby="mice-destinations-title">

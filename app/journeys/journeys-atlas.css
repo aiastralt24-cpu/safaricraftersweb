@@ -1,4 +1,5 @@
 .journey-atlas {
+  --journey-gutter: clamp(20px, 5vw, 72px);
   background: var(--paper);
   color: var(--soil);
 }
@@ -34,6 +35,12 @@
   padding: clamp(140px, 15vh, 190px) 0 clamp(54px, 7vh, 82px);
   flex-direction: column;
   justify-content: end;
+}
+
+/* Keep the title, filters and site wordmark on one shared responsive gutter. */
+.journey-atlas > .page-hero .page-hero-content {
+  box-sizing: border-box;
+  width: calc(100% - var(--journey-gutter) - var(--journey-gutter));
 }
 
 .journey-atlas-hero-copy > p,
@@ -83,7 +90,7 @@
 }
 
 .journey-atlas-collection {
-  padding: 0 max(64px, calc((100vw - 1400px) / 2)) clamp(110px, 10vw, 160px);
+  padding: 0 var(--journey-gutter) clamp(110px, 10vw, 160px);
   background: var(--paper);
 }
 
@@ -372,7 +379,7 @@
 
 @media (max-width: 1040px) {
   .journey-atlas-hero-copy { width: calc(100% - 64px); }
-  .journey-atlas-collection { padding-right: 32px; padding-left: 32px; }
+  .journey-atlas-collection { padding-right: var(--journey-gutter); padding-left: var(--journey-gutter); }
   .journey-atlas-filters { grid-template-columns: repeat(3, auto) 1fr; padding: 24px 0; row-gap: 10px; }
   .journey-atlas-filters button::after { bottom: 0; }
   .journey-atlas-filters > span { grid-column: 4; grid-row: 1 / span 2; }
@@ -387,7 +394,7 @@
   .journey-atlas-hero-copy { width: calc(100% - 40px); min-height: 720px; padding: 150px 0 58px; }
   .journey-atlas-hero-copy h1 { max-width: 9ch; font-size: clamp(3.6rem, 16vw, 5rem); }
   .journey-atlas-hero-copy > span { max-width: 28ch; font-size: 1rem; line-height: 1.5; }
-  .journey-atlas-collection { padding-right: 20px; padding-bottom: 96px; padding-left: 20px; }
+  .journey-atlas-collection { padding-right: var(--journey-gutter); padding-bottom: 96px; padding-left: var(--journey-gutter); }
   .journey-atlas-filters {
     display: grid;
     min-height: 0;

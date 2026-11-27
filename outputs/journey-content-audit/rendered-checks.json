@@ -1,0 +1,259 @@
+{
+  "results": [
+    {
+      "title": "Big Cats of India",
+      "status": 200,
+      "h1": "Big Cats of India",
+      "chapters": [
+        "01Ladakh · Snow leopardDays 2–9 / 8 nights",
+        "02Ranthambhore · Bengal tigerDays 10–14 / 5 nights",
+        "03Jawai · Indian leopardDays 15–17 / 3 nights",
+        "04Gir · Asiatic lionDays 18–20 / 3 nights"
+      ],
+      "bookends": [
+        "Day 1Arrival in Delhi+",
+        "Day 21Departure+"
+      ],
+      "emptyLists": 0,
+      "price": "Starting From $8500 per person",
+      "errors": []
+    },
+    {
+      "title": "Central India’s Six-Park Safari",
+      "status": 200,
+      "h1": "Central India’s Six-Park Safari",
+      "chapters": [
+        "01TadobaDays 2–5",
+        "02PenchDays 6–8",
+        "03KanhaDays 9–11",
+        "04BandhavgarhDays 12–14",
+        "05PannaDays 15–18",
+        "06SatpuraDays 19–21"
+      ],
+      "bookends": [
+        "Day 1Arrive in Delhi+",
+        "Day 22Departure+"
+      ],
+      "emptyLists": 0,
+      "price": "Starting From $8500 per person",
+      "errors": []
+    },
+    {
+      "title": "Desert Dune Lions",
+      "status": 200,
+      "h1": "Desert Dune Lions",
+      "chapters": [
+        "01Mumbai & GirDays 1–5",
+        "02VelavadarDays 6–7",
+        "03Rann of KutchDays 8–10",
+        "04JawaiDays 11–13",
+        "05Desert National ParkDays 14–16"
+      ],
+      "bookends": [],
+      "emptyLists": 0,
+      "price": "Price on request, based on travel dates, lodge selection, group size and final routing",
+      "errors": []
+    },
+    {
+      "title": "Golden Triangle & Tiger Safari",
+      "status": 200,
+      "h1": "Golden Triangle & Tiger Safari",
+      "chapters": [
+        "01AgraTailored to your dates",
+        "02RanthambhoreTailored to your dates",
+        "03JaipurTailored to your dates"
+      ],
+      "bookends": [
+        "Travel arrangementsDelhi+",
+        "Travel arrangementsDeparture+"
+      ],
+      "emptyLists": 2,
+      "price": "Price on request",
+      "errors": []
+    },
+    {
+      "title": "India’s Big Five Safari",
+      "status": 200,
+      "h1": "India’s Big Five Safari",
+      "chapters": [
+        "01KazirangaDays 2–4",
+        "02Jaipur & RanthambhoreDays 5–10",
+        "03GirDays 11–14"
+      ],
+      "bookends": [
+        "Day 1Delhi+",
+        "Day 15Travel to Mumbai · Departure+"
+      ],
+      "emptyLists": 0,
+      "price": "Starting From $5000 per person",
+      "errors": []
+    },
+    {
+      "title": "Small Cats of India",
+      "status": 200,
+      "h1": "Small Cats of India",
+      "chapters": [
+        "01Kolkata wetlandsDays 2–3",
+        "02VelavadarDays 4–8",
+        "03JawaiDays 9–14",
+        "04Desert National ParkDays 15–20"
+      ],
+      "bookends": [
+        "Day 1Arrive in Kolkata+",
+        "Day 21Departure from Jaisalmer+"
+      ],
+      "emptyLists": 0,
+      "price": "Price on request, based on travel dates, lodge selection, group size and final routing",
+      "errors": []
+    },
+    {
+      "title": "Wildlife of Ladakh",
+      "status": 200,
+      "h1": "Wildlife of Ladakh",
+      "chapters": [
+        "01LehDays 2–3",
+        "02HemisDays 4–8",
+        "03Pangong & HanleDays 9–12"
+      ],
+      "bookends": [
+        "Day 1Arrival in Delhi+",
+        "Day 13Departure+"
+      ],
+      "emptyLists": 0,
+      "price": "Price on request, based on travel dates, lodge selection, group size and final routing",
+      "errors": []
+    },
+    {
+      "title": "Royal Rajasthan Safari",
+      "status": 200,
+      "h1": "Royal Rajasthan Safari",
+      "chapters": [
+        "01DelhiDay 1",
+        "02RanthambhoreDays 2–4",
+        "03JaipurDays 5–6",
+        "04JaisalmerDays 7–8",
+        "05JodhpurDay 9",
+        "06JawaiDays 10–12",
+        "07UdaipurDays 13–14"
+      ],
+      "bookends": [
+        "Day 15Departure from Udaipur+"
+      ],
+      "emptyLists": 0,
+      "price": "Starting From $3500 per person",
+      "errors": []
+    },
+    {
+      "title": "Pink City with Pink Panthers",
+      "status": 200,
+      "h1": "Pink City with Pink Panthers",
+      "chapters": [
+        "01JaipurTailored to your dates",
+        "02JhalanaTailored to your dates"
+      ],
+      "bookends": [
+        "Travel arrangementsDelhi+",
+        "Travel arrangementsDeparture+"
+      ],
+      "emptyLists": 2,
+      "price": "Price on request",
+      "errors": []
+    },
+    {
+      "title": "Palaces and Tigers",
+      "status": 200,
+      "h1": "Palaces and Tigers",
+      "chapters": [
+        "01DelhiDay 1",
+        "02JaipurDays 2–3",
+        "03RanthambhoreDays 4–6",
+        "04AgraDays 7–8"
+      ],
+      "bookends": [],
+      "emptyLists": 0,
+      "price": "Price on request, based on travel dates, lodge selection, group size and final routing",
+      "errors": []
+    },
+    {
+      "title": "The Southern Arc",
+      "status": 200,
+      "h1": "The Southern Arc",
+      "chapters": [
+        "01KabiniDays 2–4",
+        "02BandipurDays 5–7",
+        "03Coimbatore & AnamalaisDays 8–9",
+        "04EravikulamDays 10–11"
+      ],
+      "bookends": [
+        "Day 1Bengaluru+"
+      ],
+      "emptyLists": 0,
+      "price": "Starting From $2900 per person",
+      "errors": []
+    },
+    {
+      "title": "Terrific Terai",
+      "status": 200,
+      "h1": "Terrific Terai",
+      "chapters": [
+        "01CorbettDays 2–5",
+        "02RajajiDays 6–8",
+        "03PilibhitDays 9–11",
+        "04DudhwaDays 12–14"
+      ],
+      "bookends": [
+        "Day 1Arrive in Delhi+"
+      ],
+      "emptyLists": 0,
+      "price": "Price on request, based on travel dates, lodge selection, group size and final routing",
+      "errors": []
+    },
+    {
+      "title": "Trail of the Himalayan Firefox",
+      "status": 200,
+      "h1": "Trail of the Himalayan Firefox",
+      "chapters": [
+        "01SingalilaDays 2–6",
+        "02Kaziranga & Gibbon SanctuaryDays 7–11"
+      ],
+      "bookends": [
+        "Day 1Delhi+",
+        "Day 12Departure to Delhi+"
+      ],
+      "emptyLists": 0,
+      "price": "Starting From $3500 per person",
+      "errors": []
+    },
+    {
+      "title": "Uttarakhand Circuit",
+      "status": 200,
+      "h1": "Uttarakhand Circuit",
+      "chapters": [
+        "01CorbettDays 2–5",
+        "02RajajiDays 6–8",
+        "03Chopta, Pangot & SattalDays 9–13"
+      ],
+      "bookends": [
+        "Day 1Arrival in Delhi+",
+        "Day 14Return to Delhi+"
+      ],
+      "emptyLists": 0,
+      "price": "Price on request, based on travel dates, lodge selection, group size and final routing",
+      "errors": []
+    }
+  ],
+  "listing": [
+    "/journeys/big-cats-of-india",
+    "/journeys/heart-of-the-wildcentral-indias-six-park-safari",
+    "/journeys/whiskers-stripes-and-roarssafari-adventures-with-indias-big-cats",
+    "/journeys/palaces-and-tigers",
+    "/journeys/southern-splendourwhere-forests-hills-wildlife-converge",
+    "/journeys/trail-of-the-himalayan-firefox-a-red-panda-rhino-expedition",
+    "/journeys/deserts-lions-dunesan-expedition-into-indias-wild-heart",
+    "/journeys/phantoms-of-the-wild-indias-elusive-small-cats-safari",
+    "/journeys/where-rivers-forests-tigers-thriveterrific-terai",
+    "/journeys/roar-trumpet-wingbeat-uttarakhands-wilderness-circuit",
+    "/journeys/where-sky-meets-earthladakh-realm-of-the-snow-leopard",
+    "/journeys/royal-rajasthan-safari"
+  ]
+}

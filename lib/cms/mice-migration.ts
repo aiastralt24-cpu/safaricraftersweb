@@ -28,7 +28,7 @@ export function planMiceMigration(currentHashes:unknown,mediaBindings:unknown=[]
  data[0]={...data[0],...media(data[0].image,data[0].credit)};delete data[0].credit;
  data[3].items=data[3].items.map((item:any)=>({...item,...media(item.image)}));
  if(form)data[5].form={recordId:form};
- const checked=validateComposition({schemaVersion:1,title:'Corporate Travel & MICE',sections:miceSectionKinds.map((kind,i)=>({...createMiceSection(kind,`mice-section-${i+1}`),data:miceSectionSchemas[kind].parse(data[i])}))});
+ const checked=validateComposition({schemaVersion:1,title:'Corporate & MICE',sections:miceSectionKinds.map((kind,i)=>({...createMiceSection(kind,`mice-section-${i+1}`),data:miceSectionSchemas[kind].parse(data[i])}))});
  if(!checked.valid||!checked.page)throw Error('Invalid MICE migration composition.');
  const seo=pageSeoSchema.parse({...newPageSeo(),title:desktop.metadata.title,description:desktop.metadata.description,canonical:desktop.metadata.canonical});
  return {mode:'review-only' as const,readyToApply:false as const,path:'/mice',sourceProof:proof,previewPayload:{composition:checked.page,seo},mediaBindings:bindings,missingMedia:inventory.media.filter(m=>!bindings.some(b=>b.sourcePath===m.sourcePath)),formId:form,legacyForm:structuredClone(oldForm),metadata:structuredClone(desktop.metadata),findings:[

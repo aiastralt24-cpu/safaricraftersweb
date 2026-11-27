@@ -30,7 +30,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { MediaGallery } from "@/components/MediaGallery";
 import { RegionalAtlasPage } from "@/components/RegionalAtlasPage";
-import { destinations, expeditions, getCountryAtlas, getCountryBySlug, getDestination, getRegionalAtlas, getRegionalAtlases } from "@/lib/data";
+import { destinations, getCountryAtlas, getCountryBySlug, getDestination, getDestinationExpeditions, getRegionalAtlas, getRegionalAtlases } from "@/lib/data";
 import { getFieldIntelligence } from "@/lib/luxury";
 import { getCountryHeroImage, getDestinationHeroImage, isApprovedEditorialImage } from "@/lib/media";
 import { destinationSeo, getDestinationFaqs, getDestinationPairings, getRelatedJourneys } from "@/lib/content-intelligence";
@@ -159,9 +159,7 @@ export default async function DestinationDetailPage({ params }: Props) {
   const faqs = getDestinationFaqs(destination);
   const pairings = getDestinationPairings(destination);
   const relatedJourneys = getRelatedJourneys(destination);
-  const relatedExpeditions = expeditions.filter((expedition) =>
-    destination.expeditions.some((title) => title.toLowerCase() === expedition.title.toLowerCase())
-  );
+  const relatedExpeditions = getDestinationExpeditions(destination);
   const parentAtlas = getRegionalAtlases().find((item) => item.continent === destination.continent);
   const parentCountry = getCountryAtlas().find((item) => item.continent === destination.continent && item.country === destination.country);
   const breadcrumbs = [

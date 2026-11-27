@@ -6,7 +6,7 @@ export const pageTemplates=[
  {id:'blank',label:'Blank page draft',title:'New page',path:''},
  {id:'tanzania',label:'Tanzania country draft',title:'Tanzania',path:'/destinations/tanzania'},
  {id:'kenya',label:'Kenya country draft',title:'Kenya',path:'/destinations/kenya'},
- {id:'mice',label:'Corporate Travel & MICE draft',title:'Corporate Travel & MICE',path:'/mice'},
+ {id:'mice',label:'Corporate & MICE draft',title:'Corporate & MICE',path:'/mice'},
  {id:'aviation',label:'Private Aviation draft',title:'Private Aviation',path:'/private-aviation'},
  {id:'guided',label:'Bespoke Safaris draft',title:'Bespoke Safaris',path:'/guided-bespoke-safaris'},
  {id:'concept',label:'Concept page draft',title:'Safari Crafters Concept',path:'/concept'},

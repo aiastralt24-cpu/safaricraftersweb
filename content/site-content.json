@@ -2895,7 +2895,9 @@
         "Palaces and Tigers",
         "Royal Rajasthan Safari"
       ],
-      "expeditions": [],
+      "expeditions": [
+        "ranthambhore-photography-expedition"
+      ],
       "category": "Destination guide",
       "continent": "India",
       "country": "India",
@@ -3810,7 +3812,9 @@
       "journeys": [
         "Central India’s Six-Park Safari"
       ],
-      "expeditions": [],
+      "expeditions": [
+        "kanha-wildlife-photography-expedition"
+      ],
       "category": "Destination guide",
       "continent": "India",
       "country": "India",
@@ -4115,7 +4119,9 @@
         "A considered starting point, not a fixed package"
       ],
       "journeys": [],
-      "expeditions": [],
+      "expeditions": [
+        "tadoba-wildlife-photography-expedition"
+      ],
       "habitat": "Tadoba does not have a grand scale. It does not need it. Its drama comes rather from proximity, in its dry deciduous forest where, also, teak rises above bamboo and water is often surrounded by grasslands. Rocky outcrops crop up like delightful interruptions to the trees, a lake reflects the sky.\n\nAnd there is life everywhere. Chital in herds and sambar looking like paintings when they are still. Langurs high and playful in the canopy while a peacock cackle rends the air from a distance. If you are fortunate, there will be fresh pugmarks in the dust. Tadoba's landscape is a primordial mosaic of rocky cliffs, rolling meadows, dense forests, deep valleys and water bodies including Tadoba Lake, Kolsa Lake and the Andhari River. And the wildlife can be beheld in any of these settings as backdrops.",
       "idealStay": "4–6 nights",
       "gateway": "Fly to Nagpur and drive onwards to Tadoba",
@@ -4262,7 +4268,9 @@
       "journeys": [
         "Central India’s Six-Park Safari"
       ],
-      "expeditions": [],
+      "expeditions": [
+        "panna-photography-expedition"
+      ],
       "category": "Destination guide",
       "continent": "India",
       "country": "India",
@@ -4501,7 +4509,7 @@
         "Trail of the Himalayan Firefox"
       ],
       "expeditions": [
-        "Kaziranga Wildlife Photography Expedition"
+        "kaziranga-wildlife-photography-expedition"
       ],
       "category": "Destination guide",
       "continent": "India",
@@ -5527,7 +5535,9 @@
         "A considered starting point, not a fixed package"
       ],
       "journeys": [],
-      "expeditions": [],
+      "expeditions": [
+        "great-migration-photography-expedition"
+      ],
       "habitat": "Stand in any corner of it, and you’ll see why it’s called the Mara – ‘spotted’ or ‘mottled’ in Maa, the language of the Maasai. Indeed when seen from a bird’s view, the grassland is broken by an acacia here, a few short trees there, a thicket perhaps, aggregating the illusion of a spotted animal’s coat. Several rivers run through it like the arteries of a beating heart, including the titular Mara and the storied Talek, the centerstage of the perpetual migration struggle. The sky feels like a projector screen. Intensely blue-grey pregnant with rain one moment, breaking into double rainbows in another, and exploding into an impossibility of hues at sunset, as if propped up by the slender necks of journeying giraffes. The land undulates. Herds of zebras or ostrich, buffalo, topi, lines of wildebeest, prides of lion in the golden grass and elephants gliding with silent weight, as if together restrain this verdant mosaic from floating off into the sky. It’s a magical land of unparalleled wonders, that somehow, every time, trounces its own reputation.",
       "idealStay": "4 nights",
       "gateway": "By road or light aircraft from Nairobi",
@@ -5955,7 +5965,7 @@
       ],
       "journeys": [],
       "expeditions": [
-        "Laikipia Black Leopard Expedition"
+        "laikipia-black-leopard-expedition"
       ],
       "habitat": "Laikipia is especially suited to travellers who have already experienced the classic African safari circuit in Kenya or who want their first African safari to feel more individual than voguish.\n\nPrivate conservancies offer a quieter pace to your travel and, depending on the conservancy and property, greater flexibility in how the day plays out. Night drives add another dimension to your wildlife experience in Laikipia, bringing nocturnal predators and species into the forefront, which are rarely encountered during conventional daytime safaris.\n\nWild dogs, striped hyenas, elephants, Grevy's zebras and other antelope share the landscape with leopards and other predators. Unlike other more popular Kenyan destinations, this may not mean a safari of constant activity, but we craft our Laikipia itinerary for those who have the patience to pay undivided attention to everything they behold in the natural world.",
       "idealStay": "4 nights / 5 days",
@@ -9260,7 +9270,7 @@
       ],
       "journeys": [],
       "expeditions": [
-        "The Pantanal Wetlands"
+        "the-pantanal-wetlands"
       ],
       "habitat": "Seasonally flooded grassland, gallery forest, river channels, oxbow lakes and ranchland",
       "idealStay": "4-5 nights in one sector; 7 nights when combining north and south",
@@ -11467,7 +11477,7 @@
       "highlights": [],
       "journeys": [],
       "expeditions": [
-        "Svalbard Expedition"
+        "svalbard-expedition"
       ],
       "category": "Destination guide",
       "continent": "Arctic",
@@ -11867,7 +11877,9 @@
         "Responsible, sighting-led wildlife observation"
       ],
       "journeys": [],
-      "expeditions": [],
+      "expeditions": [
+        "corbett-wildlife-photography-expedition"
+      ],
       "habitat": "Sal forest, riverine belts, grasslands, marshes and Shivalik ridges",
       "idealStay": "4 nights, longer when a specific zone or forest rest-house rhythm is central to the brief",
       "gateway": "Ramnagar is the practical park gateway; arrivals are planned by road or rail, with airport routing assessed from Delhi or Pantnagar",
@@ -12274,7 +12286,9 @@
         "Responsible, sighting-led wildlife observation"
       ],
       "journeys": [],
-      "expeditions": [],
+      "expeditions": [
+        "bharatpur-photography-expedition"
+      ],
       "habitat": "Managed freshwater wetland, flooded grassland, woodland, swamp and open water",
       "idealStay": "2-3 nights, with additional mornings for specialist bird photography",
       "gateway": "Agra is approximately 50 km away; Delhi and Jaipur can be incorporated into a wider private road route",
@@ -12802,7 +12816,7 @@
         "openingHeadline": "Where the wild is still elemental.",
         "landscapeHeadline": "A landscape forged by fire and water.",
         "landscapeCopy": "Kamchatka is a land of extremes. More than a hundred volcanoes punctuate the peninsula, many of them active, while glaciers descend from its high mountains towards forests, tundra and the Pacific coast. The landscape is part of the UNESCO-listed Volcanoes of Kamchatka World Heritage property, recognised for its extraordinary volcanic and glacial scenery and rich wildlife. Then there are the rivers. Almost every major watercourse becomes part of an extraordinary seasonal drama as Pacific salmon return from the ocean to spawn. Kuril Lake, one of the great destinations in southern Kamchatka, is the largest spawning ground for sockeye salmon in Eurasia; in some years, millions of fish arrive, attracting vast numbers of brown bears and sea eagles. From a helicopter, the scale becomes almost difficult to comprehend: volcanic cones rising beyond untouched valleys, rivers threading through tundra, glacial ridges meeting dark ocean. On the ground, the experience is much more intimate – the sound of a river, the sudden appearance of a bear, the shadow of an eagle crossing the landscape. So, be in Kamchatka for this and more.",
-        "wildlifeHeadline": "Come for the brown bear and a bigger world it belongs to.",
+        "wildlifeHeadline": "The wild beyond the bears.",
         "wildlifeCopy": "Kamchatka’s brown bears are its most beloved muse, and rightly so. During the salmon runs, bears gather along rivers and lakes to fish, feed and work out their remarkable seasonal abundance. At places such as Kuril Lake, August and September can offer extraordinary opportunities to observe this behaviour in the wild.\n\nBut the bear is only one part of the story. A morning may begin beside a salmon river and end beneath a smoking volcano. A boat journey can bring Steller sea lions, sea otters, seabirds or, with a little more luck, whales into view. Steller’s sea eagles patrol the rivers, while wolverines, reindeer, sable and other wildlife also inhabit the peninsula’s forests and tundra. The magic lies in this combination. Few wilderness journeys promise such intimate encounters with wildlife and such immense geological drama. In Kamchatka, the landscape is the backdrop to the animal’s story.",
         "factsLabel": "Highlights",
         "relatedLabel": "Related destinations",
@@ -13551,8 +13565,8 @@
       "bestMonths": "December departure",
       "species": "Wildlife, behaviour and atmospheric forest landscapes",
       "equipment": "24-70mm for landscapes, 70-200mm for environmental wildlife images, 400-600mm as the primary wildlife range, plus a bean bag, spare batteries, memory cards and a lens-cleaning kit",
-      "description": "A premium wildlife photography journey through Kanha's meadows, sal forests and remarkable wildlife, shaped around winter light, fieldcraft and thoughtful mentoring.",
-      "intro": "Kanha is one of Central India's most beautiful wildlife landscapes, with vast meadows, sal and bamboo forests, and remarkable wildlife diversity. Winter brings misty mornings, soft golden light and atmospheric landscapes that create exceptional photography opportunities.\n\nThis journey is designed not simply around sightings, but around learning to work with light, habitat, behaviour and composition. Across seven morning and afternoon safaris, guests receive on-field photography guidance and evening image-review sessions.\n\nThe expedition welcomes experienced wildlife photographers, enthusiasts, beginners looking to learn, wildlife travellers and accompanying non-photographers.",
+      "description": "Five days and seven safaris in Kanha, with field guidance and evening image reviews for photographers and wildlife enthusiasts.",
+      "intro": "Kanha’s open meadows, sal forest and bamboo thickets offer very different ways to photograph the wild. In December, cool mornings and soft light bring atmosphere to the landscape. The aim is to spend time observing behaviour, reading the light and making considered images, rather than rushing from sighting to sighting.\n\nThe five-day programme includes seven safaris, photography guidance from Team Safari Crafters in the field, and evening image reviews. Practise observation and composition on each drive, then review your frames and carry those insights into the next outing.\n\nPhotographers at every experience level are welcome, along with wildlife enthusiasts and non-photographers travelling with them. No previous photography experience is required.",
       "image": {
         "src": "/assets/destinations/kanha/field-photographs/7e97ab33488f.webp",
         "alt": "Tiger walking along a misty forest track in Kanha",
@@ -15947,6 +15961,163 @@
         "title": "Snow Leopard Photography Expedition | 1–11 March 2027",
         "description": "Track snow leopards in Spiti Valley on an 11-day expedition from Chandigarh, with six tracking days around Kibber. $4,450 per person plus 5% GST."
       }
+    },
+    {
+      "slug": "great-migration-photography-expedition",
+      "geography": "International",
+      "title": "The Great Migration",
+      "category": "Photography Tours",
+      "skill": "Wildlife photography guidance in the field",
+      "groupSize": "Small-group expedition",
+      "duration": "6 days / 5 nights",
+      "bestMonths": "31 July to 5 August 2027",
+      "species": "Wildebeest, zebra and the wildlife of the Maasai Mara",
+      "equipment": "24–70 mm for landscapes, 70–200 mm for wildlife in context, 400 mm or 600 mm for distant subjects, plus spare batteries, memory cards, camera cleaning kit, dust protection and a photography bean bag.",
+      "description": "Six days in Kenya’s Maasai Mara, with extended time in the field, full-day game drives and photography guidance during the Great Migration season.",
+      "intro": "Thousands of wildebeest. Clouds of dust. Endless plains. Life in constant motion.\n\nJoin Team Safari Crafters for a six-day wildlife photography expedition into the heart of Kenya’s Maasai Mara, timed for the Great Migration season.\n\nWith extended hours in the field, full-day game drives and photography guidance, this expedition is designed to make the most of the wildlife, dramatic landscapes and unpredictable moments of the African wilderness. Herd movements and river crossings depend on natural conditions and cannot be guaranteed.",
+      "image": {
+        "src": "/assets/expeditions/masai-mara-migration/08.webp",
+        "alt": "Mara in a cloud of dust",
+        "credit": "Safari Crafters archive"
+      },
+      "gallery": [
+        {
+          "src": "/assets/expeditions/masai-mara-migration/01.webp",
+          "alt": "A river of dust",
+          "credit": "Safari Crafters archive"
+        },
+        {
+          "src": "/assets/expeditions/masai-mara-migration/02.webp",
+          "alt": "The herds in motion",
+          "credit": "Safari Crafters archive"
+        },
+        {
+          "src": "/assets/expeditions/masai-mara-migration/03.webp",
+          "alt": "Across the crossing",
+          "credit": "Safari Crafters archive"
+        },
+        {
+          "src": "/assets/expeditions/masai-mara-migration/04.webp",
+          "alt": "Dust and light",
+          "credit": "Safari Crafters archive"
+        },
+        {
+          "src": "/assets/expeditions/masai-mara-migration/05.webp",
+          "alt": "A moment of movement",
+          "credit": "Safari Crafters archive"
+        },
+        {
+          "src": "/assets/expeditions/masai-mara-migration/06.webp",
+          "alt": "The river’s edge",
+          "credit": "Safari Crafters archive"
+        },
+        {
+          "src": "/assets/expeditions/masai-mara-migration/07.webp",
+          "alt": "Through the shallows",
+          "credit": "Safari Crafters archive"
+        },
+        {
+          "src": "/assets/expeditions/masai-mara-migration/09.webp",
+          "alt": "Zebra in the wake",
+          "credit": "Safari Crafters archive"
+        }
+      ],
+      "mentor": "Team Safari Crafters",
+      "guide": "Local safari guide",
+      "date": "31 July to 5 August 2027",
+      "price": "Enquire for pricing",
+      "route": "Nairobi → Maasai Mara → Nairobi",
+      "highlights": [
+        "Six days and five nights in the Maasai Mara",
+        "Return charter flight transfers between Nairobi and Maasai Mara",
+        "Four full-day wildlife game drives with packed picnic lunches",
+        "Arrival evening and departure morning safaris, subject to timings",
+        "Wildlife photography guidance in the field",
+        "Opportunities to photograph migration herds, wildlife behaviour and river crossings",
+        "Suitable for beginners, experienced photographers and wildlife enthusiasts"
+      ],
+      "inclusions": [
+        "Five nights of accommodation",
+        "Return charter flights between Nairobi and Maasai Mara",
+        "Four full-day game drives, plus arrival evening and departure morning safaris subject to timings",
+        "Safari vehicle and guide arrangements",
+        "Park or conservancy fees as specified",
+        "Meals and drinking water",
+        "Local airstrip transfers",
+        "Photography guidance"
+      ],
+      "exclusions": [
+        "International flights",
+        "Travel insurance",
+        "Personal expenses, laundry and alcoholic beverages",
+        "Tips and gratuities",
+        "Camera equipment",
+        "Additional activities and unspecified charges"
+      ],
+      "days": [
+        {
+          "label": "Day 1 · 31 July 2027",
+          "title": "Nairobi to the Maasai Mara",
+          "copy": "Take a charter flight from Nairobi to the Maasai Mara, then transfer to the selected accommodation and check in. An evening game drive may be possible, subject to arrival timings."
+        },
+        {
+          "label": "Day 2 · 1 August 2027",
+          "title": "Explore the Mara",
+          "copy": "Spend a full day exploring the landscape and wildlife photography opportunities, with a packed picnic lunch in the field."
+        },
+        {
+          "label": "Day 3 · 2 August 2027",
+          "title": "In search of the migration",
+          "copy": "Explore areas of wildlife and migration activity, depending on herd movement and prevailing conditions."
+        },
+        {
+          "label": "Day 4 · 3 August 2027",
+          "title": "The art of wildlife photography",
+          "copy": "A full day in the field exploring animal behaviour, changing light, action and environmental compositions."
+        },
+        {
+          "label": "Day 5 · 4 August 2027",
+          "title": "Into the African wilderness",
+          "copy": "Continue exploring the Mara ecosystem, responding to wildlife activity and photographic opportunities."
+        },
+        {
+          "label": "Day 6 · 5 August 2027",
+          "title": "The final safari",
+          "copy": "Enjoy a morning game drive, subject to timings, then fly by charter back to Nairobi. Confirm onward flight timing with the team before booking."
+        }
+      ],
+      "body": [
+        "Explore animal behaviour and anticipation, action and motion, creative compositions, natural light, environmental wildlife portraits, camera settings, field techniques and ethical wildlife photography. Guidance is offered in the field and adapted to the opportunities of the day.",
+        "The Maasai Mara offers more than migration viewing: open grasslands, riverine forests and seasonal waterways support lions, leopards, cheetahs, elephants, giraffes, zebras, wildebeest and many other species. The herds move unpredictably, and a particular sighting or river crossing cannot be promised.",
+        "Recommended kit includes a 24–70 mm lens for landscapes, 70–200 mm for wildlife in context, and a 400 mm or 600 mm lens for distant subjects. Bring spare batteries and memory cards, a cleaning kit, dust protection and a photography bean bag. Check charter baggage allowances before travel."
+      ],
+      "publicationStatus": "published",
+      "faqs": [
+        {
+          "question": "Are river crossings guaranteed?",
+          "answer": "No. Wildlife sightings, herd movements and river crossings are governed by natural conditions. The itinerary responds to activity and conditions on the ground."
+        },
+        {
+          "question": "Who can join the expedition?",
+          "answer": "The trip is suitable for photographers of all experience levels, nature enthusiasts and travellers interested in experiencing the Great Migration."
+        },
+        {
+          "question": "What photography equipment should I bring?",
+          "answer": "A useful kit includes a 24–70 mm lens, 70–200 mm lens, and a 400 mm or 600 mm lens, along with spare batteries, memory cards, dust protection and a bean bag. You do not need every focal length; check charter luggage limits."
+        },
+        {
+          "question": "What is included?",
+          "answer": "Five nights’ accommodation, return charter flights, scheduled game drives, safari vehicle and guide arrangements, fees as specified, meals and drinking water, airstrip transfers and photography guidance are included. Ask the team to confirm final accommodation and fee details."
+        }
+      ],
+      "departures": [
+        {
+          "date": "2027-07-31",
+          "endDate": "2027-08-05",
+          "status": "Available"
+        }
+      ],
+      "enquiryDeparture": "31 July to 5 August 2027"
     }
   ],
   "journal": [

@@ -6,8 +6,8 @@ import "./AtlasDepartures.css";
 export function AtlasDepartures({ id, expeditions, journeys = [] }: { id: string; expeditions: Expedition[]; journeys?: Journey[] }) {
   if (!expeditions.length && !journeys.length) return null;
   const rows = [
-    ...expeditions.map(item => ({ slug: item.slug, title: item.title, label: "Photography Tours", timingLabel: item.date ? "Departure" : "Best time", timing: item.date || item.bestMonths, duration: item.duration, href: `/photo-expeditions/${item.slug}`, cta: "View expedition" })),
-    ...journeys.map(item => ({ slug: item.slug, title: item.title, label: "Private journey", timingLabel: "Best time", timing: item.bestMonths, duration: item.duration, href: `/journeys/${item.slug}`, cta: "View journey" }))
+    ...expeditions.map(item => ({ slug: item.slug, title: item.title, label: "Photography Tours", timingLabel: item.date ? "Departure" : "Recommended months", timing: item.date || item.bestMonths, duration: item.duration, href: `/photo-expeditions/${item.slug}`, cta: "View expedition" })),
+    ...journeys.map(item => ({ slug: item.slug, title: item.title, label: "Private journey", timingLabel: "Recommended months", timing: item.bestMonths, duration: item.duration, href: `/journeys/${item.slug}`, cta: "View journey" }))
   ];
   return <section className="atlas-departures" aria-labelledby={`${id}-departures-title`}>
     <div className="container">

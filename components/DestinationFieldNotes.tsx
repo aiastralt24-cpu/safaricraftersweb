@@ -29,10 +29,9 @@ export function DestinationFieldNotes({ destination, notes }: { destination: str
   }
 
   return <section className="destination-field-notes" aria-labelledby="destination-field-notes-title">
-    <header className="container destination-field-notes-heading destination-editorial-heading">
+    <header className="container destination-field-notes-heading destination-editorial-heading no-intro">
       <p className="eyebrow">Field notes</p>
       <h2 id="destination-field-notes-title"><span>Read the <em className="editorial-accent">landscape.</em></span><span>Meet the <em className="editorial-accent">wild.</em></span></h2>
-      <p>A concise field guide to the landscape, its daily rhythm and the encounters that define it.</p>
     </header>
 
     <div className="container destination-field-notes-stage">

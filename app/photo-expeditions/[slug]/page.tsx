@@ -115,17 +115,16 @@ export default async function ExpeditionDetailPage({ params }: Props) {
       <div className="expedition-hero"><PageHero
         variant="destination"
         titleSize="compact"
+        showCredit={false}
         accent={expedition.heroTitle || heroSummary?.title || expedition.title}
         title={expedition.heroTitle || heroSummary?.title || expedition.title}
-        copy={expedition.heroCopy || expedition.description}
         image={heroImage}
-        meta="Photography Tours"
         breadcrumbs={breadcrumbs.map((item, index) => ({ label: index === breadcrumbs.length - 1 ? heroSummary?.title || item.name : item.name, ...(index < breadcrumbs.length - 1 ? { href: item.path } : {}) }))}
       /></div>
       <article className="section detail expedition-detail">
         <div className="container detail-grid">
           <div>
-            <h2 className="expedition-section-title">Photographer-led</h2>
+            <h2 className="expedition-section-title">Inside the expedition</h2>
             <EditorialProse
               text={intro}
               className="intro editorial-prose"
@@ -204,7 +203,7 @@ export default async function ExpeditionDetailPage({ params }: Props) {
               </div>
               <p>Wildlife encounters sit within a larger story of weather, terrain, patience and place.</p>
             </header>
-            <MediaGallery images={visualGallery} maxImages={30} initialCount={6} label={`${expedition.title} complete photographic journal`} />
+            <MediaGallery images={visualGallery} maxImages={30} initialCount={6} showCredits={false} label={`${expedition.title} complete photographic journal`} />
           </section>
         ) : null}
         <section data-tour-faq className={`container ${informationStyles.section}`} aria-labelledby="tour-faq-heading"><header className={informationStyles.intro}><p className="eyebrow">Photography tour questions</p><h2 id="tour-faq-heading">Before you <em className="editorial-accent">set out.</em></h2><p>Practical answers to help you prepare for your photography tour.</p></header><div className={informationStyles.questions}>{faqs.map(faq => <details key={faq.question} name="photography-faq"><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></section>

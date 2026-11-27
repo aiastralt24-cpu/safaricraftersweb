@@ -2,8 +2,6 @@
 
 import { homepage } from "@/lib/data";
 
-import { GuestNotes } from "@/components/GuestNotes";
-import { guestStories } from "@/lib/guest-notes";
 import { PreferredPartners } from "@/components/PreferredPartners";
 import { MiceSection } from "@/components/MiceSection";
 
@@ -23,7 +21,8 @@ import { destinations, expeditions, journeys, specialists, testimonials } from "
 const heroJourney = journeys[0];
 const featuredDestination = destinations.find((item) => item.slug === "jawai") ?? destinations[0];
 const photoExpedition = expeditions[0];
-const showHomepagePrivateAviation = true;
+const showHomepagePrivateAviation = false;
+const showHomepageCorporateJourneys = false;
 const showHomepageWildestPlaces = false;
 const showHomepageConservation = false;
 const showHomepagePhotographicWorlds = false;
@@ -201,6 +200,15 @@ const primaryMenuItems = [
     image: photoExpedition.image
   },
   {
+    key: "mice",
+    label: "Corporate & MICE",
+    href: "/mice",
+    image: {
+      src: "/assets/destinations/kanha/field-photographs/8a6eba1b2e6a.webp",
+      alt: "A safari vehicle travelling through sunlit forest in Kanha, India"
+    }
+  },
+  {
     key: "guided-bespoke-safaris",
     label: "Bespoke Safaris",
     href: "/guided-bespoke-safaris",
@@ -225,7 +233,6 @@ const primaryMenuItems = [
 ];
 
 const secondaryMenuItems = [
-  { key: "mice", label: "Corporate Journeys", href: "/mice" },
   {
     key: "journal",
     label: "Journal",
@@ -876,7 +883,7 @@ export function ConceptExperience() {
         </div>
       </section> : null}
 
-      <MiceSection />
+      {showHomepageCorporateJourneys ? <MiceSection /> : null}
 
       {showHomepagePrivateAviation ? <section className="concept-private-aviation" aria-labelledby="private-aviation-title" data-nav-label="Private jet safaris" data-concept-reveal>
         <div className="concept-private-aviation-panel">
@@ -926,7 +933,6 @@ export function ConceptExperience() {
 
       <PreferredPartners />
 
-      <GuestNotes stories={guestStories} compact />
 
       <section className="concept-concierge" data-nav-label="Begin your journey" data-concept-reveal>
         <div>
