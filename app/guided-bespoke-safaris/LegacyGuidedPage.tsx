@@ -175,8 +175,8 @@ export default function GuidedBespokeSafarisPage() {
           <Link href="/journeys" data-guided-reveal>
             <div className="guided-path-image">
               <Image
-                src="/assets/safari-crafters/golden-triangle-ae04a20e.jpg"
-                alt="Humayun's Tomb within a private India journey"
+                src="/assets/safari-crafters/rajasthan-f9e7e178.jpg"
+                alt="A tiger moving through stone ruins in Rajasthan"
                 fill
                 sizes="(max-width: 720px) 100vw, 50vw"
               />

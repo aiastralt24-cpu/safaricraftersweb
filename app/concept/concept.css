@@ -3943,7 +3943,7 @@ body:has(.concept-page) .site-header {
 .concept-cinema-ledger dd { line-height: 1.35; }
 
 .concept-expedition-calendar {
-  padding-top: clamp(110px, 11vw, 170px);
+  padding-top: clamp(56px, 6vw, 84px);
   padding-bottom: clamp(100px, 10vw, 150px);
   background: var(--paper);
 }
@@ -4013,6 +4013,7 @@ body:has(.concept-page) .site-header {
 
 .concept-expedition-board-copy h3 { margin: 0; color: var(--bone); font-family: var(--font-display); font-size: clamp(2rem,2.6vw,2.8rem); font-weight: 300; letter-spacing: -.035em; line-height: .94; }
 .concept-expedition-board-copy time { margin-top: 12px; color: var(--bone); font-family: var(--font-display); font-size: 1rem; }
+.concept-expedition-board-status { margin-top: 8px; font-size: .75rem; font-weight: 600; line-height: 1.5; white-space: nowrap; }
 .concept-expedition-board-meta { margin-top: 5px; color: rgba(var(--rgb-bone), .68); font-size: .7rem; line-height: 1.4; }
 .concept-expedition-board-copy > strong { display: inline-flex; width: fit-content; min-height: 32px; align-items: center; gap: 8px; margin-top: 12px; border-bottom: 1px solid rgba(var(--rgb-brass), .72); color: var(--brass-light); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; }
 
@@ -4023,6 +4024,7 @@ body:has(.concept-page) .site-header {
   .concept-expedition-board-card { width: min(82vw,340px); min-width: min(82vw,340px); }
   .concept-expedition-board-copy { padding: 20px; }
   .concept-expedition-board-copy h3 { font-size: clamp(2rem,10vw,2.6rem); }
+  .concept-expedition-board-status { font-size: clamp(.62rem,2.8vw,.75rem); }
 }
 
 .concept-departure-editorial {
@@ -4424,7 +4426,7 @@ body:has(.concept-page) .site-header {
   .concept-cinema-frame { order: 3; }
   .concept-cinema-ledger { order: 4; }
   .concept-cinema-frame figcaption { top: 22px; }
-  .concept-expedition-calendar { padding-top: 86px; padding-bottom: 90px; }
+  .concept-expedition-calendar { padding-top: 52px; padding-bottom: 90px; }
   .concept-departure-editorial { gap: 34px; }
   .concept-departure-feature { min-height: 480px; }
   .concept-departure-feature-copy h3 { font-size: clamp(2.5rem, 12vw, 3.8rem); }
@@ -5186,7 +5188,7 @@ body:has(.concept-page) .site-header {
 
 /* Homepage narrative order: story and proof share one compact credibility chapter. */
 .concept-story-proof {
-  padding: clamp(92px, 9vw, 148px) var(--concept-gutter) clamp(72px, 7vw, 112px);
+  padding: clamp(56px, 6vw, 88px) var(--concept-gutter) clamp(72px, 7vw, 112px);
   border-bottom: 1px solid rgba(var(--rgb-soil), .12);
   background: var(--cream);
   color: var(--soil);
@@ -5196,9 +5198,9 @@ body:has(.concept-page) .site-header {
   display: grid;
   width: min(var(--concept-canvas), 100%);
   margin: 0 auto;
-  grid-template-columns: minmax(0, 1.25fr) minmax(340px, .7fr);
-  gap: clamp(64px, 9vw, 150px);
-  align-items: end;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr);
+  gap: clamp(48px, 5vw, 88px);
+  align-items: center;
 }
 
 .concept-story-proof-intro > div:first-child > p {
@@ -5308,7 +5310,7 @@ body:has(.concept-page) .site-header {
 }
 
 @media (max-width: 680px) {
-  .concept-story-proof { padding: 76px 20px 64px; }
+  .concept-story-proof { padding: 50px 20px 64px; }
   .concept-story-proof h2 { font-size: clamp(3rem, 13.5vw, 4.25rem); }
   .concept-story-proof .concept-legacy-ledger { margin-top: 48px; }
   .concept-story-proof .concept-legacy-ledger > p { color: rgba(var(--rgb-soil), .64); }

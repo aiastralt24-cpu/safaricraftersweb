@@ -215,6 +215,208 @@
   }
 }
 
+/* Homepage offer grid: five distinct ways to travel, led by private journeys. */
+.concept-journey-types {
+  padding: clamp(52px, 5vw, 80px) var(--concept-gutter) clamp(76px, 7vw, 112px);
+  background: #f3f0e8;
+  color: var(--soil);
+}
+
+.concept-journey-types-heading {
+  display: grid;
+  width: min(var(--concept-canvas), 100%);
+  grid-template-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 16px 64px;
+  margin: 0 auto clamp(24px, 2.2vw, 34px);
+}
+
+.concept-journey-types-eyebrow {
+  grid-column: 1 / -1;
+  margin: 0 0 4px;
+  color: var(--brass);
+  font-size: var(--type-label);
+  font-weight: 700;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+
+.concept-journey-types-heading h2 {
+  max-width: none;
+  margin: 0;
+  color: var(--soil);
+  font-family: var(--font-display);
+  font-size: var(--concept-section-title);
+  font-weight: 300;
+  letter-spacing: -.025em;
+  line-height: 1;
+  text-wrap: nowrap;
+}
+
+.concept-journey-types-heading h2 em { color: var(--brass); }
+
+.concept-journey-types-grid {
+  display: grid;
+  width: min(var(--concept-canvas), 100%);
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: minmax(390px, auto) minmax(230px, auto);
+  gap: 14px;
+  margin-inline: auto;
+}
+
+.concept-journey-types-grid > .concept-journey-type-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  min-height: 240px;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  isolation: isolate;
+  grid-column: span 4;
+  padding: clamp(20px, 2vw, 30px);
+  border: 0;
+  border-radius: 7px;
+  background: #334333;
+  color: #fffdf5;
+  text-align: left;
+  text-decoration: none;
+}
+
+.concept-journey-types-grid > .concept-journey-type-featured,
+.concept-journey-types-grid > .concept-journey-type-priority {
+  min-height: 390px;
+  grid-column: span 6;
+  padding: clamp(26px, 2.7vw, 40px);
+}
+
+.concept-journey-type-card img {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .65s cubic-bezier(.2,.65,.3,1);
+}
+
+.concept-journey-type-card::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11,17,12,.42) 0%, rgba(11,17,12,.04) 34%, rgba(11,17,12,.82) 100%);
+  content: "";
+}
+
+.concept-journey-type-copy {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+}
+
+.concept-journey-type-copy > span:first-child { display: grid; gap: 8px; }
+
+.concept-journey-type-copy strong {
+  color: #fffdf5;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.1vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: -.025em;
+  line-height: 1.02;
+}
+
+.concept-journey-type-featured .concept-journey-type-copy strong,
+.concept-journey-type-priority .concept-journey-type-copy strong {
+  max-width: 10ch;
+  font-size: clamp(2.6rem, 4vw, 4.5rem);
+}
+
+.concept-journey-type-copy small {
+  max-width: 35ch;
+  color: rgba(255,253,245,.86);
+  font-size: .83rem;
+  line-height: 1.5;
+}
+
+.concept-journey-type-arrow {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 38px;
+  place-items: center;
+  border: 1px solid rgba(255,253,245,.55);
+  border-radius: 50%;
+  color: white;
+  font-size: 1.05rem;
+  transition: background .2s ease, color .2s ease, transform .2s ease;
+}
+
+.concept-journey-type-card:focus-visible {
+  z-index: 1;
+  outline: 3px solid var(--brass);
+  outline-offset: 4px;
+}
+
+@media (hover: hover) {
+  .concept-journey-type-card:hover img { transform: scale(1.045); }
+  .concept-journey-type-card:hover .concept-journey-type-arrow { transform: translate(2px, -2px); background: #fffdf5; color: var(--soil); }
+}
+
+@media (max-width: 1050px) {
+  .concept-journey-types-heading { grid-template-columns: 1fr; gap: 18px 36px; }
+  .concept-journey-types-grid { grid-template-rows: minmax(340px, auto) minmax(220px, auto); gap: 12px; }
+  .concept-journey-types-grid > .concept-journey-type-card { grid-column: span 4; padding: 20px; }
+  .concept-journey-types-grid > .concept-journey-type-featured,
+  .concept-journey-types-grid > .concept-journey-type-priority { min-height: 340px; grid-column: span 6; padding: 26px; }
+  .concept-journey-type-copy strong { font-size: clamp(1.35rem, 2.6vw, 1.85rem); }
+}
+
+@media (max-width: 760px) {
+  .concept-journey-types { padding: 48px 22px 70px; }
+  .concept-journey-types-heading { grid-template-columns: 1fr; gap: 16px; margin-bottom: 22px; }
+  .concept-journey-types-eyebrow { margin-bottom: 0; }
+  .concept-journey-types-heading h2 { max-width: 12ch; font-size: var(--type-h2); text-wrap: balance; }
+  .concept-journey-types-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 10px; }
+  .concept-journey-types-grid > .concept-journey-type-card,
+  .concept-journey-types-grid > .concept-journey-type-featured,
+  .concept-journey-types-grid > .concept-journey-type-priority { min-height: 280px; grid-column: span 1; grid-row: auto; padding: 18px; }
+  .concept-journey-types-grid > .concept-journey-type-featured,
+  .concept-journey-types-grid > .concept-journey-type-priority { min-height: 360px; grid-column: 1 / -1; }
+  .concept-journey-type-copy { align-items: start; flex-direction: column; gap: 12px; }
+  .concept-journey-type-copy strong { font-size: clamp(1.45rem, 5.5vw, 2rem); }
+  .concept-journey-type-featured .concept-journey-type-copy strong,
+  .concept-journey-type-priority .concept-journey-type-copy strong { font-size: clamp(2.5rem, 9vw, 3.5rem); }
+  .concept-journey-type-copy small { font-size: .76rem; }
+  .concept-journey-type-arrow { width: 32px; height: 32px; flex-basis: 32px; }
+}
+
+@media (max-width: 430px) {
+  .concept-journey-types-grid { grid-template-columns: 1fr; }
+  .concept-journey-types-grid > .concept-journey-type-card { min-height: 260px; grid-column: 1; }
+  .concept-journey-types-grid > .concept-journey-type-featured,
+  .concept-journey-types-grid > .concept-journey-type-priority { min-height: 340px; grid-column: 1; }
+  .concept-journey-type-copy { align-items: end; flex-direction: row; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .concept-journey-type-card img, .concept-journey-type-arrow { transition: none; }
+}
+
+/* The older concept image rules constrain inline Next.js fill images in Chrome. */
+.concept-journey-types-grid > .concept-journey-type-card > img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  aspect-ratio: auto !important;
+  object-fit: cover !important;
+}
+
 /* Homepage rhythm: warm story, white ways, warm journeys, forest departures,
    warm aviation and white concierge. */
 .concept-page {

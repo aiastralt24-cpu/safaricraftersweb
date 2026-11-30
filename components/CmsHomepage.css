@@ -65,3 +65,9 @@ body:has(.cms-homepage) .cms-homepage > .site-header{display:grid}
 .cms-homepage-story:is(.background-forest,.background-ink) .concept-legacy-ledger{color:#f7f4eb}
 .cms-homepage-story:is(.background-forest,.background-ink) .concept-legacy-ledger dt{color:#d7b77c}
 .cms-homepage-story.align-center .concept-story-proof-copy>p{text-align:center}
+
+/* Keep the Concept page focused on its headings and calls to action. */
+.cms-concept-page .cms-home-journeys>header>div:last-child>p{display:none}
+.cms-concept-page .cms-homepage-story .concept-story-proof-copy>a{margin-top:0}
+.cms-concept-page .cms-home-journeys-grid>a>.eyebrow,
+.cms-concept-page .cms-home-journeys-grid>a>div>p:first-child{display:none}

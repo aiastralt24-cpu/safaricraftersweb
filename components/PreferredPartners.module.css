@@ -1,14 +1,14 @@
 .section { padding:clamp(56px,6vw,88px) max(24px,5vw); background:#fff; color:#25291f; }
-.inner { max-width:1440px; margin:auto; }
-.heading { text-align:center; }
+.inner { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:end; column-gap:40px; max-width:1440px; margin:auto; }
+.heading { text-align:left; }
 .heading :global(.eyebrow) { margin:0 0 16px; color:#8b6935; font-size:11px; font-weight:600; letter-spacing:.17em; line-height:1.6; }
 .heading h2 { font-family:var(--font-display); font-size:var(--type-h2); font-weight:400; line-height:1.08; letter-spacing:-.025em; margin:0; }
 .heading em { color:#8b6935; font-weight:400; }
-.filters { display:flex; justify-content:center; flex-wrap:wrap; gap:12px; margin:32px 0; }
+.filters { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:12px; margin:0 0 4px; }
 .filters button { min-height:48px; padding:12px 28px; border:1px solid #d4cbb9; background:white; color:#384034; font:inherit; font-size:14px; cursor:pointer; }
 .filters button[aria-pressed="true"] { background:#20372a; border-color:#20372a; color:#fff9eb; }
 
-.flow { overflow:hidden; mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent); padding-block:24px 12px; }
+.flow { grid-column:1 / -1; overflow:hidden; mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent); padding-block:24px 12px; }
 .track { display:flex; width:max-content; animation:partnerFlow var(--flow-duration) linear infinite; }
 .track[data-paused="true"], .flow:hover .track, .flow:focus-within .track { animation-play-state:paused; }
 .logos { display:flex; flex-shrink:0; gap:32px; padding:0 32px 0 0; margin:0; list-style:none; }
@@ -18,7 +18,8 @@
 @keyframes partnerFlow { to { transform:translateX(-50%); } }
 @media(hover:hover) { .filters button:hover:not([aria-pressed="true"]) { background:#f4f0e7; } }
 @media(max-width:600px) {
- .filters { gap:8px; margin:24px 0 12px; }
+ .inner { grid-template-columns:1fr; }
+ .filters { justify-content:flex-start; gap:8px; margin:24px 0 0; }
  .filters button { padding:10px 14px; font-size:12px; }
  .logos { gap:24px; padding-right:24px; }
  .logos li { width:150px; height:106px; }

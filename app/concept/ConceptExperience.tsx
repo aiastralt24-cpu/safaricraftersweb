@@ -661,59 +661,31 @@ export function ConceptExperience() {
       </section>
 
       <section className="concept-journey-types" id="ways-to-journey" aria-labelledby="journey-types-title" data-nav-label="Ways to journey">
-        <h2 id="journey-types-title">
-          Give your dream journeys<br />
-          <em>wings</em> and <em>paws.</em>
-        </h2>
+        <div className="concept-journey-types-heading">
+          <p className="concept-journey-types-eyebrow">Ways to travel</p>
+          <h2 id="journey-types-title">Travel, <em>shaped around you.</em></h2>
+        </div>
         <div className="concept-journey-types-grid">
-          <article data-concept-reveal>
-            <Image
-              src="/assets/safari-crafters/golden-triangle-ae04a20e.jpg"
-              alt="A private journey through India"
-              width={900}
-              height={600}
-              sizes="(max-width: 720px) 100vw, 33vw"
-            />
-            <h3>Private<br />Journeys</h3>
-            <p>
-              Tailored itineraries across India and select wildlife destinations across
-              the world, designed around your interests, season, and preferred duration
-              and pace.
-            </p>
-            <Link href="/journeys">Explore</Link>
-          </article>
-          <article data-concept-reveal>
-            <Image
-              src="/assets/safari-crafters/laipikia-001e24e7.jpg"
-              alt="A black leopard photographed on a guided safari"
-              width={900}
-              height={600}
-              sizes="(max-width: 720px) 100vw, 33vw"
-            />
-            <h3>Bespoke<br />Safaris</h3>
-            <p>
-              All the goodness of our private journeys, with the added benefit
-              of a professional <strong className="concept-brand-emphasis">Safari Crafters</strong> guide for the ultimate informed
-              experience.
-            </p>
-            <Link href="/guided-bespoke-safaris">Explore</Link>
-          </article>
-          <article data-concept-reveal>
-            <Image
-              src="/assets/safari-crafters/the-pantanal-wetlands-af117fe5.jpg"
-              alt="A jaguar photographed during a specialist expedition"
-              width={900}
-              height={600}
-              sizes="(max-width: 720px) 100vw, 33vw"
-            />
-            <h3>Photography<br />Tours</h3>
-            <p>
-              Fixed-date, specialist-led group departures for photographers who want
-              time in the field, expert guidance and the pursuit of a clear photographic
-              purpose.
-            </p>
-            <Link href="/photo-expeditions">Explore</Link>
-          </article>
+          <Link className="concept-journey-type-card concept-journey-type-featured" href="/journeys">
+            <Image src="/assets/safari-crafters/taj-mahal-ed1c7535.jpg" alt="The Taj Mahal in Agra, India" fill sizes="(max-width: 760px) 100vw, 50vw" />
+            <span className="concept-journey-type-copy"><span><strong>Private Journeys</strong><small>Tailor-made journeys across India and beyond, at your pace.</small></span><span className="concept-journey-type-arrow" aria-hidden="true">↗</span></span>
+          </Link>
+          <Link className="concept-journey-type-card concept-journey-type-priority" href="/photo-expeditions">
+            <Image src="/assets/safari-crafters/the-pantanal-wetlands-af117fe5.jpg" alt="A jaguar in the Pantanal wetlands" fill sizes="(max-width: 760px) 100vw, 50vw" />
+            <span className="concept-journey-type-copy"><span><strong>Photography Tours</strong><small>Specialist-led departures with time in the field.</small></span><span className="concept-journey-type-arrow" aria-hidden="true">↗</span></span>
+          </Link>
+          <Link className="concept-journey-type-card" href="/guided-bespoke-safaris">
+            <Image src="/assets/safari-crafters/laipikia-001e24e7.jpg" alt="A black leopard in the Laikipia landscape" fill sizes="(max-width: 760px) 100vw, 25vw" />
+            <span className="concept-journey-type-copy"><span><strong>Bespoke Safaris</strong><small>Private safaris shaped by expert field knowledge.</small></span><span className="concept-journey-type-arrow" aria-hidden="true">↗</span></span>
+          </Link>
+          <Link className="concept-journey-type-card" href="/mice">
+            <Image src="/assets/destinations/kanha/field-photographs/8a6eba1b2e6a.webp" alt="A safari vehicle travelling through sunlit forest in Kanha" fill sizes="(max-width: 760px) 100vw, 25vw" />
+            <span className="concept-journey-type-copy"><span><strong>Corporate &amp; MICE</strong><small>Incentive travel, retreats and client hospitality.</small></span><span className="concept-journey-type-arrow" aria-hidden="true">↗</span></span>
+          </Link>
+          <Link className="concept-journey-type-card" href="/private-aviation">
+            <Image src="/assets/kairamya/private-aviation-hero.jpg" alt="A private aircraft ready for a safari journey" fill sizes="(max-width: 760px) 100vw, 25vw" />
+            <span className="concept-journey-type-copy"><span><strong>Private Jet</strong><small>Seamless connections to far-flung landscapes.</small></span><span className="concept-journey-type-arrow" aria-hidden="true">↗</span></span>
+          </Link>
         </div>
       </section>
 
@@ -743,18 +715,16 @@ export function ConceptExperience() {
       </section> : null}
 
 
-      {homepageJourneys.length ? <section className="journey-collection" aria-labelledby="private-journey-collection-title" data-nav-label="Private journeys">
+      {homepageJourneys.length ? <section className="journey-collection" aria-labelledby="private-journey-collection-title" data-nav-label="Journeys to begin with">
         <header className="journey-collection-heading">
-          <div><p className="journey-collection-eyebrow">Private journey collection</p><h2 id="private-journey-collection-title">Journeys, designed<br />around <em>you.</em></h2></div>
-          <div className="journey-collection-intro"><p>A starting point for something personal. Find the landscape that calls to you; we’ll shape the journey around it.</p><Link href="/journeys">View all journeys <ArrowUpRight size={17} /></Link></div>
+          <div><p className="journey-collection-eyebrow">A few journeys to begin with</p><h2 id="private-journey-collection-title">Find the place that <em>calls to you.</em></h2></div>
+          <div className="journey-collection-intro"><Link href="/journeys">View all journeys <ArrowUpRight size={17} /></Link></div>
         </header>
         <div className="journey-bento">
           {homepageJourneys.map((journey, index) => (
             <Link className={`journey-bento-card${index === 0 ? " journey-bento-featured" : ""}`} href={`/journeys/${journey.slug}`} key={journey.slug} aria-label={`Explore ${journey.title}`}>
               <Image src={journey.image.src} alt={journey.image.alt} fill sizes="(max-width: 760px) 100vw, 55vw" style={{objectPosition: journey.image.focalPoint || "center"}} />
-              <span className="journey-bento-kicker">{index === 0 ? "The signature journey" : index === 1 ? "Into the heart of India" : "Beyond the familiar"}</span>
               <div className="journey-bento-copy">
-                <p className="journey-bento-duration">{journey.duration}</p>
                 <h3>{journey.title}</h3>
                 <p className="journey-bento-route">{journey.region}</p>
                 <span className="journey-bento-action">Explore journey <ArrowUpRight size={20} strokeWidth={1.4} /></span>
@@ -874,7 +844,7 @@ export function ConceptExperience() {
               <div className="concept-expedition-board-copy">
                 <h3>{place}</h3>
                 <time dateTime={nextDeparture.date}>{departureLabel(nextDeparture)}</time>
-                {nextDeparture.status === "Full" && expedition.enquiryDeparture && <span style={{ marginTop: 8, fontSize: "0.875rem", fontWeight: 600, lineHeight: 1.5 }}>{nextDeparture.date.slice(0, 4)} is sold out<br />Booking open for {expedition.enquiryDeparture.match(/20\d{2}/)?.[0]}</span>}
+                {nextDeparture.status === "Full" && expedition.enquiryDeparture && <span className="concept-expedition-board-status">{nextDeparture.date.slice(0, 4)} - Sold Out; {expedition.enquiryDeparture.match(/20\d{2}/)?.[0]} - Booking Open</span>}
                 <span className="concept-expedition-board-meta">{expedition.duration || `${expedition.days.length} days`} · {expeditionLocations[expedition.slug] || expedition.route}</span>
                 <strong>View expedition <ArrowUpRight size={16} /></strong>
               </div>
