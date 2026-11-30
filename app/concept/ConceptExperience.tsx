@@ -8,7 +8,7 @@ import { MiceSection } from "@/components/MiceSection";
 import Link from "next/link";
 import "./journey-collection.css";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, ArrowUpRight, Menu, MoveRight, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, Menu, MoveRight, Pause, Play, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -32,13 +32,176 @@ const showHomepageSpeciesEditorial = false;
 const homepageJourneySlugs = [
   "big-cats-of-india",
   "heart-of-the-wildcentral-indias-six-park-safari",
-  "trail-of-the-himalayan-firefox-a-red-panda-rhino-expedition"
+  "trail-of-the-himalayan-firefox-a-red-panda-rhino-expedition",
+  "deserts-lions-dunesan-expedition-into-indias-wild-heart",
+  "whiskers-stripes-and-roarssafari-adventures-with-indias-big-cats"
 ];
 
 const homepageJourneys = homepageJourneySlugs
   .map((slug) => journeys.find((journey) => journey.slug === slug))
   .filter((journey): journey is (typeof journeys)[number] => Boolean(journey))
-  .map(journey => ({...journey, image: journey.slug === "big-cats-of-india" && journey.heroImage ? {...journey.heroImage, focalPoint: "35% 50%"} : journey.heroImage || journey.image}));
+  .map((journey) => ({
+    ...journey,
+    image: journey.slug === "big-cats-of-india" ? journey.image : journey.heroImage || journey.image
+  }));
+
+const journeyTypeOptions = [
+  {
+    title: "Private Journeys",
+    summary: "Made around you, and the way you like to travel.",
+    href: "/journeys",
+    image: "/assets/safari-crafters/jawai-leopard-portrait.JPG",
+    alt: "A leopard resting among the granite hills of Jawai"
+  },
+  {
+    title: "Photography Tours",
+    summary: "Specialist-led departures, with time in the field.",
+    href: "/photo-expeditions",
+    image: "/assets/safari-crafters/the-pantanal-wetlands-af117fe5.jpg",
+    alt: "A jaguar moving through the Pantanal wetlands"
+  },
+  {
+    title: "Bespoke Safaris",
+    summary: "Private safaris shaped by expert field knowledge.",
+    href: "/guided-bespoke-safaris",
+    image: "/assets/safari-crafters/laipikia-001e24e7.jpg",
+    alt: "A black leopard in the Laikipia landscape"
+  },
+  {
+    title: "Corporate & MICE",
+    summary: "Incentive travel, retreats and considered hospitality.",
+    href: "/mice",
+    image: "/assets/destinations/kanha/field-photographs/8a6eba1b2e6a.webp",
+    alt: "A safari vehicle travelling through sunlit forest in Kanha"
+  },
+  {
+    title: "Private Jet",
+    summary: "Seamless connections to far-flung landscapes.",
+    href: "/private-aviation",
+    image: "/assets/kairamya/private-aviation-hero.jpg",
+    alt: "A private aircraft ready for a safari journey"
+  }
+];
+
+function JourneyCollectionShowcase() {
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const [isInteracting, setIsInteracting] = useState(false);
+  const showcaseRef = useRef<HTMLDivElement>(null);
+  const journeyOptions = homepageJourneys.map((journey) => ({
+    title: journey.title,
+    summary: journey.region,
+    href: `/journeys/${journey.slug}`,
+    image: journey.image.src,
+    alt: journey.image.alt
+  }));
+  const activeOption = journeyOptions[activeIndex];
+
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setIsAutoPlaying(false);
+  }, []);
+
+  useEffect(() => {
+    if (!isAutoPlaying || isInteracting || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      const bounds = showcaseRef.current?.getBoundingClientRect();
+      if (!bounds || bounds.bottom <= 0 || bounds.top >= window.innerHeight) return;
+      setActiveIndex((current) => (current + 1) % journeyOptions.length);
+    }, 7000);
+    return () => window.clearInterval(timer);
+  }, [activeIndex, isAutoPlaying, isInteracting, journeyOptions.length]);
+
+  const selectOption = (index: number) => setActiveIndex(index);
+
+  return (
+    <div
+      className="concept-journey-showcase"
+      ref={showcaseRef}
+      onMouseEnter={() => setIsInteracting(true)}
+      onMouseLeave={() => setIsInteracting(false)}
+      onFocusCapture={() => setIsInteracting(true)}
+      onBlurCapture={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setIsInteracting(false);
+      }}
+    >
+      <div className="concept-journey-showcase-list" role="tablist" aria-label="Featured journeys" aria-orientation="vertical">
+        {journeyOptions.map((option, index) => {
+          const isActive = index === activeIndex;
+          return (
+            <button
+              aria-controls="journey-feature-panel"
+              aria-selected={isActive}
+              className={`concept-journey-showcase-tab${isActive ? " is-active" : ""}`}
+              id={`journey-feature-tab-${index}`}
+              key={option.title}
+              onClick={() => selectOption(index)}
+              onKeyDown={(event) => {
+                const next = event.key === "ArrowDown" || event.key === "ArrowRight"
+                  ? (index + 1) % journeyOptions.length
+                  : event.key === "ArrowUp" || event.key === "ArrowLeft"
+                    ? (index - 1 + journeyOptions.length) % journeyOptions.length
+                    : -1;
+                if (next < 0) return;
+                event.preventDefault();
+                selectOption(next);
+                document.getElementById(`journey-feature-tab-${next}`)?.focus();
+              }}
+              role="tab"
+              tabIndex={isActive ? 0 : -1}
+              type="button"
+            >
+              <span className="concept-journey-showcase-number">0{index + 1}</span>
+              <span className="concept-journey-showcase-tab-copy">
+                <span className="concept-journey-showcase-name">{option.title}</span>
+                {isActive ? <small>{option.summary}</small> : null}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+
+      <div
+        aria-labelledby={`journey-feature-tab-${activeIndex}`}
+        aria-roledescription="slide"
+        className="concept-journey-showcase-panel"
+        id="journey-feature-panel"
+        aria-live="off"
+        role="tabpanel"
+        tabIndex={0}
+      >
+        <Image
+          alt={activeOption.alt}
+          className="concept-journey-showcase-image"
+          fill
+          key={activeOption.image}
+          sizes="(max-width: 760px) 100vw, 68vw"
+          src={activeOption.image}
+          style={{ objectPosition: homepageJourneys[activeIndex]?.image.focalPoint || "center" }}
+        />
+        <div aria-hidden="true" className="concept-journey-showcase-count">0{activeIndex + 1}<span />0{journeyOptions.length}</div>
+        <button
+          aria-label={isAutoPlaying ? "Pause automatic journey rotation" : "Play automatic journey rotation"}
+          aria-pressed={!isAutoPlaying}
+          className="concept-journey-showcase-toggle"
+          onClick={() => setIsAutoPlaying((current) => !current)}
+          type="button"
+        >
+          {isAutoPlaying ? <Pause size={15} strokeWidth={1.6} /> : <Play size={15} strokeWidth={1.6} />}
+        </button>
+        <div className="concept-journey-showcase-feature">
+          <div>
+            <h3>{activeOption.title}</h3>
+            <p>{activeOption.summary}</p>
+          </div>
+          <Link aria-label={`Explore ${activeOption.title}`} href={activeOption.href}>
+            <ArrowUpRight size={20} strokeWidth={1.5} />
+          </Link>
+        </div>
+        <div aria-hidden="true" className="concept-journey-showcase-progress"><span style={{ width: `${((activeIndex + 1) / journeyOptions.length) * 100}%` }} /></div>
+      </div>
+    </div>
+  );
+}
 
 const destinationStoryCopy: Record<string, { headline: string; description: string; landscape: string }> = {
   jawai: {
@@ -660,32 +823,28 @@ export function ConceptExperience() {
         </aside>
       </section>
 
-      <section className="concept-journey-types" id="ways-to-journey" aria-labelledby="journey-types-title" data-nav-label="Ways to journey">
+      <section className="concept-journey-types" id="ways-to-journey" aria-labelledby="journey-types-title" data-nav-label="Ways to travel">
         <div className="concept-journey-types-heading">
           <p className="concept-journey-types-eyebrow">Ways to travel</p>
           <h2 id="journey-types-title">Travel, <em>shaped around you.</em></h2>
         </div>
         <div className="concept-journey-types-grid">
-          <Link className="concept-journey-type-card concept-journey-type-featured" href="/journeys">
-            <Image src="/assets/safari-crafters/taj-mahal-ed1c7535.jpg" alt="The Taj Mahal in Agra, India" fill sizes="(max-width: 760px) 100vw, 50vw" />
-            <span className="concept-journey-type-copy"><span><strong>Private Journeys</strong><small>Tailor-made journeys across India and beyond, at your pace.</small></span><span className="concept-journey-type-arrow" aria-hidden="true">↗</span></span>
-          </Link>
-          <Link className="concept-journey-type-card concept-journey-type-priority" href="/photo-expeditions">
-            <Image src="/assets/safari-crafters/the-pantanal-wetlands-af117fe5.jpg" alt="A jaguar in the Pantanal wetlands" fill sizes="(max-width: 760px) 100vw, 50vw" />
-            <span className="concept-journey-type-copy"><span><strong>Photography Tours</strong><small>Specialist-led departures with time in the field.</small></span><span className="concept-journey-type-arrow" aria-hidden="true">↗</span></span>
-          </Link>
-          <Link className="concept-journey-type-card" href="/guided-bespoke-safaris">
-            <Image src="/assets/safari-crafters/laipikia-001e24e7.jpg" alt="A black leopard in the Laikipia landscape" fill sizes="(max-width: 760px) 100vw, 25vw" />
-            <span className="concept-journey-type-copy"><span><strong>Bespoke Safaris</strong><small>Private safaris shaped by expert field knowledge.</small></span><span className="concept-journey-type-arrow" aria-hidden="true">↗</span></span>
-          </Link>
-          <Link className="concept-journey-type-card" href="/mice">
-            <Image src="/assets/destinations/kanha/field-photographs/8a6eba1b2e6a.webp" alt="A safari vehicle travelling through sunlit forest in Kanha" fill sizes="(max-width: 760px) 100vw, 25vw" />
-            <span className="concept-journey-type-copy"><span><strong>Corporate &amp; MICE</strong><small>Incentive travel, retreats and client hospitality.</small></span><span className="concept-journey-type-arrow" aria-hidden="true">↗</span></span>
-          </Link>
-          <Link className="concept-journey-type-card" href="/private-aviation">
-            <Image src="/assets/kairamya/private-aviation-hero.jpg" alt="A private aircraft ready for a safari journey" fill sizes="(max-width: 760px) 100vw, 25vw" />
-            <span className="concept-journey-type-copy"><span><strong>Private Jet</strong><small>Seamless connections to far-flung landscapes.</small></span><span className="concept-journey-type-arrow" aria-hidden="true">↗</span></span>
-          </Link>
+          {journeyTypeOptions.map((option, index) => (
+            <Link
+              className={`concept-journey-type-card${index === 0 ? " concept-journey-type-featured" : index === 1 ? " concept-journey-type-priority" : ""}`}
+              href={option.href}
+              key={option.title}
+            >
+              <Image src={option.image} alt={option.alt} fill sizes="(max-width: 760px) 100vw, 50vw" />
+              <span className="concept-journey-type-copy">
+                <span>
+                  <strong>{option.title}</strong>
+                  <small>{option.summary}</small>
+                </span>
+                <span className="concept-journey-type-arrow" aria-hidden="true"><ArrowUpRight size={19} /></span>
+              </span>
+            </Link>
+          ))}
         </div>
       </section>
 
@@ -720,18 +879,7 @@ export function ConceptExperience() {
           <div><p className="journey-collection-eyebrow">A few journeys to begin with</p><h2 id="private-journey-collection-title">Find the place that <em>calls to you.</em></h2></div>
           <div className="journey-collection-intro"><Link href="/journeys">View all journeys <ArrowUpRight size={17} /></Link></div>
         </header>
-        <div className="journey-bento">
-          {homepageJourneys.map((journey, index) => (
-            <Link className={`journey-bento-card${index === 0 ? " journey-bento-featured" : ""}`} href={`/journeys/${journey.slug}`} key={journey.slug} aria-label={`Explore ${journey.title}`}>
-              <Image src={journey.image.src} alt={journey.image.alt} fill sizes="(max-width: 760px) 100vw, 55vw" style={{objectPosition: journey.image.focalPoint || "center"}} />
-              <div className="journey-bento-copy">
-                <h3>{journey.title}</h3>
-                <p className="journey-bento-route">{journey.region}</p>
-                <span className="journey-bento-action">Explore journey <ArrowUpRight size={20} strokeWidth={1.4} /></span>
-              </div>
-            </Link>
-          ))}
-        </div>
+        <JourneyCollectionShowcase />
       </section> : null}
 
       {showHomepageSpeciesEditorial ? <section className="concept-species-editorial" aria-labelledby="species-chapter-title" data-nav-label="Species stories">
