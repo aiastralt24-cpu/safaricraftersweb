@@ -39,7 +39,7 @@ export default async function SearchPage() {
   const allowed=settings?searchCategories(settings):undefined;
   const includes=(type:SearchItem['type'])=>!allowed||allowed.includes(type);
   const destinationItems=includes('Destination')?await destinationDiscoveryItems(
-    destinations.map(item=>({slug:item.slug,title:item.title,path:`/destinations/${item.slug}`,country:item.country,modifiedAt:item.seo?.reviewedAt||'2026-07-01T00:00:00.000Z',indexing:'inherit' as const,sitemap:'inherit' as const})),
+    destinations.map(item=>({slug:item.slug,title:item.title,path:`/destinations/${item.slug}`,country:item.country,modifiedAt:item.seo?.reviewedAt,indexing:'inherit' as const,sitemap:'inherit' as const})),
     reservedDestinationSlugs,process.env.CMS_DESTINATION_RENDERING_ENABLED==='true',after=>destinationListReader()(after)):[];
   const journeyItems=!includes('Journey')?[]:process.env.CMS_JOURNEY_RENDERING_ENABLED==='true'
     ?publishedJourneySearchItems(await readPublishedJourneyList(journeyListReader()))

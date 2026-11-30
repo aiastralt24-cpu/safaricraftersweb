@@ -15,7 +15,8 @@ export default async function CookiesPage() {
         <h1 className="h1">Browser storage & analytics</h1>
         <p className="intro">The planner remembers travel preferences in this browser tab for up to 24 hours. Name, email, phone and free-text notes are not included in that saved draft.</p>
         <p>We also keep a random submission reference in the tab to avoid duplicate enquiries when you retry. Closing the tab clears this session storage.</p>
-        <p>When website measurement is enabled, we record page paths and enquiry steps using a temporary session identifier. These events exclude form contents, URL query strings and IP addresses. Measurement respects your browser’s Do Not Track setting.</p>
+        <p>Optional Google Analytics 4 measurement loads only after you accept analytics. It records page views using the page title and path; query strings, URL fragments and enquiry form contents are not sent. We do not enable Google advertising signals, and measurement respects your browser’s Do Not Track setting. Google may process standard browser and device information when the tag runs. Your analytics choice is stored in this browser for up to 180 days; reopen Cookie preferences at any time to change it. See <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google’s Privacy Policy</a>.</p>
+        <p>We also record selected enquiry steps with a temporary session identifier after analytics consent. These events exclude form contents, URL query strings and IP addresses.</p>
       </div>
     </section>
   );

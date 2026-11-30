@@ -21,7 +21,7 @@ import { MediaGallery } from "@/components/MediaGallery";
 import { JourneyExperience, hasJourneyExperience } from "@/components/JourneyExperience";
 import { BigCatsExperience } from "@/components/BigCatsExperience";
 import { JourneyItinerary } from "@/components/JourneyItinerary";
-import { getJourney, journeys } from "@/lib/data";
+import { getDestination, getDestinationExpeditions, getJourney, journeys } from "@/lib/data";
 import { getJourneyIntelligence } from "@/lib/luxury";
 import { getJourneyFaqs, journeySeo } from "@/lib/content-intelligence";
 import { breadcrumbSchema, faqSchema, journeySchema, siteUrl } from "@/lib/structured-data";
@@ -73,6 +73,8 @@ export default async function JourneyDetailPage({ params }: Props) {
   const intro = uniqueTourCopy(journey.intro.split(/\n\s*\n/), [journey.description]).join('\n\n');
   const body = uniqueTourCopy((journey.body || []).slice(3), [journey.description, ...journey.intro.split(/\n\s*\n/)]);
   const intelligence = getJourneyIntelligence(journey);
+  const featuredDestinations = journey.featuredDestinationSlugs.map(getDestination).filter((item): item is NonNullable<typeof item> => Boolean(item));
+  const relatedExpeditions = getDestinationExpeditions(featuredDestinations).slice(0, 3);
   const faqs = getJourneyFaqs(journey);
   const breadcrumbs = [
     { name: "Home", path: "/" },
@@ -251,6 +253,10 @@ export default async function JourneyDetailPage({ params }: Props) {
             <MediaGallery images={gallery} label={`${journey.title} gallery`} />
           </div>
         ) : null}
+        {(featuredDestinations.length > 0 || relatedExpeditions.length > 0) && <section className="container related-places" aria-labelledby="journey-related-title">
+          <p className="eyebrow">Continue exploring</p><h2 className="h2" id="journey-related-title">More from these landscapes.</h2>
+          <div>{featuredDestinations.slice(0, 3).map(destination => <article key={destination.slug}><p className="eyebrow">Destination guide</p><h3><Link href={`/destinations/${destination.slug}`}>{destination.title}</Link></h3><p>{destination.description}</p></article>)}{relatedExpeditions.map(expedition => <article key={expedition.slug}><p className="eyebrow">Photography tour</p><h3><Link href={`/photo-expeditions/${expedition.slug}`}>{expedition.title}</Link></h3><p>{expedition.description}</p></article>)}</div>
+        </section>}
         {faqs.length > 0 && <section data-tour-faq className="container faq-section">
           <p className="eyebrow">Private journey questions</p>
           <h2 className="h2">Before we refine the route</h2>

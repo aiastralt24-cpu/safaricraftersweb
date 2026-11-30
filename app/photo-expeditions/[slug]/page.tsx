@@ -20,7 +20,7 @@ import { Itinerary } from "@/components/Itinerary";
 import { ExpeditionEnquiry } from "@/components/ExpeditionEnquiry";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, expeditionSchema, faqSchema } from "@/lib/structured-data";
-import { expeditions, getDestination, getExpedition } from "@/lib/data";
+import { expeditions, getDestination, getDestinationExpeditions, getExpedition, getJourney } from "@/lib/data";
 import "../../detail.css";
 
 const loadCmsExpedition=cache((slug:string)=>readPublishedExpedition(slug,publicExpeditionConfig()));
@@ -82,6 +82,9 @@ export default async function ExpeditionDetailPage({ params }: Props) {
     "kaziranga-wildlife-photography-expedition": "kaziranga"
   };
   const destinationSlug = tourDestinations[expedition.slug];
+  const linkedDestination = destinationSlug ? getDestination(destinationSlug) : undefined;
+  const relatedJourneys = (linkedDestination?.journeys ?? []).map(getJourney).filter((item): item is NonNullable<typeof item> => Boolean(item)).slice(0, 3);
+  const relatedExpeditions = linkedDestination ? getDestinationExpeditions(linkedDestination).filter(item => item.slug !== expedition.slug).slice(0, 2) : [];
   const destinationGallery = destinationSlug === "kaziranga"
     ? (getDestination("kaziranga")?.gallery ?? []).filter((_, index) => [2, 3, 4, 6, 9].includes(index))
     : [];
@@ -207,6 +210,7 @@ export default async function ExpeditionDetailPage({ params }: Props) {
           </section>
         ) : null}
         <section data-tour-faq className={`container ${informationStyles.section}`} aria-labelledby="tour-faq-heading"><header className={informationStyles.intro}><p className="eyebrow">Photography tour questions</p><h2 id="tour-faq-heading">Before you <em className="editorial-accent">set out.</em></h2><p>Practical answers to help you prepare for your photography tour.</p></header><div className={informationStyles.questions}>{faqs.map(faq => <details key={faq.question} name="photography-faq"><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></section>
+        {(linkedDestination || relatedJourneys.length > 0 || relatedExpeditions.length > 0) && <section className="container related-places" aria-labelledby="expedition-related-title"><p className="eyebrow">Continue exploring</p><h2 className="h2" id="expedition-related-title">More from this landscape.</h2><div>{linkedDestination && <article><p className="eyebrow">Destination guide</p><h3><Link href={`/destinations/${linkedDestination.slug}`}>{linkedDestination.title}</Link></h3><p>{linkedDestination.description}</p></article>}{relatedJourneys.map(journey => <article key={journey.slug}><p className="eyebrow">Private journey</p><h3><Link href={`/journeys/${journey.slug}`}>{journey.title}</Link></h3><p>{journey.description}</p></article>)}{relatedExpeditions.map(item => <article key={item.slug}><p className="eyebrow">Photography tour</p><h3><Link href={`/photo-expeditions/${item.slug}`}>{item.title}</Link></h3><p>{item.description}</p></article>)}</div></section>}
         <EditorialFilm video={expedition.video} />
         <BookingConditions cancellationPolicy={expedition.cancellationPolicy} paymentTerms={expedition.paymentTerms} />
         <ExpeditionEnquiry

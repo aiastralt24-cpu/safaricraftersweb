@@ -14,6 +14,7 @@ import {readSeoDefaults} from '@/lib/cms/seo-settings';
 import {rootSeoMetadata} from '@/lib/cms/root-seo-metadata';
 import { SiteCookiePreferences } from '@/components/SiteCookiePreferences';
 import { FunnelTracking } from "@/components/FunnelTracking";
+import { GoogleAnalytics } from "@/components/GoogleAnalytics";
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./editorial-surfaces.css";
@@ -72,7 +73,7 @@ export default async function RootLayout({
     const content=await loadLocalizedVisitor(localized.path,localized.locale);
     const shell=content?.shell;
     return <html lang={localized.locale} data-scroll-behavior="smooth"><body><LocalizedDocumentNavigation/>{shell?<>
-      <a className="skip-link" href="#main">{shell.interfaceText.skipLink}</a><FunnelTracking/>
+      <a className="skip-link" href="#main">{shell.interfaceText.skipLink}</a><FunnelTracking/><GoogleAnalytics/>
       <Header cmsHeader={shell.header} showCart={false}/>
       <main id="main"><CmsMessages settings={shell.settings}>{children}</CmsMessages></main>
       <CmsFooter settings={shell.settings} interfaceText={shell.interfaceText}/>
@@ -89,6 +90,7 @@ export default async function RootLayout({
           Skip to main content
         </a>
         <FunnelTracking />
+        <GoogleAnalytics />
         <StoreCartProvider>
         <SiteHeader />
         <main id="main"><SiteMessages>{children}</SiteMessages></main>

@@ -50,12 +50,16 @@ import { destinations, expeditions, journal, journeys } from "@/lib/data";
 import { storeCategories } from "@/lib/store";
 
 export const dynamic='force-dynamic';
+function sitemapReviewDate(value?:string){
+  if(!value)return undefined;
+  const timestamp=Date.parse(value);
+  return Number.isFinite(timestamp)?new Date(timestamp):undefined;
+}
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const seoDefaults=await readSeoDefaults();
   const base = "https://safaricrafters.com";
   const localizedRoutes=localizedPageSitemapItems(await loadLocalizedPageDiscovery(),process.env.CMS_PUBLIC_SITE_ORIGIN??base);
   if(seoDefaults?.indexing==='noindex')return localizedRoutes;
-  const contentReviewed = new Date("2026-07-01T00:00:00.000Z");
   const staticRoutes = [
     "",
     "/journeys",
@@ -69,7 +73,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(!usesCmsConservation()?["/conservation-commitment"]:[]),
     ...(!usesCmsAviation()?["/private-aviation"]:[]),
     ...(!usesCmsGuided()?["/guided-bespoke-safaris"]:[]),
-    "/search",
     ...(!usesCmsAbout()?["/about"]:[]),
     ...(!usesCmsSpecialists()?["/specialists"]:[]),
     ...(!usesCmsContact()?["/contact"]:[]),
@@ -82,15 +85,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   const destinationItems=await destinationDiscoveryItems(
-    destinations.map(item=>({slug:item.slug,title:item.title,path:`/destinations/${item.slug}`,country:item.country,modifiedAt:item.seo?.reviewedAt||'2026-07-01T00:00:00.000Z',indexing:'inherit' as const,sitemap:'inherit' as const})),
+    destinations.map(item=>({slug:item.slug,title:item.title,path:`/destinations/${item.slug}`,country:item.country,modifiedAt:item.seo?.reviewedAt,indexing:'inherit' as const,sitemap:'inherit' as const})),
     reservedDestinationSlugs,process.env.CMS_DESTINATION_RENDERING_ENABLED==='true',after=>destinationListReader()(after));
   const journeyRoutes=process.env.CMS_JOURNEY_RENDERING_ENABLED==='true'
     ?(await readPublishedJourneyList(journeyListReader())).map(item=>({url:`${base}${item.path}`,lastModified:new Date(item.modifiedAt)}))
-    :journeys.map(item=>({url:`${base}/journeys/${item.slug}`,lastModified:new Date(item.seo?.reviewedAt||contentReviewed)}));
-  const journalRoutes=usesCmsJournal()?journalSitemapItems(await readPublishedJournalList(journalListReader()),base):journal.map(item=>({url:`${base}/journal/${item.slug}`,lastModified:new Date(item.date)}));
+    :journeys.map(item=>{const lastModified=sitemapReviewDate(item.seo?.reviewedAt);return {url:`${base}/journeys/${item.slug}`,...(lastModified?{lastModified}:{})};});
+  const journalRoutes=usesCmsJournal()?journalSitemapItems(await readPublishedJournalList(journalListReader()),base):journal.map(item=>({url:`${base}/journal/${item.slug}`}));
   const expeditionRoutes=usesCmsExpedition()
     ?expeditionSitemapItems(await readPublishedExpeditionDirectory(process.env.CMS_WEBSITE_ID!,expeditionDirectoryReader()),process.env.CMS_PUBLIC_SITE_ORIGIN??base,seoDefaults)
-    :expeditions.map(item=>({url:`${base}/photo-expeditions/${item.slug}`,lastModified:contentReviewed}));
+    :expeditions.map(item=>({url:`${base}/photo-expeditions/${item.slug}`}));
   const specialistRoutes=usesCmsSpecialists()?specialistSitemapItems(await loadSpecialistRoute(),base):[];
   const expeditionAtlasRoutes=usesCmsExpedition()?expeditionAtlasSitemapItems(await loadExpeditionRoute(),process.env.CMS_PUBLIC_SITE_ORIGIN??base):[];
   const tanzaniaRoutes=usesCmsTanzania()?tanzaniaSitemapItems(await readPublishedTanzania(),base):[];
@@ -129,7 +132,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(leadership?leadershipSitemapItems(leadership,seoDefaults,base):[]),
     ...(projects?projectSitemapItems(projects,seoDefaults,base):[]),
     ...(customPages?customPageSitemapItems(customPages.items,customPages.seoDefaults,base):[]),
-    ...[...staticRoutes, ...storeRoutes].map((route) => ({ url: `${base}${route}`, lastModified: contentReviewed })),
+    ...[...staticRoutes, ...storeRoutes].map((route) => ({ url: `${base}${route}` })),
     ...journeyRoutes,
     ...specialistRoutes,
     ...legalRoutes,
