@@ -9,5 +9,3 @@
 /* Keep a covered promotional link out of keyboard navigation while an overlay is open. */
 body:has(.cookie-panel) .cms-sticky-cta,
 body:has(dialog[open]) .cms-sticky-cta{visibility:hidden}
-/* Leave the in-flow cookie preferences control above the fixed contact link. */
-body:has(.cms-sticky-cta) .cookie-preferences{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}

@@ -331,8 +331,8 @@
 
 .concept-journey-type-featured .concept-journey-type-copy strong,
 .concept-journey-type-priority .concept-journey-type-copy strong {
-  max-width: 10ch;
-  font-size: clamp(2.6rem, 4vw, 4.5rem);
+  max-width: 14ch;
+  font-size: clamp(1.55rem, 2.1vw, 2.15rem);
 }
 
 .concept-journey-type-copy small {
@@ -389,7 +389,7 @@
   .concept-journey-type-copy { align-items: start; flex-direction: column; gap: 12px; }
   .concept-journey-type-copy strong { font-size: clamp(1.45rem, 5.5vw, 2rem); }
   .concept-journey-type-featured .concept-journey-type-copy strong,
-  .concept-journey-type-priority .concept-journey-type-copy strong { font-size: clamp(2.5rem, 9vw, 3.5rem); }
+  .concept-journey-type-priority .concept-journey-type-copy strong { font-size: clamp(1.45rem, 5.5vw, 2rem); }
   .concept-journey-type-copy small { font-size: .76rem; }
   .concept-journey-type-arrow { width: 32px; height: 32px; flex-basis: 32px; }
 }
@@ -682,22 +682,7 @@
 }
 
 .concept-journey-showcase-count {
-  position: absolute;
-  top: 22px;
-  left: 22px;
-  display: inline-flex;
-  min-height: 34px;
-  align-items: center;
-  gap: 9px;
-  padding: 0 12px;
-  border: 1px solid rgba(255, 250, 240, .36);
-  border-radius: 99px;
-  background: rgba(19, 37, 28, .32);
-  color: #fffaf0;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: .08em;
-  backdrop-filter: blur(8px);
+  display: none;
 }
 
 .concept-journey-showcase-count span { width: 18px; height: 1px; background: rgba(255, 250, 240, .7); }

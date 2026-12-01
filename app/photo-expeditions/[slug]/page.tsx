@@ -5,14 +5,13 @@ import {PublicEnquiryForm} from '@/components/PublicEnquiryForm';
 import {readPublishedExpedition,publicExpeditionConfig} from '@/lib/cms/public-expedition-runtime';
 import {usesCmsExpedition,publishedExpeditionMetadata} from '@/lib/cms/expedition-route';
 import {readSeoDefaults} from '@/lib/cms/seo-settings';
-import { EditorialFilm } from "@/components/EditorialFilm";
 import informationStyles from "@/components/TourInformation.module.css";
-import { BookingConditions } from "@/components/BookingConditions";
 import { tourPriceLabel } from "@/lib/tour-pricing";
 import { upcomingDepartures, departureLabel } from "@/lib/departures";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import { EditorialProse } from "@/components/EditorialProse";
 import { PageHero } from "@/components/PageHero";
 import { MediaGallery } from "@/components/MediaGallery";
@@ -20,7 +19,7 @@ import { Itinerary } from "@/components/Itinerary";
 import { ExpeditionEnquiry } from "@/components/ExpeditionEnquiry";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbSchema, expeditionSchema, faqSchema } from "@/lib/structured-data";
-import { expeditions, getDestination, getDestinationExpeditions, getExpedition, getJourney } from "@/lib/data";
+import { expeditions, getDestination, getExpedition } from "@/lib/data";
 import "../../detail.css";
 
 const loadCmsExpedition=cache((slug:string)=>readPublishedExpedition(slug,publicExpeditionConfig()));
@@ -83,8 +82,7 @@ export default async function ExpeditionDetailPage({ params }: Props) {
   };
   const destinationSlug = tourDestinations[expedition.slug];
   const linkedDestination = destinationSlug ? getDestination(destinationSlug) : undefined;
-  const relatedJourneys = (linkedDestination?.journeys ?? []).map(getJourney).filter((item): item is NonNullable<typeof item> => Boolean(item)).slice(0, 3);
-  const relatedExpeditions = linkedDestination ? getDestinationExpeditions(linkedDestination).filter(item => item.slug !== expedition.slug).slice(0, 2) : [];
+  const destinationTeaserImage = linkedDestination?.gallery.find(image => /gorge|landscape/i.test(image.alt)) || linkedDestination?.gallery.find(image => /river|cliff|forest/i.test(image.alt)) || linkedDestination?.image;
   const destinationGallery = destinationSlug === "kaziranga"
     ? (getDestination("kaziranga")?.gallery ?? []).filter((_, index) => [2, 3, 4, 6, 9].includes(index))
     : [];
@@ -98,12 +96,12 @@ export default async function ExpeditionDetailPage({ params }: Props) {
       return true;
     });
   const departures = upcomingDepartures(expedition);
-  const formatDate = (date:string) => new Date(date).toLocaleDateString("en-GB", {day:"numeric", month:"long", year:"numeric", timeZone:"UTC"});
   const bookableDepartures = departures.filter(item => item.status !== "Full");
   const departure = expedition.enquiryDeparture || (bookableDepartures.length ? departureLabel(bookableDepartures[0]) : undefined);
+  const primaryDepartures = departures.slice(0, 3);
+  const additionalDepartures = departures.slice(3);
   const faqs = photoTourFaqs(expedition);
   const intro = uniqueTourCopy(expedition.intro.split(/\n\s*\n/), [expedition.heroCopy || expedition.description]).join('\n\n');
-  const highlights = uniqueTourCopy(expedition.highlights, expedition.intro.split(/\n\s*\n/));
   const breadcrumbs = [
     { name: "Home", path: "/" },
     { name: "Photography Tours", path: "/photo-expeditions" },
@@ -125,78 +123,70 @@ export default async function ExpeditionDetailPage({ params }: Props) {
         breadcrumbs={breadcrumbs.map((item, index) => ({ label: index === breadcrumbs.length - 1 ? heroSummary?.title || item.name : item.name, ...(index < breadcrumbs.length - 1 ? { href: item.path } : {}) }))}
       /></div>
       <article className="section detail expedition-detail">
-        <div className="container detail-grid">
-          <div>
-            <h2 className="expedition-section-title">Inside the expedition</h2>
+        <div className="container expedition-opening-layout">
+          <section className="expedition-story" aria-labelledby="expedition-inside-title">
+            <h2 className="expedition-section-title" id="expedition-inside-title">Inside the expedition</h2>
             <EditorialProse
               text={intro}
               className="intro editorial-prose"
               collapsible
+              desktopLines={5}
+              mobileLines={4}
             />
-        {highlights.length ? (
-          <div className="expedition-opening-highlights">
-            <h3 className="expedition-highlights-title">Highlights</h3>
-            <ul className="highlight-list">
-              {highlights.map((highlight) => (
-                <li key={highlight}>{highlight}</li>
-              ))}
-            </ul>
-          </div>
-        ) : null}
-
-          </div>
-          <aside className="at-glance">
-
-            <dl>
-              <dt>Duration</dt>
-              <dd>{expedition.duration || `${expedition.days.length} days`}</dd>
-              {expedition.route ? (
-                <>
-                  <dt>Route</dt>
-                  <dd>{expedition.route}</dd>
-                </>
-              ) : null}
-              {expedition.skill && <><dt>Skill level</dt><dd>{expedition.skill}</dd></>}
-              <dt>Group size</dt>
-              <dd>{/spots?|available/i.test(expedition.groupSize) ? "Small-group expedition" : expedition.groupSize}</dd>
-              {expedition.bestMonths && !/[0-9]{4}/.test(expedition.bestMonths) && <><dt>Season</dt><dd>{expedition.bestMonths}</dd></>}
-              {expedition.species && <><dt>Species focus</dt><dd>{expedition.species}</dd></>}
-
-              <dt>Tour price</dt><dd>{tourPriceLabel(expedition.price)}</dd>
-            </dl>
-            {expedition.equipment && <details className="expedition-equipment"><summary>Camera equipment</summary><p>{expedition.equipment}</p></details>}
-            <section className="expedition-departures" aria-label="Upcoming departures">
-              <h2>Upcoming departures</h2>
-              {departures.length ? <ul>{departures.map(item => <li key={item.date}><span><time dateTime={item.date}>{formatDate(item.date)}{item.endDate ? " – " + formatDate(item.endDate) : ""}</time>{item.status === "Full" && expedition.enquiryDeparture && <span style={{ display: "block", marginTop: 8, fontSize: "0.875rem", fontWeight: 600 }}>Booking open for {expedition.enquiryDeparture.match(/20\d{2}/)?.[0]}</span>}</span><span className={"departure-status departure-status-" + item.status.toLowerCase().replace(/ /g,"-")}>{item.status === "Full" ? "Sold out" : item.availability && item.status === "Available" ? item.availability : item.status}</span></li>)}</ul> : <p>New dates being finalised. Enquire to register your interest.</p>}
+            {linkedDestination && destinationTeaserImage ? <section className="expedition-destination-teaser" aria-label={`${linkedDestination.title} destination guide`}>
+              <Link href={`/destinations/${linkedDestination.slug}`} className="expedition-destination-card">
+                <span className="expedition-destination-image">
+                  <Image src={destinationTeaserImage.src} alt={destinationTeaserImage.alt} fill sizes="(max-width: 760px) 100vw, 30vw" style={{ objectPosition: destinationTeaserImage.focalPoint }} />
+                </span>
+                <span className="expedition-destination-teaser-copy">
+                  <span className="eyebrow">Destination guide · {linkedDestination.region}</span>
+                  <span className="expedition-destination-title">{linkedDestination.title}, beyond the safari.</span>
+                  <span className="expedition-destination-description">{linkedDestination.description.split(/(?<=[.!?])\s+/).slice(0, 2).join(" ")}</span>
+                  <span className="expedition-destination-teaser-link">Explore {linkedDestination.title} <span aria-hidden="true">↗</span></span>
+                </span>
+              </Link>
+            </section> : null}
+          </section>
+          <div className="expedition-booking-stack">
+            <aside className="expedition-departure-panel" aria-labelledby="expedition-departures-title">
+              <p className="eyebrow">Plan your dates</p>
+              <h2 id="expedition-departures-title">Upcoming departures</h2>
+              {primaryDepartures.length ? <ul className="expedition-departure-list">{primaryDepartures.map(item => {
+                const status = item.status === "Full" ? "Sold out" : item.availability && item.status === "Available" ? item.availability : item.status;
+                return <li key={item.date}>
+                  <div className="expedition-departure-date"><time dateTime={item.date}>{departureLabel(item)}</time><span className={`departure-status departure-status-${item.status.toLowerCase().replace(/ /g,"-")}`}>{status}</span></div>
+                  <p>{tourPriceLabel(expedition.price)}</p>
+                  {item.status === "Full" && expedition.enquiryDeparture ? <small>Booking enquiry: {expedition.enquiryDeparture}</small> : null}
+                </li>;
+              })}</ul> : <p className="expedition-no-departures">New dates are being planned. Enquire to register your interest.</p>}
+              {additionalDepartures.length ? <details className="expedition-more-departures">
+                <summary>View {additionalDepartures.length} more {additionalDepartures.length === 1 ? "date" : "dates"}</summary>
+                <ul className="expedition-departure-list">{additionalDepartures.map(item => {
+                  const status = item.status === "Full" ? "Sold out" : item.availability && item.status === "Available" ? item.availability : item.status;
+                  return <li key={item.date}>
+                    <div className="expedition-departure-date"><time dateTime={item.date}>{departureLabel(item)}</time><span className={`departure-status departure-status-${item.status.toLowerCase().replace(/ /g,"-")}`}>{status}</span></div>
+                    <p>{tourPriceLabel(expedition.price)}</p>
+                  </li>;
+                })}</ul>
+              </details> : null}
+              <Link className="expedition-departure-cta" href="#expedition-enquiry">Enquire about dates <span aria-hidden="true">↗</span></Link>
+            </aside>
+            <section className="expedition-booking-details" aria-labelledby="tour-booking-title">
+              <p className="eyebrow">Before you book</p>
+              <h2 id="tour-booking-title">A few useful details.</h2>
+              <p>{expedition.publicationStatus === "preview" ? "The final programme, accommodation, group size and price are still being confirmed. Ask the team for confirmed details before booking travel." : "Request the confirmed itinerary, accommodation and inclusions for your chosen departure before booking travel."}</p>
+              <Link href="#expedition-enquiry">Request booking details <span aria-hidden="true">↗</span></Link>
+              <div className="expedition-prebook-details">
+                {expedition.equipment ? <details><summary>Camera equipment</summary><p>{expedition.equipment}</p></details> : null}
+                {expedition.days.length ? <details><summary>Day-by-day itinerary</summary><Itinerary days={expedition.days} title="Expedition rhythm" /></details> : null}
+                {expedition.inclusions?.length ? <details><summary>What is included</summary><ul>{expedition.inclusions.map(item => <li key={item}>{item}</li>)}</ul></details> : null}
+                {expedition.exclusions?.length ? <details><summary>What is not included</summary><ul>{expedition.exclusions.map(item => <li key={item}>{item}</li>)}</ul></details> : null}
+                <details><summary>What does the price cover?</summary><p>Ask the team to confirm inclusions, exclusions, currency, taxes and any additional costs in writing for your chosen departure.</p></details>
+                <details><summary>Payment and cancellation</summary>{expedition.paymentTerms?.split(/\n\s*\n/).map((text, index) => <p key={`payment-${index}`}>{text}</p>)}{expedition.cancellationPolicy?.split(/\n\s*\n/).map((text, index) => <p key={`cancellation-${index}`}>{text}</p>)}{!expedition.paymentTerms && !expedition.cancellationPolicy ? <p>Request the deposit amount, balance due date, cancellation charges and any non-refundable costs for your selected departure before making a payment. These details are not published for this tour.</p> : null}</details>
+              </div>
             </section>
-            <Link className="at-glance-action" href="#expedition-enquiry">Enquire about departures</Link>
-          </aside>
-        </div>
-        {expedition.days.length > 0 && <Itinerary days={expedition.days} title="Expedition rhythm" />}
-        {expedition.inclusions?.length || expedition.exclusions?.length ? (
-          <div className="container split-lists">
-            {expedition.inclusions?.length ? (
-              <section>
-                <h2 className="h3">Inclusions</h2>
-                <ul>
-                  {expedition.inclusions.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
-            {expedition.exclusions?.length ? (
-              <section>
-                <h2 className="h3">Exclusions</h2>
-                <ul>
-                  {expedition.exclusions.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-              </section>
-            ) : null}
           </div>
-        ) : null}
+        </div>
         {visualGallery.length ? (
           <section className="container detail-section detail-gallery expedition-field-notes" aria-labelledby="expedition-field-notes-title">
             <header>
@@ -209,10 +199,16 @@ export default async function ExpeditionDetailPage({ params }: Props) {
             <MediaGallery images={visualGallery} maxImages={30} initialCount={6} showCredits={false} label={`${expedition.title} complete photographic journal`} />
           </section>
         ) : null}
-        <section data-tour-faq className={`container ${informationStyles.section}`} aria-labelledby="tour-faq-heading"><header className={informationStyles.intro}><p className="eyebrow">Photography tour questions</p><h2 id="tour-faq-heading">Before you <em className="editorial-accent">set out.</em></h2><p>Practical answers to help you prepare for your photography tour.</p></header><div className={informationStyles.questions}>{faqs.map(faq => <details key={faq.question} name="photography-faq"><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}</div></section>
-        {(linkedDestination || relatedJourneys.length > 0 || relatedExpeditions.length > 0) && <section className="container related-places" aria-labelledby="expedition-related-title"><p className="eyebrow">Continue exploring</p><h2 className="h2" id="expedition-related-title">More from this landscape.</h2><div>{linkedDestination && <article><p className="eyebrow">Destination guide</p><h3><Link href={`/destinations/${linkedDestination.slug}`}>{linkedDestination.title}</Link></h3><p>{linkedDestination.description}</p></article>}{relatedJourneys.map(journey => <article key={journey.slug}><p className="eyebrow">Private journey</p><h3><Link href={`/journeys/${journey.slug}`}>{journey.title}</Link></h3><p>{journey.description}</p></article>)}{relatedExpeditions.map(item => <article key={item.slug}><p className="eyebrow">Photography tour</p><h3><Link href={`/photo-expeditions/${item.slug}`}>{item.title}</Link></h3><p>{item.description}</p></article>)}</div></section>}
-        <EditorialFilm video={expedition.video} />
-        <BookingConditions cancellationPolicy={expedition.cancellationPolicy} paymentTerms={expedition.paymentTerms} />
+        <section data-tour-faq className="container expedition-prebook" aria-labelledby="tour-faq-heading">
+          <div className={informationStyles.intro}>
+            <p className="eyebrow">Photography tour questions</p>
+            <h2 id="tour-faq-heading">Before you <em className="editorial-accent">set out.</em></h2>
+          </div>
+          <div className={informationStyles.questions}>
+            <p className="eyebrow">Photography tour questions</p>
+            {faqs.map(faq => <details key={faq.question} name="photography-faq"><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+          </div>
+        </section>
         <ExpeditionEnquiry
           title={expedition.title}
           slug={expedition.slug}

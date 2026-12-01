@@ -21,7 +21,7 @@ import { MediaGallery } from "@/components/MediaGallery";
 import { JourneyExperience, hasJourneyExperience } from "@/components/JourneyExperience";
 import { BigCatsExperience } from "@/components/BigCatsExperience";
 import { JourneyItinerary } from "@/components/JourneyItinerary";
-import { getDestination, getDestinationExpeditions, getJourney, journeys } from "@/lib/data";
+import { getDestination, getDestinationExpeditions, getJourney, journeys, slugifyAtlasValue } from "@/lib/data";
 import { getJourneyIntelligence } from "@/lib/luxury";
 import { getJourneyFaqs, journeySeo } from "@/lib/content-intelligence";
 import { breadcrumbSchema, faqSchema, journeySchema, siteUrl } from "@/lib/structured-data";
@@ -73,7 +73,9 @@ export default async function JourneyDetailPage({ params }: Props) {
   const intro = uniqueTourCopy(journey.intro.split(/\n\s*\n/), [journey.description]).join('\n\n');
   const body = uniqueTourCopy((journey.body || []).slice(3), [journey.description, ...journey.intro.split(/\n\s*\n/)]);
   const intelligence = getJourneyIntelligence(journey);
-  const featuredDestinations = journey.featuredDestinationSlugs.map(getDestination).filter((item): item is NonNullable<typeof item> => Boolean(item));
+  const featuredDestinations = journey.destinations
+    .map((destinationName) => getDestination(slugifyAtlasValue(destinationName)))
+    .filter((destination): destination is NonNullable<typeof destination> => Boolean(destination));
   const relatedExpeditions = getDestinationExpeditions(featuredDestinations).slice(0, 3);
   const faqs = getJourneyFaqs(journey);
   const breadcrumbs = [

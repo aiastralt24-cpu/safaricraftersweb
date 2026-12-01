@@ -2,6 +2,7 @@
 let blockedAfterStorageFailure=false;
 export const consentStorageKey='safari-cookie-preferences-v1';
 export const consentChangedEvent='safari-cookie-preferences-changed';
+export const openCookiePreferencesEvent='safari-open-cookie-preferences';
 export const consentLifetimeMs=180*24*60*60*1000;
 export type CookieConsent={version:1;analytics:boolean;decidedAt:number};
 export function parseCookieConsent(raw:string|null,now=Date.now()):CookieConsent|null{

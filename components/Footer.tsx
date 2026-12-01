@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { socialLinks } from '@/lib/quick-actions';
+import {FooterCookiePreferences} from '@/components/FooterCookiePreferences';
 import { Facebook, Instagram, Mail, MessageCircle } from "lucide-react";
 import { BrandMark } from "@/components/BrandMark";
 import "./Footer.css";
@@ -8,7 +9,7 @@ const exploreLinks = [
   { label: "Destinations", href: "/destinations" },
   { label: "Journeys", href: "/journeys" },
   { label: "The Journal", href: "/journal" },
-  { label: "About", href: "/about" }
+  { label: "Store", href: "/store" }
 ];
 
 const atlasLinks = [
@@ -20,18 +21,22 @@ const atlasLinks = [
 
 const travelStyleLinks = [
   { label: "Private Journeys", href: "/journeys" },
-  { label: "Bespoke Safaris", href: "/guided-bespoke-safaris" },
   { label: "Photography Tours", href: "/photo-expeditions" },
-  { label: "Private Jet Safaris", href: "/private-aviation" },
-  { label: "Conservation", href: "/conservation-commitment" }
+  { label: "Bespoke Safaris", href: "/guided-bespoke-safaris" },
+  { label: "Corporate & MICE", href: "/mice" },
+  { label: "Private Jet Safaris", href: "/private-aviation" }
+];
+
+const planLinks = [
+  { label: "Begin Planning", href: "/plan" },
+  { label: "Our Specialists", href: "/specialists" },
+  { label: "Contact Us", href: "/contact" }
 ];
 
 const companyLinks = [
-  { label: "Corporate & MICE", href: "/mice" },
-  { label: "Begin Planning", href: "/plan" },
-  { label: "Our Specialists", href: "/specialists" },
-  { label: "Guest Notes", href: "/reviews" },
-  { label: "Contact Us", href: "/contact" }
+  { label: "About", href: "/about" },
+  { label: "Conservation", href: "/conservation-commitment" },
+  { label: "Guest Notes", href: "/reviews" }
 ];
 
 export function Footer() {
@@ -41,6 +46,9 @@ export function Footer() {
         <div>
           <p className="eyebrow">A journey of your own</p>
           <h2>Begin with a <em className="editorial-accent editorial-accent-light">conversation.</em></h2>
+          <p className="footer-journey-cta-copy">
+            Tell us what you hope to see, when you would like to travel and how you like to explore. Our specialists will shape a private journey around you.
+          </p>
         </div>
         <Link href="/plan">Begin a Private Journey <span aria-hidden="true">↗</span></Link>
       </div>
@@ -77,6 +85,14 @@ export function Footer() {
           </div>
         </div>
         <div>
+          <h2>Travel Styles</h2>
+          {travelStyleLinks.map((item) => (
+            <Link key={item.href} href={item.href}>
+              {item.label}
+            </Link>
+          ))}
+        </div>
+        <div>
           <h2>Explore</h2>
           {exploreLinks.map((item) => (
             <Link key={item.href} href={item.href}>
@@ -93,15 +109,15 @@ export function Footer() {
           ))}
         </div>
         <div>
-          <h2>Travel Styles</h2>
-          {travelStyleLinks.map((item) => (
+          <h2>Plan</h2>
+          {planLinks.map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
           ))}
         </div>
         <div>
-          <h2>Plan &amp; Company</h2>
+          <h2>Company</h2>
           {companyLinks.map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
@@ -114,6 +130,7 @@ export function Footer() {
         <span>
           <Link href="/legal/privacy">Privacy</Link> ·{" "}
           <Link href="/legal/cookies">Cookies</Link>
+          {" · "}<FooterCookiePreferences/>
         </span>
       </div>
     </footer>

@@ -70,7 +70,7 @@ export function GoogleAnalytics() {
   }, []);
 
   useEffect(() => {
-    const target = window as AnalyticsWindow & Record<string, unknown>;
+    const target = window as unknown as AnalyticsWindow & Record<string, unknown>;
     const excludedPath = !pathname || /^\/(admin|cms|studio|portal)(\/|$)/.test(pathname);
     if (!consented || excludedPath) {
       target[`ga-disable-${googleAnalyticsId}`] = true;

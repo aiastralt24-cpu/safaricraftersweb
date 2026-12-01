@@ -346,30 +346,15 @@ const homepageHeroImage = homepage?.heroMedia?.posterImage || heroJourney.image;
 const primaryMenuItems = [
   {
     key: "journeys",
-    label: "Journeys",
+    label: "Private Journeys",
     href: "/journeys",
     image: heroJourney.image
-  },
-  {
-    key: "destinations",
-    label: "Destinations",
-    href: "/destinations",
-    image: featuredDestination.image
   },
   {
     key: "photo-expeditions",
     label: "Photography Tours",
     href: "/photo-expeditions",
     image: photoExpedition.image
-  },
-  {
-    key: "mice",
-    label: "Corporate & MICE",
-    href: "/mice",
-    image: {
-      src: "/assets/destinations/kanha/field-photographs/8a6eba1b2e6a.webp",
-      alt: "A safari vehicle travelling through sunlit forest in Kanha, India"
-    }
   },
   {
     key: "guided-bespoke-safaris",
@@ -382,8 +367,23 @@ const primaryMenuItems = [
     }
   },
   {
+    key: "destinations",
+    label: "Destinations",
+    href: "/destinations",
+    image: featuredDestination.image
+  },
+  {
+    key: "mice",
+    label: "Corporate & MICE",
+    href: "/mice",
+    image: {
+      src: "/assets/destinations/kanha/field-photographs/8a6eba1b2e6a.webp",
+      alt: "A safari vehicle travelling through sunlit forest in Kanha, India"
+    }
+  },
+  {
     key: "private-aviation",
-    label: "Private Jet Safaris",
+    label: "Private Jet",
     href: "/private-aviation",
     image: privateAviationMenuImage
   },
@@ -396,31 +396,11 @@ const primaryMenuItems = [
 ];
 
 const secondaryMenuItems = [
-  {
-    key: "journal",
-    label: "Journal",
-    href: "/journal"
-  },
-  {
-    key: "reviews",
-    label: "Guest Notes",
-    href: "/reviews"
-  },
-  {
-    key: "conservation-commitment",
-    label: "Conservation",
-    href: "/conservation-commitment"
-  },
-  {
-    key: "about",
-    label: "About",
-    href: "/about"
-  },
-  {
-    key: "contact",
-    label: "Contact",
-    href: "/contact"
-  }
+  { key: "journal", label: "Journal", href: "/journal" },
+  { key: "reviews", label: "Guest Notes", href: "/reviews" },
+  { key: "conservation-commitment", label: "Conservation", href: "/conservation-commitment" },
+  { key: "about", label: "About", href: "/about" },
+  { key: "contact", label: "Contact", href: "/contact" }
 ];
 
 export function ConceptExperience() {

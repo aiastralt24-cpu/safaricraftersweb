@@ -1082,6 +1082,235 @@
   .journey-editorial-facts div:nth-child(2) { grid-column: 1 / -1; grid-row: 2; border: 0; padding-left: 0; }
   .journey-editorial-facts div:nth-child(3) { padding-left: 20px; }
 }
+
+/* Photography expedition facts read as a full-width horizontal summary. */
+.expedition-detail .detail-grid { grid-template-columns: minmax(0, 1fr); }
+.expedition-detail .at-glance.expedition-facts {
+  position: static;
+  margin: clamp(28px, 4vw, 48px) auto 0;
+  border: 0;
+  border-top: var(--rule-fine);
+  padding: 18px 0 0;
+  background: transparent;
+}
+.expedition-detail .expedition-facts dl {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 clamp(22px, 3vw, 40px);
+  margin: 0;
+}
+.expedition-detail .expedition-facts dl > div {
+  min-width: 0;
+  border-bottom: var(--rule-fine);
+  padding: 14px 8px 18px 0;
+}
+.expedition-detail .expedition-facts dt {
+  padding: 0;
+  color: var(--mute);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+}
+.expedition-detail .expedition-facts dd {
+  margin: 7px 0 0;
+  font-size: clamp(14px, 1.1vw, 17px);
+  line-height: 1.55;
+}
+.expedition-detail .expedition-facts .expedition-equipment,
+.expedition-detail .expedition-facts .expedition-departures,
+.expedition-detail .expedition-facts .at-glance-action { margin-top: 24px; }
+
+@media (max-width: 760px) {
+  .expedition-detail .expedition-facts dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; }
+}
+
+@media (max-width: 520px) {
+  .expedition-detail .expedition-facts dl { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* Photography expeditions: a compact trip ledger with departures as the booking focus. */
+.expedition-detail { padding-top: clamp(32px, 4vw, 56px); padding-bottom: 52px; }
+.expedition-trip-summary {
+  margin-bottom: clamp(34px, 5vw, 62px);
+  border-block: var(--rule-fine);
+  padding-block: clamp(24px, 3vw, 34px);
+}
+.expedition-trip-summary dl {
+  display: grid;
+  grid-template-columns: minmax(65px, .7fr) minmax(280px, 2fr) minmax(170px, 1.2fr) minmax(250px, 1.8fr);
+  column-gap: clamp(18px, 2.4vw, 32px);
+  margin: 0;
+}
+.expedition-trip-summary dl > div { display: flex; min-width: 0; flex-direction: column; }
+.expedition-trip-summary dt {
+  order: 1;
+  color: var(--mute);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .12em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.expedition-trip-summary dd {
+  order: 0;
+  min-height: 62px;
+  margin: 0 0 10px;
+  color: var(--ink);
+  font-size: clamp(21px, 2vw, 29px);
+  letter-spacing: -.02em;
+  line-height: 1.2;
+}
+.expedition-trip-summary .trip-fact-duration dd,
+.expedition-trip-summary .trip-fact-group dd { font-size: clamp(27px, 2.5vw, 36px); letter-spacing: -.035em; }
+.expedition-trip-summary .trip-fact-location dd { font-size: clamp(15px, 1.45vw, 18px); white-space: nowrap; }
+.expedition-trip-summary .trip-fact-suitability dd { font-size: clamp(15px, 1.45vw, 18px); white-space: nowrap; }
+.expedition-trip-summary .trip-fact-group dd { font-size: clamp(20px, 2vw, 26px); white-space: nowrap; }
+.expedition-prebook .eyebrow {
+  color: var(--mute);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .13em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+.expedition-opening-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(310px, .7fr);
+  gap: clamp(38px, 7vw, 100px);
+  align-items: start;
+}
+.expedition-story { min-width: 0; }
+.expedition-story .expedition-section-title { color: var(--ink); margin-bottom: 18px; }
+.expedition-story .editorial-prose { max-width: 62ch; }
+.expedition-booking-stack { display: grid; min-width: 0; gap: clamp(24px, 3vw, 36px); align-content: start; }
+.expedition-booking-details { border-top: var(--rule-fine); padding-top: 20px; }
+.expedition-booking-details > .eyebrow { margin: 0 0 10px; }
+.expedition-booking-details h2 { margin: 0 0 12px; color: var(--ink); font-family: var(--font-display); font-size: clamp(25px, 2.5vw, 32px); font-weight: 300; letter-spacing: -.025em; line-height: 1.1; }
+.expedition-booking-details > p:not(.eyebrow) { margin: 0; color: var(--mute); font-size: 14px; line-height: 1.6; }
+.expedition-booking-details > a { display: inline-flex; min-height: 42px; align-items: center; gap: 8px; margin-top: 8px; border-bottom: 1px solid var(--brass); color: var(--ink); font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+.expedition-destination-teaser {
+  width: 100%;
+  max-width: none;
+  margin-top: clamp(28px, 3vw, 40px);
+}
+.expedition-destination-card { display: grid; grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); min-height: 250px; border: var(--rule-fine); background: var(--paper); color: var(--ink); text-decoration: none; }
+.expedition-destination-image { position: relative; display: block; min-height: 250px; overflow: hidden; background: var(--forest); }
+.expedition-destination-image img { object-fit: cover; transition: transform 500ms cubic-bezier(.2, 0, 0, 1); }
+.expedition-destination-teaser-copy { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; justify-content: center; padding: clamp(20px, 2.4vw, 34px); }
+.expedition-destination-teaser-copy .eyebrow { margin: 0 0 10px; color: var(--brass); }
+.expedition-destination-title { color: var(--ink); font-family: var(--font-display); font-size: clamp(23px, 2vw, 32px); font-weight: 400; letter-spacing: -.025em; line-height: 1.1; }
+.expedition-destination-description { max-width: 52ch; margin-top: 10px; color: var(--mute); font-size: 13px; line-height: 1.55; }
+.expedition-destination-teaser-link { display: inline-flex; min-height: 44px; align-items: center; gap: 10px; margin-top: 16px; border-bottom: 1px solid var(--brass); color: var(--charcoal); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.expedition-destination-card:hover .expedition-destination-teaser-link { color: var(--brass); }
+.expedition-destination-card:hover .expedition-destination-image img { transform: scale(1.035); }
+.expedition-destination-card:focus-visible { outline: 2px solid var(--brass); outline-offset: 5px; }
+@media (prefers-reduced-motion: reduce) { .expedition-destination-image img { transition: none; } }
+.expedition-departure-panel {
+  position: static;
+  min-width: 0;
+  align-self: start;
+  padding: clamp(24px, 3vw, 34px);
+  background: var(--forest);
+  color: var(--bone);
+}
+.expedition-departure-panel > .eyebrow { margin: 0 0 10px; color: var(--brass-light); }
+.expedition-departure-panel h2 { margin: 0; color: var(--bone); font-family: var(--font-display); font-size: clamp(25px, 2.4vw, 32px); font-weight: 300; letter-spacing: -.02em; line-height: 1.1; }
+.expedition-departure-list { list-style: none; margin: 20px 0 0; padding: 0; }
+.expedition-departure-list li { border-top: 1px solid rgba(var(--rgb-bone), .22); padding: 17px 0 15px; }
+.expedition-departure-date { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.expedition-departure-date time { color: var(--bone); font-family: var(--font-display); font-size: clamp(18px, 1.55vw, 22px); line-height: 1.3; }
+.expedition-departure-panel .departure-status { flex: 0 0 auto; padding: 0; border-radius: 0; background: transparent; color: var(--brass-light); font-size: 9px; letter-spacing: .1em; line-height: 1.4; text-align: right; text-transform: uppercase; }
+.expedition-departure-panel .departure-status-full { color: rgba(var(--rgb-bone), .6); }
+.expedition-departure-list li > p { margin: 6px 0 0; color: rgba(var(--rgb-bone), .72); font-size: 13px; line-height: 1.5; }
+.expedition-departure-list li > a { display: inline-flex; gap: 8px; align-items: center; margin-top: 10px; color: var(--bone); font-size: 12px; font-weight: 600; }
+.expedition-departure-list li > a:hover,
+.expedition-departure-list li > a:focus-visible { color: var(--brass-light); }
+.expedition-departure-list li > small { display: block; margin-top: 10px; color: var(--brass-light); font-size: 12px; line-height: 1.5; }
+.expedition-no-departures { margin: 20px 0 0; border-top: 1px solid rgba(var(--rgb-bone), .22); padding-top: 16px; color: rgba(var(--rgb-bone), .78); font-size: 14px; line-height: 1.6; }
+.expedition-more-departures { border-top: 1px solid rgba(var(--rgb-bone), .22); }
+.expedition-more-departures > summary { display: flex; min-height: 48px; align-items: center; justify-content: space-between; cursor: pointer; color: var(--bone); font-size: 12px; }
+.expedition-more-departures > summary::after { content: "+"; color: var(--brass-light); font-size: 19px; }
+.expedition-more-departures[open] > summary::after { content: "−"; }
+.expedition-departure-cta { display: flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 16px; margin-top: 6px; border-top: 1px solid rgba(var(--rgb-bone), .22); color: var(--brass-light); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.expedition-departure-cta:focus-visible,
+.expedition-departure-panel a:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 4px; }
+.expedition-field-notes { margin-top: clamp(54px, 7vw, 82px); }
+.expedition-destination-teaser + .expedition-field-notes { margin-top: clamp(30px, 4vw, 44px); }
+.expedition-field-notes > header { margin-bottom: 24px; }
+.expedition-field-notes > header .eyebrow { margin-bottom: 10px; }
+.expedition-prebook {
+  display: grid;
+  grid-template-columns: minmax(220px, .72fr) minmax(0, 1.35fr);
+  gap: clamp(34px, 7vw, 100px);
+  align-items: start;
+  margin-top: clamp(56px, 8vw, 92px);
+  border-top: var(--rule-fine);
+  padding-top: clamp(30px, 4vw, 48px);
+}
+.expedition-prebook > div { min-width: 0; }
+.expedition-prebook .intro > .eyebrow,
+.expedition-prebook .questions > .eyebrow { margin: 0 0 12px; }
+.expedition-prebook .intro h2 { margin: 0 0 15px; color: var(--ink); font-family: var(--font-display); font-size: clamp(30px, 3vw, 38px); font-weight: 300; letter-spacing: -.025em; line-height: 1.1; }
+.expedition-prebook .intro > p:not(.eyebrow) { margin: 0; color: var(--mute); font-size: 14px; line-height: 1.65; }
+.expedition-prebook .intro > a { display: inline-flex; min-height: 42px; align-items: center; gap: 8px; margin-top: 12px; border-bottom: 1px solid var(--brass); color: var(--ink); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.expedition-prebook-details { margin-top: 18px; }
+.expedition-prebook-details details { border-top: var(--rule-fine); }
+.expedition-prebook-details details:last-child { border-bottom: var(--rule-fine); }
+.expedition-prebook-details summary { display: flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 16px; cursor: pointer; color: var(--charcoal); font-size: 13px; }
+.expedition-prebook-details summary::after { content: "+"; color: var(--brass); font-size: 18px; }
+.expedition-prebook-details details[open] summary::after { content: "−"; }
+.expedition-prebook-details p,
+.expedition-prebook-details li { color: var(--mute); font-size: 13px; line-height: 1.65; }
+.expedition-prebook-details p { margin: 0 0 16px; }
+.expedition-prebook-details ul { margin: 0 0 16px; padding-left: 20px; }
+.expedition-prebook-details .timeline { margin: 4px 0 20px; }
+.expedition-prebook .questions details:first-of-type { border-top: var(--rule-fine); }
+.expedition-prebook .questions summary { min-height: 60px; padding-block: 15px; font-size: clamp(19px, 1.6vw, 24px); }
+.expedition-prebook .questions details p { color: var(--mute); font-size: 14px; line-height: 1.65; }
+.expedition-detail .expedition-enquiry { margin-top: clamp(52px, 7vw, 80px); }
+@media (max-width: 760px) {
+  .expedition-trip-summary dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px clamp(18px, 5vw, 32px); }
+  .expedition-trip-summary dl > .trip-fact-duration { grid-column: 1; grid-row: 1; }
+  .expedition-trip-summary dl > .trip-fact-group { grid-column: 2; grid-row: 1; }
+  .expedition-trip-summary dl > .trip-fact-location { grid-column: 1 / -1; grid-row: 2; }
+  .expedition-trip-summary dl > .trip-fact-suitability { grid-column: 1 / -1; grid-row: 3; }
+  .expedition-opening-layout { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+  .expedition-opening-layout .expedition-booking-stack { order: 1; }
+  .expedition-opening-layout .expedition-story { order: 2; }
+  .expedition-departure-panel { position: static; }
+  .expedition-prebook { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .expedition-destination-card { grid-template-columns: minmax(110px, .72fr) minmax(0, 1.28fr); min-height: 190px; }
+  .expedition-destination-image { min-height: 190px; }
+  .expedition-destination-teaser-copy { padding: 18px; }
+  .expedition-destination-teaser-copy .eyebrow { margin-bottom: 7px; font-size: 8px; }
+  .expedition-destination-title { font-size: clamp(20px, 4vw, 26px); }
+  .expedition-destination-description { margin-top: 8px; font-size: 12px; line-height: 1.5; }
+  .expedition-destination-teaser-link { min-height: 38px; margin-top: 8px; font-size: 10px; }
+  .expedition-field-notes { margin-top: 48px; }
+}
+@media (min-width: 761px) and (max-width: 940px) {
+  .expedition-trip-summary dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px 28px; }
+  .expedition-trip-summary dl > .trip-fact-duration { grid-column: 1; grid-row: 1; }
+  .expedition-trip-summary dl > .trip-fact-group { grid-column: 2; grid-row: 1; }
+  .expedition-trip-summary dl > .trip-fact-location { grid-column: 1 / -1; grid-row: 2; }
+  .expedition-trip-summary dl > .trip-fact-suitability { grid-column: 1 / -1; grid-row: 3; }
+  .expedition-trip-summary dd { min-height: 0; }
+  .expedition-trip-summary .trip-fact-duration dd,
+  .expedition-trip-summary .trip-fact-group dd { font-size: clamp(24px, 3vw, 30px); }
+  .expedition-trip-summary .trip-fact-location dd,
+  .expedition-trip-summary .trip-fact-suitability dd { font-size: clamp(18px, 2.4vw, 22px); white-space: normal; }
+}
+@media (max-width: 520px) {
+  .expedition-trip-summary { padding-block: 22px; }
+  .expedition-trip-summary dl { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; }
+  .expedition-trip-summary dd { min-height: 0; font-size: 22px; }
+  .expedition-trip-summary .trip-fact-duration dd,
+  .expedition-trip-summary .trip-fact-group dd { font-size: 27px; }
+  .expedition-departure-panel { padding: 24px 20px; }
+  .expedition-departure-date { align-items: flex-start; flex-direction: column; gap: 5px; }
+  .expedition-departure-panel .departure-status { text-align: left; }
+}
+
 @media (max-width: 760px) {
   .journey-editorial-content .breadcrumbs-hero li:first-child,
   .journey-editorial-content .breadcrumbs-hero li:last-child { display: inline-flex; }
