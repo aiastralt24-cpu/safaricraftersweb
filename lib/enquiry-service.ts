@@ -48,14 +48,15 @@ export async function acceptEnquiry(payload: EnquiryPayload, submissionId: strin
 
 export function formatEnquiryEmail(payload: EnquiryPayload, reference: string, kind: string) {
   const isBook = payload.sourceType === "store-international" || payload.types.includes("Store purchase");
+  const isWorkshop = payload.sourceType === "class";
   const topic = isBook ? payload.experiences.join(", ") : payload.sourceLabel || payload.region;
-  const title = isBook ? "International book order" : "Safari enquiry";
+  const title = isBook ? "International book order" : isWorkshop ? "Photography workshop enquiry" : "Safari enquiry";
   const subject = kind === "guest"
-    ? `Safari Crafters · ${isBook ? "Book order enquiry received" : "Enquiry received"}`
+    ? `Safari Crafters · ${isBook ? "Book order enquiry received" : isWorkshop ? "Photography workshop enquiry received" : "Enquiry received"}`
     : `${title} · ${payload.name} · ${topic}`.replace(/[\r\n]+/g, " ");
   if (kind === "guest") return {
     subject,
-    text: `Dear ${payload.name},\n\nThank you for your ${isBook ? "international book order enquiry" : "safari enquiry"}.\n${isBook ? "Book" : "Journey"}: ${topic}\n\n${isBook ? "Our team will contact you about international payment and shipping." : "Our team will review your request and respond with the next steps."}\n\nReference: ${reference}\n\nSafari Crafters`,
+    text: `Dear ${payload.name},\n\nThank you for your ${isBook ? "international book order enquiry" : isWorkshop ? "photography workshop enquiry" : "safari enquiry"}.\n${isBook ? "Book" : isWorkshop ? "Workshop" : "Journey"}: ${topic}\n\n${isBook ? "Our team will contact you about international payment and shipping." : "Our team will review your request and respond with the next steps."}\n\nReference: ${reference}\n\nSafari Crafters`,
   };
 
   const lines = [title, "", `Name: ${payload.name}`, `Email: ${payload.email}`];
@@ -64,13 +65,15 @@ export function formatEnquiryEmail(payload: EnquiryPayload, reference: string, k
     if (clean && !/^(not applicable|to confirm|to discuss|prefer to discuss|not decided yet|current)$/i.test(clean)) lines.push(`${label}: ${clean}`);
   };
   add("Phone", payload.phone);
-  add("City", payload.city);
+  if (!isWorkshop) add("City", payload.city);
   add("Preferred contact", payload.contactPreference);
   lines.push("");
-  add(isBook ? "Book" : "Journey", topic);
+  add(isBook ? "Book" : isWorkshop ? "Workshop" : "Journey", topic);
   if (isBook) {
     add("Request", payload.investment);
     add("Dispatch", payload.months.join(", "));
+  } else if (isWorkshop) {
+    add("Preferred city", payload.city);
   } else {
     if (payload.region !== topic) add("Region", payload.region);
     add("Dates", payload.departure || [payload.months.join(", "), payload.year].filter(Boolean).join(" · "));

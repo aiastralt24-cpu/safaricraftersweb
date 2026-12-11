@@ -77,21 +77,27 @@ export function DestinationDossier({ destination, intelligence, faqs, pairings, 
         </header>
         <div className="destination-photography-tour-grid">
           {relatedExpeditions.map((expedition) => {
-            const nextDeparture = upcomingDepartures(expedition)[0];
+            const departures = upcomingDepartures(expedition);
             return <article className="destination-photography-tour" key={expedition.slug}>
-              <Link className="destination-photography-tour-image" href={`/photo-expeditions/${expedition.slug}`} aria-label={`Explore ${expedition.title}`}>
-                <Image src={expedition.image.src} alt={expedition.image.alt} fill sizes="(max-width: 760px) 100vw, (max-width: 1100px) 50vw, 33vw" />
-                <span>Photography tour</span>
-              </Link>
               <div className="destination-photography-tour-copy">
                 <ExpandableText className="destination-photography-tour-route" desktopLines={2} mobileLines={2}>{expedition.route || expedition.category}</ExpandableText>
                 <h3><Link href={`/photo-expeditions/${expedition.slug}`}>{expedition.title}</Link></h3>
                 <ExpandableText className="destination-photography-tour-description" desktopLines={3} mobileLines={4}>{expedition.description}</ExpandableText>
                 <dl>
                   <div><dt>Duration</dt><dd>{expedition.duration || `${expedition.days.length} days`}</dd></div>
-                  <div><dt>{nextDeparture ? "Next departure" : "Best season"}</dt><dd>{nextDeparture ? departureLabel(nextDeparture) : expedition.bestMonths}</dd></div>
+                  <div><dt>Group size</dt><dd>{expedition.groupSize || "To be confirmed"}</dd></div>
                 </dl>
+                <div className="destination-photography-tour-departures">
+                  <p className="eyebrow">Upcoming departures</p>
+                  {departures.length ? <ul>{departures.map((departure) => <li key={`${departure.date}-${departure.endDate || ""}`}>
+                    <time dateTime={departure.date}>{departureLabel(departure)}</time>
+                    <span>{departure.status}</span>
+                  </li>)}</ul> : <p className="destination-photography-tour-no-dates">New dates are being planned.</p>}
+                </div>
                 <Link className="destination-photography-tour-link" href={`/photo-expeditions/${expedition.slug}`}>Explore tour <ArrowUpRight size={16} aria-hidden="true" /></Link>
+              </div>
+              <div className="destination-photography-tour-image">
+                <Image src={expedition.image.src} alt={expedition.image.alt} fill sizes="(max-width: 620px) 100vw, 30vw" />
               </div>
             </article>;
           })}

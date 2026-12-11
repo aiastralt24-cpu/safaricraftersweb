@@ -1,0 +1,80 @@
+.brand-page-transition {
+  position: fixed;
+  z-index: 10000;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  visibility: hidden;
+  isolation: isolate;
+}
+
+.brand-page-transition-stripe {
+  position: absolute;
+  top: -8%;
+  bottom: -8%;
+  left: 0;
+  width: 14.5%;
+  background: #26352b url("/brand/tiger-stripe-transition.png") var(--stripe-pattern-position, 0) center / 100vw 100vh no-repeat;
+  transform: translate3d(0, 108%, 0);
+  transition: transform 390ms cubic-bezier(.72, 0, .2, 1);
+  transition-delay: var(--stripe-in-delay, 0ms);
+  will-change: transform;
+}
+
+.brand-page-transition-stripe:nth-child(1) { left: 0; --stripe-pattern-position: 0; --stripe-in-delay: 0ms; --stripe-out-delay: 96ms; }
+.brand-page-transition-stripe:nth-child(2) { left: 14.285%; --stripe-pattern-position: -14.285vw; --stripe-in-delay: 16ms; --stripe-out-delay: 80ms; }
+.brand-page-transition-stripe:nth-child(3) { left: 28.57%; --stripe-pattern-position: -28.57vw; --stripe-in-delay: 32ms; --stripe-out-delay: 64ms; }
+.brand-page-transition-stripe:nth-child(4) { left: 42.855%; --stripe-pattern-position: -42.855vw; --stripe-in-delay: 48ms; --stripe-out-delay: 48ms; }
+.brand-page-transition-stripe:nth-child(5) { left: 57.14%; --stripe-pattern-position: -57.14vw; --stripe-in-delay: 64ms; --stripe-out-delay: 32ms; }
+.brand-page-transition-stripe:nth-child(6) { left: 71.425%; --stripe-pattern-position: -71.425vw; --stripe-in-delay: 80ms; --stripe-out-delay: 16ms; }
+.brand-page-transition-stripe:nth-child(7) { left: 85.71%; --stripe-pattern-position: -85.71vw; --stripe-in-delay: 96ms; --stripe-out-delay: 0ms; }
+
+.brand-page-transition-logo {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: block;
+  width: clamp(74px, 8vw, 104px);
+  height: auto;
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.92);
+  transition: opacity 180ms ease, transform 260ms cubic-bezier(.16, 1, .3, 1);
+}
+
+.brand-page-transition.is-cover,
+.brand-page-transition.is-covered,
+.brand-page-transition.is-reveal {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.brand-page-transition.is-cover .brand-page-transition-stripe,
+.brand-page-transition.is-covered .brand-page-transition-stripe {
+  transform: translate3d(0, 0, 0);
+}
+
+.brand-page-transition.is-reveal .brand-page-transition-stripe {
+  transform: translate3d(0, -108%, 0);
+  transition-delay: var(--stripe-out-delay, 0ms);
+}
+
+.brand-page-transition.is-cover .brand-page-transition-logo,
+.brand-page-transition.is-reveal .brand-page-transition-logo {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+  transition-delay: 170ms;
+}
+
+.brand-page-transition.is-covered .brand-page-transition-logo {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(.94);
+}
+
+.brand-page-transition.is-idle {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-page-transition { display: none; }
+}

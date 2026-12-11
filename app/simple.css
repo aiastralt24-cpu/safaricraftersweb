@@ -245,6 +245,7 @@
 
 .specialist-list article:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(280px, 380px); }
 .specialist-list article:nth-child(even) .image-frame { order: 2; }
+.specialist-list article.specialist-profile-trikansh .image-frame { aspect-ratio: 1; }
 .specialist-list article > div:last-child { max-width: 760px; }
 
 .specialist-list h2,

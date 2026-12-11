@@ -517,6 +517,8 @@ a.header-context:focus-visible { color: var(--brass-light); }
 .cms-published-menu li ul { margin: 8px 0 8px 18px; padding-left: 16px; border-left: 1px solid currentColor; }
 .cms-published-menu li li a,.cms-published-menu li li .cms-menu-group { font-size: 20px; }
 .cms-published-menu .cms-menu-featured a { font-size: 16px; }
+.cms-menu-workshop-link { display:inline-flex; align-items:center; gap:18px; margin-top:30px; padding:13px 16px; border:1px solid #c7aa70; color:#e5c984; text-decoration:none; font-size:13px; }
+.cms-menu-workshop-link:hover { background:#ffffff0d; }
 @media(max-width:700px) { .cms-published-menu > ul { grid-template-columns:1fr; gap:24px; } }
 
 .cms-header-brand { display:block; max-width:180px; color:inherit; font-family:var(--font-display); font-size:22px; line-height:1.1; overflow-wrap:anywhere; }

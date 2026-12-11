@@ -24,6 +24,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { SiteMessages } from "@/components/SiteMessages";
 import { JsonLd } from "@/components/JsonLd";
 import { organizationSchema } from "@/lib/structured-data";
+import { BrandPageTransition } from "@/components/BrandPageTransition";
 
 const localizedContext=cache(async()=>process.env.CMS_LOCALIZED_PAGES_ENABLED==='true'?localizedRequest((await headers()).get(cmsPathHeader)??''):null);
 const loadBrandSettings=cache(()=>readBrandSettings());
@@ -92,6 +93,7 @@ export default async function RootLayout({
         <FunnelTracking />
         <GoogleAnalytics />
         <StoreCartProvider>
+        <BrandPageTransition />
         <SiteHeader />
         <main id="main"><SiteMessages>{children}</SiteMessages></main>
         <SiteFooter />

@@ -174,7 +174,7 @@ export default async function ExpeditionDetailPage({ params }: Props) {
             <section className="expedition-booking-details" aria-labelledby="tour-booking-title">
               <p className="eyebrow">Before you book</p>
               <h2 id="tour-booking-title">A few useful details.</h2>
-              <p>{expedition.publicationStatus === "preview" ? "The final programme, accommodation, group size and price are still being confirmed. Ask the team for confirmed details before booking travel." : "Request the confirmed itinerary, accommodation and inclusions for your chosen departure before booking travel."}</p>
+              <p>Request the confirmed itinerary, accommodation and inclusions for your chosen departure before booking travel.</p>
               <Link href="#expedition-enquiry">Request booking details <span aria-hidden="true">↗</span></Link>
               <div className="expedition-prebook-details">
                 {expedition.equipment ? <details><summary>Camera equipment</summary><p>{expedition.equipment}</p></details> : null}

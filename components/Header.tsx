@@ -45,6 +45,12 @@ const primaryMenuItems = [
     image: photoExpedition.image
   },
   {
+    key: "photography-workshop",
+    label: "Photography Workshop",
+    href: "/photography-workshop",
+    image: photoExpedition.image
+  },
+  {
     key: "guided-bespoke-safaris",
     label: "Bespoke Safaris",
     href: "/guided-bespoke-safaris",
@@ -126,6 +132,7 @@ const knownRoutePrefixes = [
   "/journeys",
   "/legal",
   "/photo-expeditions",
+  "/photography-workshop",
   "/plan",
   "/private-aviation",
   "/reviews",
@@ -283,8 +290,8 @@ export function Header({cmsMenu:providedMenu,cmsHeader,menuId='site-full-menu',s
         <div className={cmsMenu?"site-full-menu-grid cms-menu-grid":"site-full-menu-grid"}>
           {cmsMenu?<div className="site-full-menu-navigation">
             {cmsHeader?.brand.tagline&&<p>{cmsHeader.brand.tagline}</p>}
-            <div className={cmsHeader?'cms-menu-desktop':undefined}><CmsNavigationLinks menu={cmsMenu} pathname={pathname} onNavigate={()=>setOpen(false)}/></div>
-            {cmsHeader&&<div className='cms-menu-mobile'><CmsNavigationLinks menu={cmsHeader.mobile} pathname={pathname} onNavigate={()=>setOpen(false)}/></div>}
+            <div className={cmsHeader?'cms-menu-desktop':undefined}><CmsNavigationLinks menu={cmsMenu} pathname={pathname} onNavigate={()=>setOpen(false)}/>{!cmsMenu.items.some(item=>item.link?.href==='/photography-workshop')&&<Link className="cms-menu-workshop-link" href="/photography-workshop" onClick={()=>setOpen(false)}>Photography Workshop <MoveRight size={18}/></Link>}</div>
+            {cmsHeader&&<div className='cms-menu-mobile'><CmsNavigationLinks menu={cmsHeader.mobile} pathname={pathname} onNavigate={()=>setOpen(false)}/>{!cmsHeader.mobile.items.some(item=>item.link?.href==='/photography-workshop')&&<Link className="cms-menu-workshop-link" href="/photography-workshop" onClick={()=>setOpen(false)}>Photography Workshop <MoveRight size={18}/></Link>}</div>}
             {cmsHeader?.utility&&<div className='cms-menu-utility'><CmsNavigationLinks menu={cmsHeader.utility} pathname={pathname} onNavigate={()=>setOpen(false)}/></div>}
             {cmsHeader&&cmsHeader.featured.length>0&&<nav className='cms-header-featured' aria-label={cmsHeader.interfaceText.featuredContent}>{cmsHeader.featured.map(item=><Link key={item.recordId} href={item.href} onClick={()=>setOpen(false)}>{item.title}</Link>)}</nav>}
           </div>:<>

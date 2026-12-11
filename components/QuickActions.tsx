@@ -41,7 +41,7 @@ export function QuickActions() {
     };
   }, [open]);
 
-  if (!showQuickActions(pathname)) return null;
+  if (!showQuickActions(pathname) || pathname === '/destinations/ranthambhore') return null;
   const links = quickActionLinks(pathname, page.pathname === pathname ? page.title : '');
   return <nav className="quick-actions" data-ready={page.pathname === pathname} aria-label="Quick contact and social links" ref={root}
     onBlur={event => {

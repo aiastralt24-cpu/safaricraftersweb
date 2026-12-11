@@ -357,6 +357,12 @@ const primaryMenuItems = [
     image: photoExpedition.image
   },
   {
+    key: "photography-workshop",
+    label: "Photography Workshop",
+    href: "/photography-workshop",
+    image: photoExpedition.image
+  },
+  {
     key: "guided-bespoke-safaris",
     label: "Bespoke Safaris",
     href: "/guided-bespoke-safaris",

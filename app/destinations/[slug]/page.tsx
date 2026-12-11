@@ -26,6 +26,7 @@ import { TanzaniaCountryPage } from "@/components/TanzaniaCountryPage";
 import { KenyaCountryPage } from "@/components/KenyaCountryPage";
 import { kenyaDescription } from "@/content/kenya-editorial";
 import { DestinationDossier } from "@/components/DestinationDossier";
+import { RanthambhoreDestinationPage } from "@/components/RanthambhoreDestinationPage";
 import { JsonLd } from "@/components/JsonLd";
 import { PageHero } from "@/components/PageHero";
 import { MediaGallery } from "@/components/MediaGallery";
@@ -176,29 +177,37 @@ export default async function DestinationDetailPage({ params }: Props) {
       <JsonLd data={destinationSchema(destination)} />
       <JsonLd data={breadcrumbSchema(breadcrumbs)} />
       {faqs.length > 0 && <JsonLd data={faqSchema(faqs)} />}
-      <PageHero
-        titleSize="compact"
-        title={destination.title}
-        accent={destination.title}
-        copy={destinationHeroCopy(destination.slug, destination.description)}
-        image={heroImage}
-        meta={[destination.country, destination.slug === "kamchatka" ? "Far East" : destination.country === "Russia" ? "Russian Far East" : destination.continent === "Arctic" ? "Arctic / Other" : destination.continent]
-          .filter((value, index, values) => values.indexOf(value) === index)
-          .join(" · ")}
+      {destination.slug === "ranthambhore" ? <RanthambhoreDestinationPage
+        destination={destination}
+        heroImage={heroImage}
         breadcrumbs={breadcrumbs.map((item, index) => ({ label: item.name, ...(index < breadcrumbs.length - 1 ? { href: item.path } : {}) }))}
-        showImage
-        variant="destination"
-      />
-      <EditorialFilm video={destination.video} />
-      <DestinationDossier
-        destination={{ ...destination, image: heroImage }}
-        heroCopy={destinationHeroCopy(destination.slug, destination.description)}
-        intelligence={intelligence}
         faqs={faqs}
-        pairings={pairings}
-        relatedJourneys={relatedJourneys}
-        relatedExpeditions={relatedExpeditions}
-      />
+        expedition={relatedExpeditions[0]}
+      /> : <>
+        <PageHero
+          titleSize="compact"
+          title={destination.title}
+          accent={destination.title}
+          copy={destinationHeroCopy(destination.slug, destination.description)}
+          image={heroImage}
+          meta={[destination.country, destination.slug === "kamchatka" ? "Far East" : destination.country === "Russia" ? "Russian Far East" : destination.continent === "Arctic" ? "Arctic / Other" : destination.continent]
+            .filter((value, index, values) => values.indexOf(value) === index)
+            .join(" · ")}
+          breadcrumbs={breadcrumbs.map((item, index) => ({ label: item.name, ...(index < breadcrumbs.length - 1 ? { href: item.path } : {}) }))}
+          showImage
+          variant="destination"
+        />
+        <EditorialFilm video={destination.video} />
+        <DestinationDossier
+          destination={{ ...destination, image: heroImage }}
+          heroCopy={destinationHeroCopy(destination.slug, destination.description)}
+          intelligence={intelligence}
+          faqs={faqs}
+          pairings={pairings}
+          relatedJourneys={relatedJourneys}
+          relatedExpeditions={relatedExpeditions}
+        />
+      </>}
     </>
   );
 }

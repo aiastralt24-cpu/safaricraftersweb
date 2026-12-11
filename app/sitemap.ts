@@ -66,6 +66,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...(!usesCmsMice()?["/mice"]:[]),
     "/destinations",
     ...(!usesCmsExpedition()?["/photo-expeditions"]:[]),
+    "/photography-workshop",
     "/journal",
     "/reviews",
     "/store",

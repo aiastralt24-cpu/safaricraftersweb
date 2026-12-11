@@ -85,14 +85,26 @@
       }
     },
     {
+      "name": "Trikansh Sharma",
+      "role": "Chief Marketing Officer",
+      "expertise": "Trikansh is a nature, wildlife and travel photographer whose relationship with the camera began through his father. Over more than a decade, he has led hundreds of expeditions, photography tours and workshops across India and abroad, helping thousands of enthusiasts develop their own way of seeing the natural world.",
+      "bio": "His work has received a National Geographic Award, and his association with Nikon India has contributed to wider conversations around photography and imaging technology. At Safari Crafters, he brings field experience, visual storytelling and a close understanding of travellers to the creation of distinctive, deeply personal journeys.",
+      "moment": "",
+      "image": {
+        "src": "/assets/founders/trikansh-sharma.jpg",
+        "alt": "Trikansh Sharma photographing in the mountains of Ladakh",
+        "credit": "Safari Crafters"
+      }
+    },
+    {
       "name": "Safari Crafters Field Team",
       "role": "Naturalist Network",
       "expertise": "Responsible operators, private guides, local trackers and conservation-led hosting",
       "bio": "The field team connects guests with the people who know each landscape intimately, from river systems and forests to high-altitude snowline.",
       "moment": "Their work is visible in the detail guests never have to worry about.",
       "image": {
-        "src": "/assets/safari-crafters/kaziranga-ccff5e66.jpg",
-        "alt": "Kaziranga",
+        "src": "/assets/destinations/kanha/field-photographs/8a6eba1b2e6a.webp",
+        "alt": "Safari vehicle beneath sunbeams in Kanha forest",
         "credit": "Safari Crafters archive"
       }
     }
@@ -2814,10 +2826,10 @@
       "bestMonths": "March to June · October to February",
       "wildlife": "Bengal tiger, leopard, sloth bear, sambar, chital, nilgai, marsh crocodile and dry-forest birdlife",
       "photography": "Tiger behaviour within a layered fort-and-lake landscape; long lenses are useful, while a wider body records ruins, water and habitat.",
-      "description": "Ranthambhore is not merely a tiger reserve. It is one of the rarest places where India's natural and human histories mingle like a fusion song.",
+      "description": "A historic fort, forest lakes and rocky hills share the landscape with Bengal tigers, leopards, sloth bears and birdlife.",
       "homepageCaption": "Once a royal hunting ground of Jaipur’s Maharajas, Ranthambore National Park today stands as one of India’s most.",
       "homepageMeta": "October to June",
-      "intro": "Seeing thousand-year-old archeological remains is a privilege. Seeing tigers in the wild is another. Now imagine seeing both in one place, interacting, interspersed, stripes melting seamlessly into stone, pillars whispering stories from the past, walls resonating to roars. That’s Ranthambhore.\n\nRanthambhore is not merely among the world’s best places to watch, photograph and follow tiger dynasties. It’s a place that captures a microcosm of the grandeur and splendour of India itself in all its plurality of riches, both human and natural. It’s a universe that condenses a country into a capsule of ecological and historical heritage, a capsule you can enter in the endless wonderment of life.",
+      "intro": "Ranthambhore brings a historic fort, lakes and dry deciduous forest into the same landscape as Bengal tigers. Leopards, sloth bears and a wide variety of birds also live in the reserve.\n\nSafaris pass through rocky hills, open meadows and woodland. Each drive is shaped by the season, light and animal movement.",
       "image": {
         "src": "/assets/destinations/ranthambhore/field-photographs/f5318e5816fa.webp",
         "alt": "Tiger reflected in still water beside the forest",
@@ -2904,16 +2916,14 @@
       "parentRegion": "Rajasthan",
       "status": "rich",
       "bestFor": [
-        "Convergence of prime tiger habitat and priceless human heritage",
-        "Opportunity to observe tiger dynasties and behaviour",
-        "Leopards and sloth bears",
-        "Excellent birding",
-        "Striking dry-deciduous forest set in India’s oldest and among Earth’s oldest hill ranges"
+        "Bengal tigers and varied behaviour",
+        "Fort, lakes and dry deciduous forest",
+        "Leopards, sloth bears and birdlife"
       ],
       "planningNote": "Plan Ranthambhore around verified seasonal access, the right gateway, ethical field time and a realistic wildlife brief. Current permits and local conditions are reconfirmed before proposal.",
-      "habitat": "There are wildlife reserves where history feels distant, even in an ancient country like India. But not in Ranthambhore. Here, the past is everywhere. The great fort sits above the forest. Ancient temples and structures stand reminiscing their heyday. Old cenotaphs, ruined human-settlements, water-tanks and other remnants of an earlier human world remain reclaimed by the forest.\n\nAmidst all this, tigers walk. And the effect is extraordinary.\n\nRanthambhore’s history runs deep. Earth deep. Its location at the meeting point of the Aravalli (the oldest in India and among Earth’s oldest) and Vindhyan mountain ranges gives it a geological character as unique as its history. Its dry deciduous forests, rocky hills, open meadows and lakes create a setting as perfectly synchronous with the sensory theatre that India offers in all her facets. Most kingdoms rule people. Ranthambhore rules the heart.",
-      "idealStay": "A minimum of 4 nights; longer for dedicated wildlife photography",
-      "gateway": "By air to Jaipur or Delhi, thereon by road or rail to Sawai Madhopur",
+      "habitat": "Ranthambhore’s rocky hills, lakes, open meadows and dry deciduous forest sit alongside its historic fort and temple ruins. Bengal tigers share this landscape with leopards, sloth bears and varied birdlife.\n\nAt the meeting point of the Aravalli and Vindhyan ranges, the terrain shifts between forest, water and exposed stone. Each safari moves through a different part of that landscape.",
+      "idealStay": "At least 4 nights; longer for photography",
+      "gateway": "Fly to Jaipur or Delhi; continue to Sawai Madhopur by road or rail",
       "access": "Private road transfer from Jaipur or rail from Delhi, Mumbai or Jaipur. Safari zones and permits should be reserved well in advance.",
       "safariRhythm": "Morning and afternoon vehicle safaris, with zone requests balanced across lake, hill and dry-forest habitat.",
       "seo": {
@@ -2956,8 +2966,8 @@
         }
       ],
       "editorial": {
-        "openingHeadline": "The tiger’s prime theatre.",
-        "landscapeHeadline": "A kingdom of stone and stripe.",
+        "openingHeadline": "A wilderness shaped by history.",
+        "landscapeHeadline": "Fort, lakes and dry forest.",
         "wildlifeHeadline": ""
       }
     },
