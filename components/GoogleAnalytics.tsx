@@ -81,6 +81,7 @@ export function GoogleAnalytics() {
 
     if (excludedPath) return;
 
+    const starting = !target.safariCraftersGoogleTagInitialized || target[`ga-disable-${googleAnalyticsId}`] === true;
     target[`ga-disable-${googleAnalyticsId}`] = false;
     prepareGoogleTag(pathname);
     target.gtag?.("set", {
@@ -88,7 +89,9 @@ export function GoogleAnalytics() {
       page_location: `${window.location.origin}${pathname}`,
       page_referrer: safeReferrerOrigin() ?? ""
     });
-    target.gtag?.("event", "page_view", {
+    // This stream measures browser history changes automatically. Only send
+    // the initial view when measurement starts or resumes after consent.
+    if (starting) target.gtag?.("event", "page_view", {
       page_title: document.title,
       page_location: `${window.location.origin}${pathname}`,
       page_path: pathname

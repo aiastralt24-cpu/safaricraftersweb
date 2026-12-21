@@ -112,7 +112,7 @@ export default function InternationalOrder() {
                 <button className="store-dialog-submit" type="button" onClick={close}>Return to the book</button>
               </div>
             ) : (
-              <form onSubmit={submit}><EnquiryHoneypot />
+              <form method="post" action="/api/enquiry" onSubmit={submit}><EnquiryHoneypot />
                 <p className="store-kicker">International orders</p>
                 <h2 id="international-order-title">Payment and dispatch, arranged personally.</h2>
                 <p className="store-dialog-intro">Share your details and our team will contact you by email with payment and shipping options for your country.</p>

@@ -227,7 +227,7 @@ export function PlannerForm({ initialContext }: { initialContext?: PlannerInitia
   }
 
   return (
-    <form className="planner planner-streamlined" onSubmit={submit}><EnquiryHoneypot />
+    <form method="post" action="/api/enquiry" className="planner planner-streamlined" onSubmit={submit}><EnquiryHoneypot />
       <div className="planner-shell">
         <aside className="planner-note" aria-label="Planner progress">
           <div><p className="eyebrow">Plan your safari</p><h2 className="serif">A few details.<br/>A journey for you.</h2></div>

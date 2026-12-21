@@ -70,7 +70,7 @@ export function ContactForm({ corporate = false }: { corporate?: boolean }) {
   );
 
   return (
-    <form className={`contact-form${corporate ? " corporate-contact-form" : ""}`} onSubmit={submit}><EnquiryHoneypot />
+    <form method="post" action="/api/enquiry" className={`contact-form${corporate ? " corporate-contact-form" : ""}`} onSubmit={submit}><EnquiryHoneypot />
       {corporate && <p className="corporate-form-note">Start with the essentials. We’ll work out the details together.</p>}
       <label>Name<input name="name" autoComplete="name" required maxLength={120} /></label>
       <label>Email<input name="email" type="email" inputMode="email" autoComplete="email" required /></label>

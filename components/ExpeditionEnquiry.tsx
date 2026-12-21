@@ -96,7 +96,7 @@ export function ExpeditionEnquiry({ title, slug, departure, mentor, region, depa
           <div><dt>{isWorkshop ? "Hosted by" : "Led by"}</dt><dd>{mentor}</dd></div>
         </dl>
       </div>
-      <form onSubmit={submit}><EnquiryHoneypot />
+      <form method="post" action="/api/enquiry" onSubmit={submit}><EnquiryHoneypot />
         {departureOptions.length > 1 && <label className="wide">Preferred departure<select value={selectedDeparture} onChange={event=>setSelectedDeparture(event.target.value)}>{departureOptions.map(date=><option key={date}>{date}</option>)}</select></label>}
         {isWorkshop && <label className="wide">Preferred city<input name="city" autoComplete="address-level2" placeholder="Tell us where you would like to attend" /></label>}
         <label>Name<input name="name" autoComplete="name" required /></label>
