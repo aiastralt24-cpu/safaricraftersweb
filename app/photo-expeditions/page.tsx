@@ -13,6 +13,7 @@ import "../journeys/journeys-atlas.css";
 import "./photo-expeditions-atlas.css";
 
 const legacyMetadata: Metadata = {
+  alternates: { canonical: "/photo-expeditions" },
   title: "Photography Tours",
   description: "Photography-led tiger, big cat, birding, wetland and mentorship safaris."
 };

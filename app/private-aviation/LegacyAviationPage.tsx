@@ -25,6 +25,7 @@ const aircraft = [
 ];
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/private-aviation" },
   title: "Private Aviation",
   description:
     "Private aviation for Safari Crafters journeys through Kairamya Air, with aircraft routing coordinated around safari circuits, lodges and ground arrangements."

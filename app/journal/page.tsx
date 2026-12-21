@@ -13,6 +13,7 @@ import "../listing.css";
 
 export const dynamic='force-dynamic';
 export const metadata: Metadata = {
+  alternates: { canonical: "/journal" },
   title: "The Journal",
   description: "Field notes, photography, conservation, safari intelligence and people from Safari Crafters."
 };

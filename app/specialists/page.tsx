@@ -15,6 +15,7 @@ import "../simple.css";
 export const dynamic='force-dynamic';
 const loadCmsPage=cache(()=>loadSpecialistRoute());
 const legacyMetadata: Metadata = {
+  alternates: { canonical: "/specialists" },
   title: "Specialists",
   description: "Named Safari Crafters specialists for India safaris, Africa safaris and photography-led expeditions."
 };

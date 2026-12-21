@@ -6,7 +6,11 @@ import {legalPageMetadata} from '@/lib/cms/legal-page';
 import type {Metadata} from 'next';
 const loadCmsPage=cache(()=>loadLegalRoute('/legal/terms'));
 export async function generateMetadata():Promise<Metadata>{if(!usesCmsLegalPages())return legacyMetadata;const content=await loadCmsPage();return content?legalPageMetadata(content.page,content.seoDefaults):{robots:{index:false,follow:false}};}
-const legacyMetadata:Metadata={};
+const legacyMetadata: Metadata = {
+  title: "Terms and Conditions",
+  description: "Learn how park rules, lodge policies, availability and specialist confirmation affect your personalised safari proposal.",
+  alternates: { canonical: "/legal/terms" }
+};
 export default async function TermsPage() {
   if(usesCmsLegalPages()){const content=await loadCmsPage();if(!content)notFound();return <CmsLegalPage page={content.page}/>;}
   return (

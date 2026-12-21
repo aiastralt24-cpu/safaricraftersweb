@@ -19,6 +19,7 @@ const aboutHeroImage = {
 };
 
 const legacyMetadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About",
   description: "The founder story, field specialists, photography philosophy and conservation values behind Safari Crafters."
 };

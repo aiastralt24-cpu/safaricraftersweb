@@ -6,6 +6,7 @@ import "../forms.css";
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact Us",
   description: "Plan private journeys, bespoke safaris, photography tours and corporate travel across India and international destinations with Safari Crafters."
 };

@@ -85,7 +85,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ]);
 
   const destinationItems=await destinationDiscoveryItems(
-    destinations.map(item=>({slug:item.slug,title:item.title,path:`/destinations/${item.slug}`,country:item.country,modifiedAt:item.seo?.reviewedAt,indexing:'inherit' as const,sitemap:'inherit' as const})),
+    destinations.filter(item => item.slug !== "rwanda" && item.slug !== "uganda-rwanda").map(item=>({slug:item.slug,title:item.title,path:`/destinations/${item.slug}`,country:item.country,modifiedAt:item.seo?.reviewedAt,indexing:'inherit' as const,sitemap:'inherit' as const})),
     reservedDestinationSlugs,process.env.CMS_DESTINATION_RENDERING_ENABLED==='true',after=>destinationListReader()(after));
   const journeyRoutes=process.env.CMS_JOURNEY_RENDERING_ENABLED==='true'
     ?(await readPublishedJourneyList(journeyListReader())).map(item=>({url:`${base}${item.path}`,lastModified:new Date(item.modifiedAt)}))

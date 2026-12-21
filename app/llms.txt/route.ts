@@ -1,7 +1,7 @@
 import { destinations, journeys, specialists } from "@/lib/data";
 
 export function GET() {
-  const destinationLinks = destinations.map((item) => `- [${item.title}](https://www.safaricrafters.com/destinations/${item.slug}): ${item.country}; ${item.bestMonths}; ${item.wildlife}`).join("\n");
+  const destinationLinks = destinations.filter(item => item.slug !== "rwanda" && item.slug !== "uganda-rwanda").map((item) => `- [${item.title}](https://www.safaricrafters.com/destinations/${item.slug}): ${item.country}; ${item.bestMonths}; ${item.wildlife}`).join("\n");
   const journeyLinks = journeys.map((item) => `- [${item.title}](https://www.safaricrafters.com/journeys/${item.slug}): ${item.duration}; ${item.region}; ${item.bestMonths}`).join("\n");
   const specialistLines = specialists.map((item) => `- ${item.name}, ${item.role}: ${item.expertise}`).join("\n");
 

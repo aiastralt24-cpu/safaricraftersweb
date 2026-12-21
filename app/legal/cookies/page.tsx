@@ -6,7 +6,11 @@ import {legalPageMetadata} from '@/lib/cms/legal-page';
 import type {Metadata} from 'next';
 const loadCmsPage=cache(()=>loadLegalRoute('/legal/cookies'));
 export async function generateMetadata():Promise<Metadata>{if(!usesCmsLegalPages())return legacyMetadata;const content=await loadCmsPage();return content?legalPageMetadata(content.page,content.seoDefaults):{robots:{index:false,follow:false}};}
-const legacyMetadata:Metadata={};
+const legacyMetadata: Metadata = {
+  title: "Cookie Policy",
+  description: "Learn how Safari Crafters uses essential storage and optional analytics, and how to change your cookie preferences.",
+  alternates: { canonical: "/legal/cookies" }
+};
 export default async function CookiesPage() {
   if(usesCmsLegalPages()){const content=await loadCmsPage();if(!content)notFound();return <CmsLegalPage page={content.page}/>;}
   return (
