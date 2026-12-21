@@ -2,6 +2,7 @@
 
 import { trackFunnel } from "@/lib/funnel-client";
 import { EnquiryHoneypot } from "@/components/EnquiryHoneypot";
+import { trackLead } from "@/lib/google-analytics";
 import { enquiryHeaders } from "@/lib/enquiry-client";
 
 import { FormEvent, useState } from "react";
@@ -66,6 +67,7 @@ export function ExpeditionEnquiry({ title, slug, departure, mentor, region, depa
       const result = await response.json();
       if (!response.ok) trackFunnel("enquiry_failed");
       if (!response.ok) throw new Error(result.fields?.phone || result.error || "We could not send your enquiry. Please try again.");
+      trackLead(result, "expedition");
       setReference(result.enquiryId);
       setSubmitted(true);
     } catch (caught) {

@@ -3,13 +3,7 @@
 import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { analyticsConsentGranted, consentChangedEvent } from "@/lib/cookie-consent";
-import { googleAnalyticsId } from "@/lib/google-analytics";
-
-type AnalyticsWindow = Window & {
-  dataLayer?: unknown[][];
-  gtag?: (...args: unknown[]) => void;
-  safariCraftersGoogleTagInitialized?: boolean;
-};
+import { analyticsExcluded, googleAnalyticsId, installQueue, trackContactClick, type AnalyticsWindow } from "@/lib/google-analytics";
 
 function safeReferrerOrigin() {
   if (!document.referrer) return undefined;
@@ -22,8 +16,8 @@ function safeReferrerOrigin() {
 
 function prepareGoogleTag(pathname: string) {
   const target = window as AnalyticsWindow;
-  target.dataLayer ??= [];
-  target.gtag ??= (...args: unknown[]) => target.dataLayer!.push(args);
+  installQueue(target);
+  if (!target.gtag) return;
 
   if (target.safariCraftersGoogleTagInitialized) {
     target.gtag("consent", "update", {
@@ -71,7 +65,7 @@ export function GoogleAnalytics() {
 
   useEffect(() => {
     const target = window as unknown as AnalyticsWindow & Record<string, unknown>;
-    const excludedPath = !pathname || /^\/(admin|cms|studio|portal)(\/|$)/.test(pathname);
+    const excludedPath = analyticsExcluded(pathname);
     if (!consented || excludedPath) {
       target[`ga-disable-${googleAnalyticsId}`] = true;
     }
@@ -99,6 +93,8 @@ export function GoogleAnalytics() {
       page_location: `${window.location.origin}${pathname}`,
       page_path: pathname
     });
+    document.addEventListener("click", trackContactClick, true);
+    return () => document.removeEventListener("click", trackContactClick, true);
   }, [consented, pathname]);
 
   return null;

@@ -2,6 +2,7 @@
 
 import { trackFunnel } from "@/lib/funnel-client";
 import { EnquiryHoneypot } from "@/components/EnquiryHoneypot";
+import { trackLead } from "@/lib/google-analytics";
 import { enquiryHeaders } from "@/lib/enquiry-client";
 
 import { FormEvent, useState } from "react";
@@ -50,6 +51,7 @@ export function ContactForm({ corporate = false }: { corporate?: boolean }) {
       const result = await response.json();
       if (!response.ok) trackFunnel("enquiry_failed");
       if (!response.ok) throw new Error(result.fields?.phone || result.error || "We could not send your brief. Please try again.");
+      trackLead(result, corporate ? "corporate" : "contact");
       setReference(result.enquiryId);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "We could not send your brief. Please try again.");

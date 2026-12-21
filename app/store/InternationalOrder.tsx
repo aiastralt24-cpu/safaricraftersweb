@@ -1,6 +1,7 @@
 "use client";
 
 import { EnquiryHoneypot } from "@/components/EnquiryHoneypot";
+import { trackLead } from "@/lib/google-analytics";
 import { enquiryHeaders } from "@/lib/enquiry-client";
 
 import { FormEvent, useEffect, useRef, useState } from "react";
@@ -79,6 +80,7 @@ export default function InternationalOrder() {
       const response = await fetch("/api/enquiry", {method:"POST",headers:await enquiryHeaders(payload),body:JSON.stringify(payload)});
       const result = await response.json();
       if (!response.ok) throw new Error(result.fields?.phone || result.error || "We could not send your request. Please try again.");
+      trackLead(result, "store");
       setReference(result.enquiryId);
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : "We could not send your request. Please try again.");

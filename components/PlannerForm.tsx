@@ -2,6 +2,7 @@
 
 import { trackFunnel } from "@/lib/funnel-client";
 import { EnquiryHoneypot } from "@/components/EnquiryHoneypot";
+import { trackLead } from "@/lib/google-analytics";
 import { enquiryHeaders } from "@/lib/enquiry-client";
 
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
@@ -189,6 +190,7 @@ export function PlannerForm({ initialContext }: { initialContext?: PlannerInitia
         if (result.fields) setFieldErrors(result.fields);
         throw new Error(result.error || "We could not send your brief. Please try again.");
       }
+      trackLead(result, "planner");
       setEnquiryResult({ enquiryId: result.enquiryId, specialist: result.specialist });
       setSubmitted(true);
     } catch (error) {
