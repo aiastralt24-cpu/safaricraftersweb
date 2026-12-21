@@ -242,7 +242,7 @@
 }
 
 .concept-journey-types-heading h2 {
-  max-width: none;
+  max-width: 24ch;
   margin: 0;
   color: var(--soil);
   font-family: var(--font-display);
@@ -250,7 +250,7 @@
   font-weight: 300;
   letter-spacing: -.025em;
   line-height: 1;
-  text-wrap: nowrap;
+  text-wrap: balance;
 }
 
 .concept-journey-types-heading h2 em { color: var(--brass); }
@@ -320,7 +320,8 @@
 
 .concept-journey-type-copy > span:first-child { display: grid; gap: 8px; }
 
-.concept-journey-type-copy strong {
+.concept-journey-type-title {
+  margin: 0;
   color: #fffdf5;
   font-family: var(--font-display);
   font-size: clamp(1.55rem, 2.1vw, 2.15rem);
@@ -329,8 +330,8 @@
   line-height: 1.02;
 }
 
-.concept-journey-type-featured .concept-journey-type-copy strong,
-.concept-journey-type-priority .concept-journey-type-copy strong {
+.concept-journey-type-featured .concept-journey-type-title,
+.concept-journey-type-priority .concept-journey-type-title {
   max-width: 14ch;
   font-size: clamp(1.55rem, 2.1vw, 2.15rem);
 }
@@ -372,14 +373,14 @@
   .concept-journey-types-grid > .concept-journey-type-card { grid-column: span 4; padding: 20px; }
   .concept-journey-types-grid > .concept-journey-type-featured,
   .concept-journey-types-grid > .concept-journey-type-priority { min-height: 340px; grid-column: span 6; padding: 26px; }
-  .concept-journey-type-copy strong { font-size: clamp(1.35rem, 2.6vw, 1.85rem); }
+.concept-journey-type-title { font-size: clamp(1.35rem, 2.6vw, 1.85rem); }
 }
 
 @media (max-width: 760px) {
   .concept-journey-types { padding: 48px 22px 70px; }
   .concept-journey-types-heading { grid-template-columns: 1fr; gap: 16px; margin-bottom: 22px; }
   .concept-journey-types-eyebrow { margin-bottom: 0; }
-  .concept-journey-types-heading h2 { max-width: 12ch; font-size: var(--type-h2); text-wrap: balance; }
+  .concept-journey-types-heading h2 { max-width: 20ch; font-size: var(--type-h2); text-wrap: balance; }
   .concept-journey-types-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto; gap: 10px; }
   .concept-journey-types-grid > .concept-journey-type-card,
   .concept-journey-types-grid > .concept-journey-type-featured,
@@ -387,9 +388,7 @@
   .concept-journey-types-grid > .concept-journey-type-featured,
   .concept-journey-types-grid > .concept-journey-type-priority { min-height: 360px; grid-column: 1 / -1; }
   .concept-journey-type-copy { align-items: start; flex-direction: column; gap: 12px; }
-  .concept-journey-type-copy strong { font-size: clamp(1.45rem, 5.5vw, 2rem); }
-  .concept-journey-type-featured .concept-journey-type-copy strong,
-  .concept-journey-type-priority .concept-journey-type-copy strong { font-size: clamp(1.45rem, 5.5vw, 2rem); }
+  .concept-journey-type-title { font-size: clamp(1.45rem, 5.5vw, 2rem); }
   .concept-journey-type-copy small { font-size: .76rem; }
   .concept-journey-type-arrow { width: 32px; height: 32px; flex-basis: 32px; }
 }

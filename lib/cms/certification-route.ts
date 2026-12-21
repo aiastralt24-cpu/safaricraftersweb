@@ -4,7 +4,7 @@ import type {GlobalSettings} from './global-settings.ts';
 import {resolvedSeoMetadata} from './seo-metadata.ts';
 import {publishedMediaUrl} from './published-journey.ts';
 export {usesCmsCertification} from './public-certification-runtime.ts';
-export function publishedCertificationMetadata(profile:PublishedCertification,defaults?:GlobalSettings['seo'],origin='https://safaricrafters.com'):Metadata{
+export function publishedCertificationMetadata(profile:PublishedCertification,defaults?:GlobalSettings['seo'],origin='https://www.safaricrafters.com'):Metadata{
  const d=profile.content,seo=d.seo;
  if(defaults)return resolvedSeoMetadata({...seo,description:seo.description||d.summary},defaults,{origin,path:profile.path,title:d.title});
  const title=seo.title||d.title,description=seo.description||d.summary,canonical=seo.canonical||profile.path,image=seo.socialImage;

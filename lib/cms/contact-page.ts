@@ -40,6 +40,6 @@ export async function readPublishedContactPage(config:ContactPageConfig|null,con
  checkContext(context);if(!config||!z.string().uuid().safeParse(config.site).success)throw Error('Contact delivery is not configured.');
  const input=await config.readPage(config.site,'/contact','en');return input===null?null:projectContactPage(input,context);
 }
-export function contactPageMetadata(page:PublishedContactPage,defaults:GlobalSettings['seo'],origin='https://safaricrafters.com'){
+export function contactPageMetadata(page:PublishedContactPage,defaults:GlobalSettings['seo'],origin='https://www.safaricrafters.com'){
  return resolvedSeoMetadata(page.seo,defaults,{origin,path:page.path,title:page.title});
 }

@@ -56,4 +56,4 @@ export function projectAboutPage(input:unknown,context:{locale:string;now:Date})
  return {...projectEditorialPage(input,{...context,allowReusableLeadership:true}),locale:'en' as const};
 }
 export type PublishedAboutPage=ReturnType<typeof projectAboutPage>;
-export function aboutPageMetadata(page:PublishedAboutPage,defaults:GlobalSettings['seo'],origin='https://safaricrafters.com'){return resolvedSeoMetadata(page.seo,defaults,{origin,path:page.path,title:page.title});}
+export function aboutPageMetadata(page:PublishedAboutPage,defaults:GlobalSettings['seo'],origin='https://www.safaricrafters.com'){return resolvedSeoMetadata(page.seo,defaults,{origin,path:page.path,title:page.title});}

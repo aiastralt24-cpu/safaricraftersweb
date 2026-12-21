@@ -37,7 +37,7 @@ export function planPrivateAviationMigration(currentHashes:unknown,mediaBindings
  ];
  const checked=validateComposition({schemaVersion:1,title:'Private Aviation',sections:kinds.map((kind,i)=>({...createAviationSection(kind,`aviation-section-${i+1}`),data:aviationSectionSchemas[kind].parse(data[i])}))});
  if(!checked.page)throw Error('Invalid Aviation migration composition.');
- const canonical='https://safaricrafters.com/private-aviation';
+ const canonical='https://www.safaricrafters.com/private-aviation';
  const seo=pageSeoSchema.parse({...newPageSeo(),title:inventory.metadata.title,description:inventory.metadata.description,canonical});
  const missingMedia=inventory.media.filter(m=>!bindings.some(b=>b.sourcePath===m.sourcePath));
  return {mode:'review-only' as const,readyToApply:false as const,path:inventory.path,sourceProof:proof,mediaBindings:bindings,missingMedia,previewPayload:{composition:checked.page,seo},metadata:structuredClone(inventory.metadata),metadataChanges:[{field:'canonical',before:inventory.metadata.canonical,proposed:canonical,reason:'The source inherits the homepage canonical. Review the page-specific proposed URL.'},{field:'socialImage',before:inventory.metadata.ogImage,proposed:'inherit',reason:'The inherited global sharing image is outside this page media inventory. Review published global SEO defaults or select an approved page image.'}],findings:[

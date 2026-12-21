@@ -15,7 +15,7 @@ try{
   assert.equal(await email.evaluate(el=>{const box=el.getBoundingClientRect(),label=el.parentElement.querySelector('label').getBoundingClientRect();return box.height>=48&&box.width>=250&&box.top>=label.bottom&&getComputedStyle(el).outlineStyle!=='none';}),true,'Readable full-width field with separate label and visible keyboard focus');
   await expect.poll(()=>root.locator('img').evaluateAll(images=>images.every(i=>i.complete&&i.naturalWidth>0))).toBe(true);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://safaricrafters.com/mice');
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://www.safaricrafters.com/mice');
   await page.screenshot({path:`/private/tmp/cms-mice-public-${width}.png`,fullPage:true});
  }
  const image=await page.locator('.cms-mice-page img').first().getAttribute('src');assert.equal((await context.request.get(origin+image)).status(),200);

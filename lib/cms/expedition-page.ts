@@ -50,6 +50,6 @@ export async function readPublishedExpeditionPage(config:ExpeditionPageConfig|nu
  const expeditions=page.sections.some(section=>section.kind==='expeditionDirectory')?await readPublishedExpeditionDirectory(config.site,config.readDirectory):[];
  return {page,expeditions};
 }
-export function expeditionPageMetadata(page:PublishedExpeditionPage,defaults:GlobalSettings['seo'],origin='https://safaricrafters.com'){
+export function expeditionPageMetadata(page:PublishedExpeditionPage,defaults:GlobalSettings['seo'],origin='https://www.safaricrafters.com'){
  return resolvedSeoMetadata(page.seo,defaults,{origin,path:page.path,title:page.title});
 }

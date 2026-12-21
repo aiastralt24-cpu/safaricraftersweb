@@ -12,7 +12,7 @@ export const dynamic='force-dynamic';
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const content=await load('/'+(await params).pagePath.join('/'));
  if(!content)return {robots:{index:false,follow:false}};
- const origin=process.env.CMS_PUBLIC_SITE_ORIGIN||'https://safaricrafters.com';
+ const origin=process.env.CMS_PUBLIC_SITE_ORIGIN||'https://www.safaricrafters.com';
  return withLanguageMetadata(customPageMetadata(content.page,content.seoDefaults,origin),content.page,origin);
 }
 export default async function CustomPage({params}:Props){const content=await load('/'+(await params).pagePath.join('/'));if(!content)notFound();return <><CmsPageLanguages page={content.page} settings={content.selectorSettings}/><CmsAboutPage page={content.page} faqAnswers={content.faqAnswers} leadershipProfiles={content.leadershipProfiles}/></>;}

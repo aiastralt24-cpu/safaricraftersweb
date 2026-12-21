@@ -21,7 +21,7 @@ const loadCmsPage=cache(()=>loadExpeditionRoute());
 export async function generateMetadata():Promise<Metadata>{
   if(!usesCmsExpedition())return legacyMetadata;
   const content=await loadCmsPage();if(!content)notFound();
-  return expeditionPageMetadata(content.page,content.seoDefaults,process.env.CMS_PUBLIC_SITE_ORIGIN||'https://safaricrafters.com');
+  return expeditionPageMetadata(content.page,content.seoDefaults,process.env.CMS_PUBLIC_SITE_ORIGIN||'https://www.safaricrafters.com');
 }
 
 export default async function PhotoExpeditionsPage() {

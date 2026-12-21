@@ -38,6 +38,6 @@ export function projectHomepageSections(input:unknown,context:{locale:string;now
  return {recordId:value.recordId,revisionId:value.revisionId,path:'/' as const,locale:'en' as const,title:parsed.page.title,seo:value.payload.seo??newPageSeo(),sections};
 }
 
-export function homepageMetadata(page:ReturnType<typeof projectHomepageSections>,defaults:GlobalSettings['seo'],origin='https://safaricrafters.com'){
+export function homepageMetadata(page:ReturnType<typeof projectHomepageSections>,defaults:GlobalSettings['seo'],origin='https://www.safaricrafters.com'){
  return resolvedSeoMetadata(page.seo,defaults,{origin,path:page.path,title:page.title});
 }

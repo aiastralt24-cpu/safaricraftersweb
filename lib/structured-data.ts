@@ -2,7 +2,7 @@ import type { Destination, Expedition, FAQItem, JournalArticle, Journey, Special
 import { isApprovedEditorialImage } from "@/lib/media";
 import { bookOffer } from "@/lib/store";
 
-export const siteUrl = "https://safaricrafters.com";
+export const siteUrl = "https://www.safaricrafters.com";
 
 export function organizationSchema() {
   return {

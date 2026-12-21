@@ -3,7 +3,7 @@ import type {PublishedEvent} from './published-event.ts';
 import type {GlobalSettings} from './global-settings.ts';
 import {resolvedSeoMetadata} from './seo-metadata.ts';
 import {publishedMediaUrl} from './published-journey.ts';
-export function publishedEventMetadata(event:PublishedEvent,defaults?:GlobalSettings['seo'],origin='https://safaricrafters.com'):Metadata{
+export function publishedEventMetadata(event:PublishedEvent,defaults?:GlobalSettings['seo'],origin='https://www.safaricrafters.com'):Metadata{
  const d=event.content,seo=d.seo;
  if(defaults){const metadata=resolvedSeoMetadata({...seo,description:seo.description||d.summary},defaults,{origin,path:event.path,title:d.title});return metadata;}
  const title=seo.title||d.title,description=seo.description||d.summary,canonical=seo.canonical||event.path,image=seo.socialImage||d.heroImage||d.image;

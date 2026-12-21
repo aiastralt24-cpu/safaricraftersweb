@@ -5,7 +5,7 @@ export function GET() {
     .map(
       (article) => `<item>
   <title><![CDATA[${article.title}]]></title>
-  <link>https://safaricrafters.com/journal/${article.slug}</link>
+  <link>https://www.safaricrafters.com/journal/${article.slug}</link>
   <description><![CDATA[${article.description}]]></description>
 </item>`
     )
@@ -16,7 +16,7 @@ export function GET() {
 <rss version="2.0">
 <channel>
   <title>Safari Crafters Journal</title>
-  <link>https://safaricrafters.com/journal</link>
+  <link>https://www.safaricrafters.com/journal</link>
   <description>Field notes, photography and conservation from Safari Crafters.</description>
   ${items}
 </channel>

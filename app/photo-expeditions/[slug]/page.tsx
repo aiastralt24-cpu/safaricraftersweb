@@ -35,7 +35,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  if(usesCmsExpedition()){const expedition=await loadCmsExpedition(slug);if(!expedition)notFound();return publishedExpeditionMetadata(expedition,await readSeoDefaults(),process.env.CMS_PUBLIC_SITE_ORIGIN??'https://safaricrafters.com');}
+  if(usesCmsExpedition()){const expedition=await loadCmsExpedition(slug);if(!expedition)notFound();return publishedExpeditionMetadata(expedition,await readSeoDefaults(),process.env.CMS_PUBLIC_SITE_ORIGIN??'https://www.safaricrafters.com');}
   const expedition = getExpedition(slug);
   if (!expedition) return {};
   return {

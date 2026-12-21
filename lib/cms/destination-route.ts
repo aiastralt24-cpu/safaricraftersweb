@@ -9,7 +9,7 @@ export function usesCmsDestination(slug:string,reservedSlugs:readonly string[],e
  return env.CMS_DESTINATION_RENDERING_ENABLED==='true'&&!reservedSlugs.includes(slug);
 }
 
-export function publishedDestinationMetadata(destination:PublishedDestination,defaults?:GlobalSettings['seo'],origin='https://safaricrafters.com'):Metadata{
+export function publishedDestinationMetadata(destination:PublishedDestination,defaults?:GlobalSettings['seo'],origin='https://www.safaricrafters.com'):Metadata{
  if(defaults)return resolvedSeoMetadata(destination.content.seo,defaults,{origin,path:`/destinations/${destination.content.slug}`,title:destination.content.title});
  const d=destination.content,seo=d.seo;
  const title=seo.title||d.title,description=seo.description||d.description;

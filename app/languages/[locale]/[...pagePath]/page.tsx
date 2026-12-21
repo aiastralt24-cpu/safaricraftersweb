@@ -16,7 +16,7 @@ async function load(params:Props['params']){
 export async function generateMetadata({params}:Props):Promise<Metadata>{
  const content=await load(params);
  if(!content)return {robots:{index:false,follow:false}};
- const origin=process.env.CMS_PUBLIC_SITE_ORIGIN||'https://safaricrafters.com';
+ const origin=process.env.CMS_PUBLIC_SITE_ORIGIN||'https://www.safaricrafters.com';
  return withLanguageMetadata(brandMetadata(localizedCustomPageMetadata(content.page,content.seoDefaults,origin),content.shell.settings.brand),content.page,origin);
 }
 export default async function LocalizedPage({params}:Props){const content=await load(params);if(!content)notFound();return <><CmsPageLanguages page={content.page} settings={content.shell.settings.header}/><CmsAboutPage page={content.page}/></>;}

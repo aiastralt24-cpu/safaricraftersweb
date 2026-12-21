@@ -69,7 +69,7 @@ export default async function SearchPage() {
   const projectItems=projects?projectSearchItems(projects,await readSeoDefaults()):[];
   const customPages=includes('Page')?await loadCustomPageDiscovery():null;
   const items: SearchItem[] = [
-    ...(customPages?customPageSearchItems(customPages.items,customPages.seoDefaults,'https://safaricrafters.com'):[]),
+    ...(customPages?customPageSearchItems(customPages.items,customPages.seoDefaults,'https://www.safaricrafters.com'):[]),
     ...journeyItems,
     ...destinationSearchItems(destinationItems),
     ...(includes('Photography Tours')?expeditions:[]).map((item) => ({ title: item.title, href: `/photo-expeditions/${item.slug}`, type: "Photography Tours" as const, detail: item.category })),

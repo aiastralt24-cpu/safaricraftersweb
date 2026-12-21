@@ -12,7 +12,7 @@ try{
   const sourceHero=sourceInventory.views.find(view=>view.width===width).heroPresentation;for(const [property,value] of Object.entries(sourceHero))await expect(root.locator('.cms-kenya-hero-image img')).toHaveCSS(property==='objectPosition'?'object-position':property,value);
   for(const image of await root.locator('img').all()){await image.scrollIntoViewIfNeeded();await expect.poll(()=>image.evaluate(i=>i.complete&&i.naturalWidth>0)).toBe(true);}await expect.poll(()=>root.locator('img').evaluateAll(images=>images.every(i=>i.complete&&i.naturalWidth>0))).toBe(true);
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
-  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://safaricrafters.com/destinations/kenya');
+  assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'),'https://www.safaricrafters.com/destinations/kenya');
   assert.equal(await root.locator('.kenya-plan a').getAttribute('href'),'/plan?destination=kenya');
   await root.locator('summary').first().click();assert.equal(await root.locator('details').first().getAttribute('open'),'');
   const trigger=root.locator('.gallery-trigger').first();await trigger.click();await page.locator('.media-lightbox').waitFor();await page.keyboard.press('ArrowRight');await page.keyboard.press('Escape');await expect(trigger).toBeFocused();
@@ -28,7 +28,7 @@ try{
  }
  await mode('ready');await page.goto(origin+'/destinations/kenya');
  const image=await page.locator('.cms-kenya-page img').first().getAttribute('src');assert.equal((await context.request.get(origin+image)).status(),200);
- const sitemap=async()=>await (await context.request.get(origin+'/sitemap.xml')).text();assert.equal((await sitemap()).split('<loc>https://safaricrafters.com/destinations/kenya</loc>').length-1,1);
+ const sitemap=async()=>await (await context.request.get(origin+'/sitemap.xml')).text();assert.equal((await sitemap()).split('<loc>https://www.safaricrafters.com/destinations/kenya</loc>').length-1,1);
  await mode('noindex');await page.goto(origin+'/destinations/kenya');assert.match(await page.locator('meta[name="robots"]').getAttribute('content'),/noindex/);assert.doesNotMatch(await sitemap(),/<loc>https:\/\/safaricrafters.com\/destinations\/kenya<\/loc>/);
  for(const value of ['rights-revoked','withdrawn']){await mode(value);const response=await page.goto(origin+'/destinations/kenya');assert.equal(response.status(),404);assert.equal(await page.locator('.cms-kenya-page').count(),0);assert.equal((await context.request.get(origin+image)).status(),404);assert.doesNotMatch(await sitemap(),/<loc>https:\/\/safaricrafters.com\/destinations\/kenya<\/loc>/);}
  assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);console.log('PASS: Kenya desktop/mobile rendering, images, FAQ/gallery keyboard, metadata/sitemap, width/spacing/alignment across all sections and withdrawal (local provider fixture).');

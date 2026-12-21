@@ -37,6 +37,6 @@ export function projectConceptPage(input:unknown,context:{locale:string;now:Date
  return {recordId:value.recordId,revisionId:value.revisionId,path:'/concept' as const,locale:'en' as const,title:parsed.page.title,navigation:value.payload.navigation??null,seo:value.payload.seo??newPageSeo(),sections};
 }
 
-export function conceptPageMetadata(page:ReturnType<typeof projectConceptPage>,defaults:GlobalSettings['seo'],origin='https://safaricrafters.com'){
+export function conceptPageMetadata(page:ReturnType<typeof projectConceptPage>,defaults:GlobalSettings['seo'],origin='https://www.safaricrafters.com'){
  return resolvedSeoMetadata(page.seo,defaults,{origin,path:page.path,title:page.title});
 }

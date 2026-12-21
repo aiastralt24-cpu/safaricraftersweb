@@ -11,7 +11,7 @@ export function projectCustomPage(input:unknown,path:string,context:{locale:stri
  catch(reason){if(reason instanceof Error)throw Error(reason.message.replaceAll('About page','Custom page'));throw reason;}
 }
 export type PublishedCustomPage=ReturnType<typeof projectCustomPage>;
-export function customPageMetadata(page:PublishedCustomPage,defaults:GlobalSettings['seo'],origin='https://safaricrafters.com'){
+export function customPageMetadata(page:PublishedCustomPage,defaults:GlobalSettings['seo'],origin='https://www.safaricrafters.com'){
  return resolvedSeoMetadata(page.seo,defaults,{origin,path:page.path,title:page.title});
 }
 
@@ -21,7 +21,7 @@ export function projectLocalizedCustomPage(input:unknown,path:string,context:Par
  const page=projectEditorialPage(input,context);
  return {...page,path:publicPath,contentPath:path};
 }
-export function localizedCustomPageMetadata(page:ReturnType<typeof projectLocalizedCustomPage>,defaults:GlobalSettings['seo'],origin='https://safaricrafters.com'){
+export function localizedCustomPageMetadata(page:ReturnType<typeof projectLocalizedCustomPage>,defaults:GlobalSettings['seo'],origin='https://www.safaricrafters.com'){
  const metadata=resolvedSeoMetadata(page.seo,defaults,{origin,path:page.path,title:page.title});
  return {...metadata,openGraph:{...metadata.openGraph,locale:page.locale.replace('-','_')}};
 }

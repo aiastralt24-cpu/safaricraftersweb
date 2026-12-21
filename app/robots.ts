@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/api/", "/admin/", "/studio/", "/portal/", "/search"]
     },
-    sitemap: "https://safaricrafters.com/sitemap.xml"
+    sitemap: "https://www.safaricrafters.com/sitemap.xml"
   };
 }

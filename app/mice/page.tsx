@@ -12,7 +12,7 @@ export async function generateMetadata():Promise<Metadata>{
  const published=await loadCmsPage();
  if(!published)return {robots:{index:false,follow:false}};
  const {content:{page},seoDefaults}=published;
- return resolvedSeoMetadata(page.seo,seoDefaults,{origin:'https://safaricrafters.com',path:page.path,title:page.title});
+ return resolvedSeoMetadata(page.seo,seoDefaults,{origin:'https://www.safaricrafters.com',path:page.path,title:page.title});
 }
 export default async function MicePage(){
  if(!usesCmsMice())return <LegacyMicePage/>;

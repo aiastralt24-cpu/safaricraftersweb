@@ -10,11 +10,11 @@ function context(expedition:PublishedExpedition,defaults:GlobalSettings['seo']|u
  return {seo:d.seo,defaults:defaults??{titleTemplate:'%s',description:d.description,indexing:'index' as const,socialImage:d.heroImage??d.image},page:{origin,path:`/photo-expeditions/${d.slug}`,title:d.title}};
 }
 /** Shared resolver preserves website noindex restrictions and avoids duplicate title templates. */
-export function publishedExpeditionMetadata(expedition:PublishedExpedition,defaults?:GlobalSettings['seo'],origin='https://safaricrafters.com'):Metadata{
+export function publishedExpeditionMetadata(expedition:PublishedExpedition,defaults?:GlobalSettings['seo'],origin='https://www.safaricrafters.com'):Metadata{
  const c=context(expedition,defaults,origin);return resolvedSeoMetadata(c.seo,c.defaults,c.page);
 }
 /** Eligibility only; caller must enumerate currently deliverable published expeditions. */
-export function publishedExpeditionSitemapEntry(expedition:PublishedExpedition,defaults?:GlobalSettings['seo'],origin='https://safaricrafters.com'){
+export function publishedExpeditionSitemapEntry(expedition:PublishedExpedition,defaults?:GlobalSettings['seo'],origin='https://www.safaricrafters.com'){
  const c=context(expedition,defaults,origin),resolved=resolveSeoDefaults(c.seo,c.defaults,c.page);
  return resolved.sitemap.value?{url:resolved.canonical.value}:null;
 }

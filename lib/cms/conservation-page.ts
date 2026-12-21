@@ -39,6 +39,6 @@ export async function readPublishedConservationPage(config:ConservationPageConfi
  const input=await config.readPage(config.site,'/conservation-commitment','en');
  return input===null?null:projectConservationPage(input,context);
 }
-export function conservationPageMetadata(page:PublishedConservationPage,defaults:GlobalSettings['seo'],origin='https://safaricrafters.com'){
+export function conservationPageMetadata(page:PublishedConservationPage,defaults:GlobalSettings['seo'],origin='https://www.safaricrafters.com'){
  return resolvedSeoMetadata(page.seo,defaults,{origin,path:page.path,title:page.title});
 }

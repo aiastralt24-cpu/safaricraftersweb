@@ -30,17 +30,17 @@ const localizedContext=cache(async()=>process.env.CMS_LOCALIZED_PAGES_ENABLED===
 const loadBrandSettings=cache(()=>readBrandSettings());
 const legacyMetadata: Metadata = {
   title: {
-    default: "Safari Crafters | Where the wild still breathes freely.",
+    default: "Luxury Wildlife Safaris in India & Africa | Safari Crafters",
     template: "%s | Safari Crafters"
   },
   description:
-    "Ultra-luxury, photography-led private safaris across India, Africa and the wild places between.",
-  metadataBase: new URL("https://safaricrafters.com"),
+    "Private luxury wildlife safaris and photography expeditions in India, Africa and beyond. Tiger, leopard and snow leopard journeys designed around you.",
+  metadataBase: new URL("https://www.safaricrafters.com"),
   openGraph: {
-    title: "Safari Crafters",
+    title: "Luxury Wildlife Safaris in India & Africa | Safari Crafters",
     description:
-      "Private safari journeys, photography tours and editorial field notes shaped by named specialists.",
-    url: "https://safaricrafters.com",
+      "Private luxury wildlife safaris and photography expeditions in India, Africa and beyond. Tiger, leopard and snow leopard journeys designed around you.",
+    url: "https://www.safaricrafters.com",
     siteName: "Safari Crafters",
     type: "website",
     images: [{ url: "/assets/safari-crafters/ranthambhore-tiger-family-restored-v2.png", width: 1261, height: 1261, alt: "Tiger family walking through Ranthambhore" }]
@@ -51,7 +51,7 @@ const legacyMetadata: Metadata = {
 
 export async function generateMetadata():Promise<Metadata>{
   const localized=await localizedContext();
-  if(localized)return {metadataBase:new URL('https://safaricrafters.com')};
+  if(localized)return {metadataBase:new URL('https://www.safaricrafters.com')};
   const [defaults,branding]=await Promise.all([readSeoDefaults(),loadBrandSettings()]);
   const metadata=defaults?rootSeoMetadata(legacyMetadata,defaults):legacyMetadata;
   return branding?brandMetadata(metadata,branding.brand):metadata;
@@ -86,7 +86,7 @@ export default async function RootLayout({
     <html lang="en" data-scroll-behavior="smooth">
       <body>
         <LocalizedDocumentNavigation/>
-        <JsonLd data={branding?publishedOrganizationSchema(branding,"https://safaricrafters.com"):organizationSchema()} />
+        <JsonLd data={branding?publishedOrganizationSchema(branding,"https://www.safaricrafters.com"):organizationSchema()} />
         <a className="skip-link" href="#main">
           Skip to main content
         </a>

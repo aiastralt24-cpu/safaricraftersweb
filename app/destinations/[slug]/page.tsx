@@ -81,13 +81,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const published=await cmsTanzania();
     if(!published)return {robots:{index:false,follow:false}};
     const {content:{page},seoDefaults}=published;
-    return resolvedSeoMetadata(page.seo,seoDefaults,{origin:'https://safaricrafters.com',path:page.path,title:page.title});
+    return resolvedSeoMetadata(page.seo,seoDefaults,{origin:'https://www.safaricrafters.com',path:page.path,title:page.title});
   }
   if(slug==='kenya'&&usesCmsKenya()){
     const published=await cmsKenya();
     if(!published)return {robots:{index:false,follow:false}};
     const {content:{page},seoDefaults}=published;
-    return resolvedSeoMetadata(page.seo,seoDefaults,{origin:'https://safaricrafters.com',path:page.path,title:page.title});
+    return resolvedSeoMetadata(page.seo,seoDefaults,{origin:'https://www.safaricrafters.com',path:page.path,title:page.title});
   }
   if(usesCmsDestination(slug,reservedDestinationSlugs)){
     const destination=await cmsDestination(slug);

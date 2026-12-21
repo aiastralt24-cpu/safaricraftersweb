@@ -80,14 +80,14 @@ export default async function AboutPage() {
                 <h3>Founder</h3>
                 <p>
                   Kairav Engineer is an Executive Director at Astral Limited, an author, and a
-                  wildlife photographer. His long-term work in landscapes such as Ranthambore
+                  wildlife photographer. His long-term work in landscapes such as Ranthambhore
                   and Jawai is shaped by years of observation and an evolving understanding of
                   animal behaviour.
                 </p>
                 <p>
                   His conservation work includes habitat strengthening, water restoration,
                   anti-poaching preparedness and improved infrastructure for forest guards in
-                  landscapes including Ranthambore, Bandhavgarh, Pench, Satpura, Kanha and
+                  landscapes including Ranthambhore, Bandhavgarh, Pench, Satpura, Kanha and
                   Kaziranga.
                 </p>
               </div>

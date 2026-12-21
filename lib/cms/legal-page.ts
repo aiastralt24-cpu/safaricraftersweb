@@ -37,4 +37,4 @@ export function projectLegalPage(input:unknown,path:LegalPath,context:{locale:st
  return {recordId:value.recordId,revisionId:value.revisionId,path,locale:'en' as const,title:parsed.page.title,seo:value.payload.seo??newPageSeo(),sections};
 }
 export type PublishedLegalPage=ReturnType<typeof projectLegalPage>;
-export function legalPageMetadata(page:PublishedLegalPage,defaults:GlobalSettings['seo'],origin='https://safaricrafters.com'){return resolvedSeoMetadata(page.seo,defaults,{origin,path:page.path,title:page.title});}
+export function legalPageMetadata(page:PublishedLegalPage,defaults:GlobalSettings['seo'],origin='https://www.safaricrafters.com'){return resolvedSeoMetadata(page.seo,defaults,{origin,path:page.path,title:page.title});}

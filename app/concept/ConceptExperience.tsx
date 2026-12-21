@@ -51,35 +51,35 @@ const journeyTypeOptions = [
     summary: "Made around you, and the way you like to travel.",
     href: "/journeys",
     image: "/assets/safari-crafters/jawai-leopard-portrait.JPG",
-    alt: "A leopard resting among the granite hills of Jawai"
+    alt: "Leopard resting on the granite hills of Jawai, Rajasthan"
   },
   {
     title: "Photography Tours",
     summary: "Specialist-led departures, with time in the field.",
     href: "/photo-expeditions",
     image: "/assets/safari-crafters/the-pantanal-wetlands-af117fe5.jpg",
-    alt: "A jaguar moving through the Pantanal wetlands"
+    alt: "Jaguar walking through the Pantanal wetlands, Brazil"
   },
   {
     title: "Bespoke Safaris",
     summary: "Private safaris shaped by expert field knowledge.",
     href: "/guided-bespoke-safaris",
     image: "/assets/safari-crafters/laipikia-001e24e7.jpg",
-    alt: "A black leopard in the Laikipia landscape"
+    alt: "Black leopard in Laikipia, Kenya"
   },
   {
     title: "Corporate & MICE",
     summary: "Incentive travel, retreats and considered hospitality.",
     href: "/mice",
     image: "/assets/destinations/kanha/field-photographs/8a6eba1b2e6a.webp",
-    alt: "A safari vehicle travelling through sunlit forest in Kanha"
+    alt: "Safari vehicle driving through sunlit forest in Kanha"
   },
   {
     title: "Private Jet",
     summary: "Seamless connections to far-flung landscapes.",
     href: "/private-aviation",
     image: "/assets/kairamya/private-aviation-hero.jpg",
-    alt: "A private aircraft ready for a safari journey"
+    alt: "Private aircraft ready for a safari journey"
   }
 ];
 
@@ -676,7 +676,7 @@ export function ConceptExperience() {
         <div className="concept-hero-shade" />
         <div className="concept-hero-grid">
           <div className="concept-hero-copy">
-            <h1
+            {homepage ? <h1
               key={heroLines[activeHeroLine].accent}
               className="concept-hero-line"
             >
@@ -685,7 +685,10 @@ export function ConceptExperience() {
               <span className="concept-hero-line-sub">{heroLines[activeHeroLine].rest}</span>
               {" "}
               <span className="concept-hero-line-accent">{heroLines[activeHeroLine].accent}</span>
-            </h1>
+            </h1> : <>
+              <h1 className="concept-hero-seo-title">Private luxury wildlife safaris<br/>in India, Africa &amp; beyond</h1>
+              <p className="concept-hero-brand-line">Where the wild still breathes freely.</p>
+            </>}
             {homepage?.copy ? <p>{homepage.copy}</p> : null}
           </div>
           <div className="concept-hero-dossier" hidden>
@@ -733,7 +736,7 @@ export function ConceptExperience() {
                   onFocus={() => setActiveMenuKey(item.key)}
                   onPointerEnter={() => setActiveMenuKey(item.key)}
                 >
-                  <h2>{item.label}</h2>
+                  <span className="concept-full-menu-title">{item.label}</span>
                   <MoveRight size={24} aria-hidden="true" />
                 </Link>
               ))}
@@ -811,8 +814,8 @@ export function ConceptExperience() {
 
       <section className="concept-journey-types" id="ways-to-journey" aria-labelledby="journey-types-title" data-nav-label="Ways to travel">
         <div className="concept-journey-types-heading">
-          <p className="concept-journey-types-eyebrow">Ways to travel</p>
-          <h2 id="journey-types-title">Travel, <em>shaped around you.</em></h2>
+          <p className="concept-journey-types-eyebrow">Our experiences</p>
+          <h2 id="journey-types-title">Ways to Travel with Safari Crafters</h2>
         </div>
         <div className="concept-journey-types-grid">
           {journeyTypeOptions.map((option, index) => (
@@ -824,7 +827,7 @@ export function ConceptExperience() {
               <Image src={option.image} alt={option.alt} fill sizes="(max-width: 760px) 100vw, 50vw" />
               <span className="concept-journey-type-copy">
                 <span>
-                  <strong>{option.title}</strong>
+                    <h3 className="concept-journey-type-title">{option.title}</h3>
                   <small>{option.summary}</small>
                 </span>
                 <span className="concept-journey-type-arrow" aria-hidden="true"><ArrowUpRight size={19} /></span>
@@ -953,8 +956,8 @@ export function ConceptExperience() {
       {scheduledExpeditions.length ? <section className="concept-field-notes concept-expedition-calendar concept-expedition-board-section" aria-labelledby="expedition-calendar-title" data-nav-label="Photography Tours">
         <div className="concept-field-notes-header">
           <div>
-            <p>Photography Tours</p>
-            <h2 id="expedition-calendar-title">The next group <em className="editorial-accent editorial-accent-light">departures.</em></h2>
+            <p>Fixed-date departures</p>
+            <h2 id="expedition-calendar-title">Upcoming Wildlife Photography Tours</h2>
           </div>
           <Link className="concept-text-link" href="/photo-expeditions">
             View all expeditions <ArrowUpRight size={15} />

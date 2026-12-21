@@ -46,7 +46,7 @@ import {destinationListReader} from '@/lib/cms/published-destination-list';
 import {reservedDestinationSlugs} from '@/lib/cms/destination-reserved-routes';
 import {journeyListReader,readPublishedJourneyList} from '@/lib/cms/published-journey-list';
 import type { MetadataRoute } from "next";
-import { destinations, expeditions, journal, journeys } from "@/lib/data";
+import { destinations, expeditions, getRegionalAtlases, journal, journeys } from "@/lib/data";
 import { storeCategories } from "@/lib/store";
 
 export const dynamic='force-dynamic';
@@ -57,7 +57,7 @@ function sitemapReviewDate(value?:string){
 }
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const seoDefaults=await readSeoDefaults();
-  const base = "https://safaricrafters.com";
+  const base = "https://www.safaricrafters.com";
   const localizedRoutes=localizedPageSitemapItems(await loadLocalizedPageDiscovery(),process.env.CMS_PUBLIC_SITE_ORIGIN??base);
   if(seoDefaults?.indexing==='noindex')return localizedRoutes;
   const staticRoutes = [
@@ -70,7 +70,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/journal",
     "/reviews",
     "/store",
-    ...(!usesCmsConcept()?["/concept"]:[]),
     ...(!usesCmsConservation()?["/conservation-commitment"]:[]),
     ...(!usesCmsAviation()?["/private-aviation"]:[]),
     ...(!usesCmsGuided()?["/guided-bespoke-safaris"]:[]),
@@ -147,6 +146,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...kenyaRoutes,
     ...tanzaniaRoutes,
     ...destinationSitemapItems(destinationItems.filter(item=>(!usesCmsKenya()||item.path!=='/destinations/kenya')&&(!usesCmsTanzania()||item.path!=='/destinations/tanzania')),base),
+    ...getRegionalAtlases().map(atlas=>({url:`${base}/destinations/${atlas.slug}`})),
     ...expeditionRoutes,
     ...expeditionAtlasRoutes,
     ...journalRoutes

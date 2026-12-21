@@ -51,6 +51,6 @@ export async function readPublishedSpecialistPage(config:SpecialistPageConfig|nu
  const profiles=page.sections.some(section=>section.kind==='specialistDirectory')?await readPublishedSpecialists(config.site,context.locale,config.readDirectory):[];
  return {page,profiles};
 }
-export function specialistPageMetadata(page:PublishedSpecialistPage,defaults:GlobalSettings['seo'],origin='https://safaricrafters.com'){
+export function specialistPageMetadata(page:PublishedSpecialistPage,defaults:GlobalSettings['seo'],origin='https://www.safaricrafters.com'){
  return resolvedSeoMetadata(page.seo,defaults,{origin,path:page.path,title:page.title});
 }

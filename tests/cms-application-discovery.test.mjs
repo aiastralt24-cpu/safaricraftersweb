@@ -2,8 +2,8 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {newPageSeo} from '../lib/cms/page-seo.ts';import {loadApplicationDiscovery,applicationSearchItems,applicationSitemapItems} from '../lib/cms/application-discovery.ts';import {filterSiteSearch} from '../lib/site-search.ts';
 const row={recordId:'00000000-0000-4000-8000-000000000001',revisionId:'00000000-0000-4000-8000-000000000002',path:'/applications/example',title:'Example',summary:'Searchable conservation outcome',kind:'application',image:{assetId:'application',alt:'Photo',decorative:false},modifiedAt:'2026-10-29T00:00:00Z',seo:newPageSeo()};
 test('application discovery respects noindex, canonical and sitemap policy without losing search copy',()=>{
- assert.deepEqual(applicationSitemapItems([row]).map(r=>r.url),['https://safaricrafters.com/applications','https://safaricrafters.com/applications/example']);const items=applicationSearchItems([row]);assert.equal(items[0].type,'Application');assert.equal(filterSiteSearch(items,'conservation','Application').length,1);
- for(const seo of [{indexing:'noindex',sitemap:'include'},{canonical:'https://elsewhere.test/example'},{canonical:'https://safaricrafters.com/other'}]){const value={...row,seo:{...row.seo,...seo}};assert.deepEqual(applicationSitemapItems([value]),[]);assert.deepEqual(applicationSearchItems([value]),[]);}
+ assert.deepEqual(applicationSitemapItems([row]).map(r=>r.url),['https://www.safaricrafters.com/applications','https://www.safaricrafters.com/applications/example']);const items=applicationSearchItems([row]);assert.equal(items[0].type,'Application');assert.equal(filterSiteSearch(items,'conservation','Application').length,1);
+ for(const seo of [{indexing:'noindex',sitemap:'include'},{canonical:'https://elsewhere.test/example'},{canonical:'https://www.safaricrafters.com/other'}]){const value={...row,seo:{...row.seo,...seo}};assert.deepEqual(applicationSitemapItems([value]),[]);assert.deepEqual(applicationSearchItems([value]),[]);}
  const excluded={...row,seo:{...row.seo,sitemap:'exclude'}};assert.deepEqual(applicationSitemapItems([excluded]),[]);assert.equal(applicationSearchItems([excluded]).length,1);
  const defaults={titleTemplate:'%s',description:'',indexing:'noindex'};assert.deepEqual(applicationSearchItems([row],defaults),[]);assert.deepEqual(applicationSitemapItems([row],defaults),[]);assert.deepEqual(applicationSitemapItems([]),[]);
 });
@@ -20,7 +20,7 @@ test('classified discovery lists both kinds and rejects duplicate identities',as
  const fetcher=async(url,init)=>Response.json(JSON.parse(init.body).p_kind==='industry'?[industry]:[row]);
  const rows=await loadApplicationDiscovery(env,fetcher);assert.equal(rows.length,2);
  assert.deepEqual(applicationSearchItems(rows).map(r=>r.detail),['Application','Industry']);
- assert.deepEqual(applicationSitemapItems(rows).map(r=>r.url),['https://safaricrafters.com/applications','https://safaricrafters.com/industries','https://safaricrafters.com/applications/example','https://safaricrafters.com/industries/example']);
+ assert.deepEqual(applicationSitemapItems(rows).map(r=>r.url),['https://www.safaricrafters.com/applications','https://www.safaricrafters.com/industries','https://www.safaricrafters.com/applications/example','https://www.safaricrafters.com/industries/example']);
  await assert.rejects(()=>loadApplicationDiscovery(env,async(url,init)=>Response.json(JSON.parse(init.body).p_kind==='industry'?[{...industry,recordId:row.recordId}]:[row])),/Duplicate/);
  await assert.rejects(()=>loadApplicationDiscovery(env,async()=>new Response('unavailable',{status:503})));
 });
