@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { Inbox, LogOut, RefreshCw, Search } from "lucide-react";
+import { Download, Inbox, LogOut, RefreshCw, Search } from "lucide-react";
 import { ADMIN_SESSION_COOKIE, isValidAdminSession } from "@/lib/admin-auth";
 import { enquiryStatus, getEnquiries, payloadText, type EnquiryRecord } from "@/lib/enquiries";
 import "../../simple.css";
@@ -72,6 +72,7 @@ export default async function EnquiriesPage({ searchParams }: { searchParams: Pr
         <section className="enquiries-overview">
           <div><h1>Enquiries</h1><p>Guest briefs submitted through Safari Crafters.</p></div>
           <dl><div><dt>Total shown</dt><dd>{enquiries.length}</dd></div><div><dt>New</dt><dd>{counts.new || 0}</dd></div><div><dt>Contacted</dt><dd>{counts.contacted || 0}</dd></div></dl>
+          <a className="button button-solid" href="/api/admin/enquiries/export" download><Download size={17} aria-hidden="true" /> Export all leads (CSV)</a>
         </section>
         <form className="enquiry-filters" method="get">
           <label><Search size={18} /><span className="sr-only">Search enquiries</span><input name="q" defaultValue={params.q} placeholder="Search guest, reference, email or region" /></label>
