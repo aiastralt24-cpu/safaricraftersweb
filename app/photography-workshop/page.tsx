@@ -90,7 +90,8 @@ export default async function PhotographyWorkshopPage(){
      <div className="workshop-session-info">
       <p className="workshop-eyebrow">Two-day photography seminar · {session.capacity} seats</p>
       <h3>With {session.instructor}</h3>
-      <p><strong>{formatFee(session.price)}</strong> for both days<br/>{session.venue ?? "Venue to be announced"}</p>
+      <p>{session.venue ?? "Venue to be announced"}</p>
+      {status!=="open" && <p>{formatFee(session.price)} for both days</p>}
      </div>
      {status==="open"?<Booking session={session}/>:<div>
       {status==="sold-out" && <p>Sold out</p>}

@@ -2,7 +2,7 @@
 
 import {useState} from "react";
 import {ArrowRight} from "lucide-react";
-import {formatFee,type WorkshopSession} from "./sessions";
+import type {WorkshopSession} from "./sessions";
 
 export default function Booking({session}:{session:WorkshopSession}) {
   const [quantity,setQuantity]=useState(1);
@@ -32,9 +32,12 @@ export default function Booking({session}:{session:WorkshopSession}) {
     <label>Seats <select disabled={busy} value={quantity} onChange={event=>{setQuantity(Number(event.target.value));setError("");}}>
       {Array.from({length:session.capacity},(_,index)=><option key={index}>{index+1}</option>)}
     </select></label>
-    <output aria-live="polite">{formatFee(quantity*session.price)}</output>
+    <output aria-live="polite" aria-label="Total including GST">
+      <strong>₹{(quantity*session.price).toLocaleString("en-IN")}</strong>
+      <span>Including GST</span>
+    </output>
     <button type="button" className="workshop-button" disabled={busy} onClick={checkout}>
-      {busy?"Checking seats…":"Pay with Shopify"} <ArrowRight size={17}/>
+      {busy?"Checking seats…":"Book Now"} <ArrowRight size={17}/>
     </button>
     {error && <p role="alert">{error} <a href="#enquire">Contact us</a></p>}
   </div>;
