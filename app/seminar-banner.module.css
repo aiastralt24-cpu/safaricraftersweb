@@ -1,0 +1,75 @@
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: calc(9px + env(safe-area-inset-top, 0px)) 20px 9px;
+  background: #e2c58d;
+  color: #18241c;
+}
+.copy {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.title {
+  font-family: var(--font-display);
+  font-size: 20px;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+}
+.details {
+  border-left: 1px solid #18241c50;
+  padding-left: 20px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.book {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 36px;
+  padding: 0 16px;
+  margin-left: 8px;
+  background: #18241c;
+  color: #fffaf0;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.book:hover { background: #344638; }
+.book:focus-visible { outline: 2px solid #18241c; outline-offset: 3px; }
+
+/* Anchor the initial navigation to the photo as the announcement scrolls away. */
+.banner + :global(.concept-page) { position: relative; }
+.banner + :global(.concept-page) > :global(.concept-hero-nav:not(.is-scrolled)),
+.banner + :global(.cms-homepage) > :global(.site-header:not(.is-scrolled)) {
+  position: absolute;
+  top: 0;
+}
+@media (max-width: 880px) {
+  .copy { flex-direction: column; align-items: flex-start; gap: 4px; }
+  .details { border: 0; padding: 0; font-size: 12px; }
+}
+@media (max-width: 580px) {
+  .banner { justify-content: space-between; gap: 8px; padding-inline: 16px; }
+  .camera, .mentor { display: none; }
+  .title { font-size: 19px; }
+  .details { font-size: clamp(10px, 3vw, 12px); }
+  .book { margin: 0; min-height: 40px; gap: 5px; padding-inline: 11px; }
+}
+
+.banner + :global(.concept-page) > :global(.concept-hero) {
+  height: calc(100dvh - 54px - env(safe-area-inset-top, 0px));
+  min-height: 560px;
+}
+@media (max-width: 880px) {
+  .banner + :global(.concept-page) > :global(.concept-hero) {
+    height: calc(100dvh - 64px - env(safe-area-inset-top, 0px));
+  }
+  .banner + :global(.concept-page) :global(.concept-hero-grid) {
+    padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px));
+  }
+}

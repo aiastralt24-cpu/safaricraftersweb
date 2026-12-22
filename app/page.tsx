@@ -1,3 +1,7 @@
+import Link from "next/link";
+import {ArrowUpRight, Camera} from "lucide-react";
+import {ahmedabadSession as seminar} from "./photography-workshop/sessions";
+import styles from "./seminar-banner.module.css";
 import {cache} from 'react';
 import {CmsHomepage} from '@/components/CmsHomepage';
 import {readPublishedHomepage} from '@/lib/cms/published-homepage';
@@ -11,7 +15,20 @@ import "./concept/concept-harmony.css";
 const loadHomepage=cache(()=>readPublishedHomepage());
 export default async function HomePage() {
   const published=await loadHomepage();
-  return published?<CmsHomepage content={published.content} header={published.header}/>:<ConceptExperience />;
+  const home = published ? <CmsHomepage content={published.content} header={published.header}/> : <ConceptExperience />;
+  if (Date.now() >= Date.parse("2027-01-16T00:00:00+05:30")) return home;
+
+  return <>
+    <aside className={styles.banner} aria-label="Upcoming photography seminar">
+      <Camera className={styles.camera} size={20} strokeWidth={1.6} aria-hidden="true"/>
+      <div className={styles.copy}>
+        <span className={styles.title}>Photography Seminar<span className={styles.mentor}> with {seminar.instructor}</span></span>
+        <span className={styles.details}>{seminar.city} · {seminar.dates}</span>
+      </div>
+      <Link className={styles.book} href="/photography-workshop">Book Now <ArrowUpRight size={15} aria-hidden="true"/></Link>
+    </aside>
+    {home}
+  </>;
 }
 export async function generateMetadata():Promise<Metadata>{
   const published=await loadHomepage();
