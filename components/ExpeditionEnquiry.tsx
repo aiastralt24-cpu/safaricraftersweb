@@ -92,13 +92,13 @@ export function ExpeditionEnquiry({ title, slug, departure, mentor, region, depa
         <p>Leave your details. Our team will help with availability and the next steps.</p>
         <dl className="expedition-selection" aria-label={isWorkshop ? "Selected workshop details" : "Selected expedition details"}>
           <div><dt>{isWorkshop ? "Workshop" : "Expedition"}</dt><dd>{title}</dd></div>
-          {!isWorkshop && selectedDeparture ? <div><dt>Departure</dt><dd>{selectedDeparture}</dd></div> : null}
+          {selectedDeparture ? <div><dt>{isWorkshop ? "Dates" : "Departure"}</dt><dd>{selectedDeparture}</dd></div> : null}
           <div><dt>{isWorkshop ? "Hosted by" : "Led by"}</dt><dd>{mentor}</dd></div>
         </dl>
       </div>
       <form method="post" action="/api/enquiry" onSubmit={submit}><EnquiryHoneypot />
         {departureOptions.length > 1 && <label className="wide">Preferred departure<select value={selectedDeparture} onChange={event=>setSelectedDeparture(event.target.value)}>{departureOptions.map(date=><option key={date}>{date}</option>)}</select></label>}
-        {isWorkshop && <label className="wide">Preferred city<input name="city" autoComplete="address-level2" placeholder="Tell us where you would like to attend" /></label>}
+        {isWorkshop && <label className="wide">Your city<input name="city" autoComplete="address-level2" placeholder="Where do you live?" /></label>}
         <label>Name<input name="name" autoComplete="name" required /></label>
         <label>Email<input name="email" type="email" inputMode="email" autoComplete="email" required /></label>
         <label>WhatsApp / phone<input name="phone" type="tel" inputMode="tel" autoComplete="tel" required minLength={7} maxLength={60} /></label>

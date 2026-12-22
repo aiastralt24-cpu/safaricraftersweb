@@ -1,22 +1,31 @@
 /**
- * Add confirmed workshop sessions here. `shopifyHandle` must be the handle of
+ * Add confirmed workshop sessions here. `productHandle` must be the handle of
  * a published Shopify product with the correct price and tracked seat stock.
- * The page falls back to an interest enquiry until a session is configured.
+ * The page falls back to an interest enquiry until a product is configured.
  */
 export type WorkshopSession={
   id:string;
   city:string;
   dates:string;
-  venue:string;
-  productHandle?:string;
+  instructor:string;
+  price:number;
+  capacity:number;
+  venue?:string;
+  productHandle:string;
 };
 
-export const workshopSessions:WorkshopSession[]=[];
+export const ahmedabadSession:WorkshopSession={
+  id:"ahmedabad-2027-01-16",
+  city:"Ahmedabad",
+  dates:"16–17 January 2027",
+  instructor:"Trikansh Sharma",
+  price:8999,
+  capacity:30,
+  productHandle:"photography-seminar-ahmedabad-january-2027",
+};
 
-const configuredStoreDomain=process.env.SHOPIFY_STORE_DOMAIN??"m3fpxb-r1.myshopify.com";
-const storeDomain=/^[a-z0-9][a-z0-9.-]*$/i.test(configuredStoreDomain)?configuredStoreDomain:"m3fpxb-r1.myshopify.com";
+export const workshopSessions:WorkshopSession[]=[ahmedabadSession];
 
-export function shopifyWorkshopProductUrl(handle:string){
-  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(handle))return undefined;
-  return `https://${storeDomain}/products/${handle}`;
+export function formatFee(amount:number){
+  return `₹${amount.toLocaleString("en-IN")} including GST`;
 }

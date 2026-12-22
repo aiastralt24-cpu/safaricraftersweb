@@ -6,14 +6,18 @@ import {expeditions} from "@/lib/data";
 import {ExpeditionEnquiry} from "@/components/ExpeditionEnquiry";
 import {JsonLd} from "@/components/JsonLd";
 import {breadcrumbSchema} from "@/lib/structured-data";
-import {shopifyWorkshopProductUrl,workshopSessions} from "./sessions";
+import {ahmedabadSession as seminar,formatFee,workshopSessions} from "./sessions";
+import {workshopAvailability} from "@/lib/workshop-checkout";
+import Booking from "./Booking";
 import "./workshop.css";
 
+const description=`Join ${seminar.instructor} in ${seminar.city} on ${seminar.dates} for a two-day photography seminar covering exposure, focus and composition. ${formatFee(seminar.price)}.`;
+
 export const metadata:Metadata={
-  title:"Photography Workshop | Fundamentals of Photography",
-  description:"Join a two day photography workshop by Crafters Class. Understand camera settings, exposure, lenses, focus and composition through visual, structured learning.",
+  title:`Photography Workshop in ${seminar.city} | ${seminar.dates}`,
+  description,
   alternates:{canonical:"/photography-workshop"},
-  openGraph:{title:"Fundamentals of Photography | Crafters Class",description:"A two day classroom photography workshop exploring the art and science behind making photographs.",url:"/photography-workshop"}
+  openGraph:{title:`Photography seminar with ${seminar.instructor} in ${seminar.city}`,description,url:"/photography-workshop"}
 };
 
 const curriculum=[
@@ -30,21 +34,31 @@ const faqs=[
   ["Can experienced photographers attend?","Yes. Revisiting the fundamentals can help strengthen understanding and reveal gaps, whatever your experience level."],
   ["Should I bring my own camera?","We recommend bringing a DSLR or mirrorless camera with its battery and memory card. If you do not own one, ask us about rental options."],
   ["Is the workshop theoretical or practical?","It combines explanations, camera demonstrations, photographic examples and discussion. The emphasis is on connecting camera decisions to the images they create."],
-  ["Where and when does it happen?","Sessions are announced by city. Send an enquiry to hear about upcoming dates; registration and payment details will be shared once a session is confirmed."],
-  ["What are the price and cancellation terms?","These depend on the confirmed session. We will share the full price, venue and cancellation terms before asking you to pay."],
+  ["Where and when is the seminar?",`Join ${seminar.instructor} in ${seminar.city} on ${seminar.dates}. ${seminar.venue ?? "The exact venue will be announced soon."}`],
+  ["How much does it cost?",`The fee is ${formatFee(seminar.price)} for both days. Contact us for cancellation terms before booking.`],
 ];
 
 const heroImage=expeditions.find(item=>item.slug.includes("kanha"))?.image??expeditions[0].image;
 
-export default function PhotographyWorkshopPage(){
+export default async function PhotographyWorkshopPage(){
+ const sessions=await Promise.all(workshopSessions.map(async session=>({
+   session,
+   status:await workshopAvailability(session).then(result=>result.status).catch(()=>"unavailable" as const)
+ })));
+ const open=sessions.some(item=>item.status==="open");
  return <main className="photography-workshop">
   <JsonLd data={breadcrumbSchema([{name:"Home",path:"/"},{name:"Photography Workshop",path:"/photography-workshop"}])}/>
   <section className="workshop-hero">
    <div className="workshop-hero-inner">
     <p className="workshop-eyebrow">Crafters Class by Safari Crafters</p>
     <h1>Fundamentals<br/><em>of Photography</em></h1>
-    <p className="workshop-hero-copy">A two day photography workshop to understand your camera and build confidence with exposure, focus and composition.</p>
-    <div className="workshop-hero-actions"><a className="workshop-button" href="#upcoming">Explore upcoming workshops <ArrowRight size={17}/></a><a className="workshop-secondary-link" href="#enquire">Register your interest</a></div>
+    <p className="workshop-event">{seminar.city} · {seminar.dates}</p>
+    <p className="workshop-hero-copy">Join <strong>{seminar.instructor}</strong> for a two-day photography seminar. Learn how to control exposure, choose where to focus and compose a stronger photograph.</p>
+    <p className="workshop-fee">{formatFee(seminar.price)}</p>
+    <div className="workshop-hero-actions">
+     <a className="workshop-button" href="#upcoming">{open?"Book your seat":"Seminar details"} <ArrowRight size={17}/></a>
+     <a className="workshop-secondary-link" href="#enquire">{open?"Ask a question":"Register your interest"}</a>
+    </div>
    </div>
    <div className="workshop-hero-visual"><Image className="workshop-hero-image" src={heroImage.src} alt={heroImage.alt} fill priority sizes="(max-width: 760px) 100vw, 48vw"/></div>
   </section>
@@ -68,10 +82,26 @@ export default function PhotographyWorkshopPage(){
 
   <section className="workshop-photographs"><div className="workshop-photo-frame"><Image src={heroImage.src} alt="Tiger in the forest, an example of wildlife photography" fill sizes="(max-width: 760px) 100vw, 55vw"/></div><div className="workshop-photo-copy"><p className="workshop-eyebrow">A more connected way to learn</p><h2>Learn through photographs.</h2><p>Use real images to see how shutter speed, aperture, focal length and composition shape the final photograph. Learn the why behind each choice, discuss it with mentors and leave with a stronger foundation for making your own decisions.</p><div className="workshop-teaching-points"><span>Real photographs</span><span>Questions welcome</span><span>Learn the why</span></div></div></section>
 
-  <section className="workshop-sessions" id="upcoming"><header><div><p className="workshop-eyebrow">Upcoming workshops</p><h2>Find a class near you.</h2></div><p>Two days · Classroom workshop<br/>Dates announced by city.</p></header>{workshopSessions.length?workshopSessions.map(session=>{const productUrl=session.productHandle?shopifyWorkshopProductUrl(session.productHandle):undefined;return <article className="workshop-session-card" key={session.id}><div className="workshop-session-date"><span>{session.city}</span><strong>{session.dates}</strong></div><div className="workshop-session-info"><p className="workshop-eyebrow">Fundamentals of Photography · Two days</p><h3>{session.city} classroom workshop</h3><p>{session.venue}</p></div>{productUrl?<a className="workshop-button" href={productUrl} target="_blank" rel="noopener noreferrer">Book through Shopify <ArrowRight size={17}/></a>:<a className="workshop-button" href="#enquire">Ask about this session <ArrowRight size={17}/></a>}</article>}):<article className="workshop-session-card"><div className="workshop-session-date"><span>Next sessions</span><strong>Coming<br/>soon</strong></div><div className="workshop-session-info"><h3>New classroom sessions are being planned.</h3><p>Tell us your city and we’ll share confirmed dates, venue and price when registration opens.</p></div><a className="workshop-button" href="#enquire">Register interest <ArrowRight size={17}/></a></article>}<p className="workshop-session-note">Confirmed sessions link to their Shopify product for payment. Price, seat availability and cancellation terms are shown before checkout.</p></section>
+  <section className="workshop-sessions" id="upcoming">
+   <header><div><p className="workshop-eyebrow">Upcoming workshops</p><h2>Fundamentals of Photography</h2></div></header>
+   {sessions.map(({session,status})=>{
+    return <article className="workshop-session-card" key={session.id}>
+     <div className="workshop-session-date"><span>{session.city}</span><strong>{session.dates}</strong></div>
+     <div className="workshop-session-info">
+      <p className="workshop-eyebrow">Two-day photography seminar · {session.capacity} seats</p>
+      <h3>With {session.instructor}</h3>
+      <p><strong>{formatFee(session.price)}</strong> for both days<br/>{session.venue ?? "Venue to be announced"}</p>
+     </div>
+     {status==="open"?<Booking session={session}/>:<div>
+      {status==="sold-out" && <p>Sold out</p>}
+      <a className="workshop-button" href="#enquire">Register your interest <ArrowRight size={17}/></a>
+     </div>}
+    </article>
+   })}
+  </section>
 
   <section className="workshop-faq"><div className="workshop-faq-heading"><p className="workshop-eyebrow">Good to know</p><h2>Common<br/>questions.</h2><p>Need more detail? Send us a note.</p><Link href="#enquire">Ask a question <ArrowRight size={16}/></Link></div><div className="workshop-faq-list">{faqs.map(([question,answer])=><details key={question}><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</div></section>
 
-  <div id="enquire" className="workshop-enquiry"><ExpeditionEnquiry title="Fundamentals of Photography workshop" slug="fundamentals-of-photography" mentor="Crafters Class photography mentors" region="Classroom workshop" kind="workshop"/></div>
+  <div id="enquire" className="workshop-enquiry"><ExpeditionEnquiry title={`Fundamentals of Photography · ${seminar.city}`} departure={seminar.dates} slug="fundamentals-of-photography" mentor={seminar.instructor} region={seminar.city} kind="workshop"/></div>
  </main>;
 }

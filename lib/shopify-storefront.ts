@@ -7,7 +7,7 @@ type ShopifyGraphQLResponse<T> = {
   errors?: Array<{ message: string }>;
 };
 
-async function shopifyRequest<T>(query: string, variables?: Record<string, unknown>) {
+export async function shopifyRequest<T>(query: string, variables?: Record<string, unknown>) {
   const token = process.env.SHOPIFY_STOREFRONT_ACCESS_TOKEN;
   const headers: HeadersInit = { "Content-Type": "application/json" };
 
@@ -17,6 +17,7 @@ async function shopifyRequest<T>(query: string, variables?: Record<string, unkno
     method: "POST",
     headers,
     body: JSON.stringify({ query, variables }),
+    signal: AbortSignal.timeout(10000),
     cache: "no-store"
   });
 
