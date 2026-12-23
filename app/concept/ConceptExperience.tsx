@@ -469,11 +469,11 @@ export function ConceptExperience() {
 
   useEffect(() => {
     if (heroLines.length < 2) return;
-    const staticHero = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 720px)");
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let interval: number | undefined;
     const syncRotation = () => {
       window.clearInterval(interval);
-      if (staticHero.matches) {
+      if (reducedMotion.matches) {
         setActiveHeroLine(0);
         return;
       }
@@ -482,9 +482,9 @@ export function ConceptExperience() {
       }, 6200);
     };
     syncRotation();
-    staticHero.addEventListener("change", syncRotation);
+    reducedMotion.addEventListener("change", syncRotation);
     return () => {
-      staticHero.removeEventListener("change", syncRotation);
+      reducedMotion.removeEventListener("change", syncRotation);
       window.clearInterval(interval);
     };
   }, []);
@@ -684,7 +684,7 @@ export function ConceptExperience() {
           <div className="concept-hero-copy">
             <HeroLine
               key={activeHeroLine}
-              className="concept-hero-line"
+              className={heroLines[activeHeroLine].lead.length > 16 ? "concept-hero-line is-long" : "concept-hero-line"}
             >
               <span className="concept-hero-line-main">{heroLines[activeHeroLine].lead}</span>
               <br />

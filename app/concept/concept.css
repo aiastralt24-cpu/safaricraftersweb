@@ -2566,14 +2566,6 @@ body:has(.concept-page) .site-header {
     min-height: 100svh;
   }
 
-  .concept-hero-line,
-  .concept-hero-line-main,
-  .concept-hero-line-sub,
-  .concept-hero-line-accent {
-    animation: none;
-    will-change: auto;
-  }
-
   .concept-hero-nav {
     grid-template-columns: auto 1fr auto;
     gap: 14px;
@@ -5439,7 +5431,11 @@ body:has(.concept-page) .site-header {
   }
 
   .concept-hero-copy div.concept-hero-line {
-    font-size: clamp(2.6rem, 12vw, 4rem);
+    font-size: min(12vw, 4rem);
+  }
+
+  .concept-hero-copy div.concept-hero-line.is-long {
+    font-size: min(calc((100vw - 40px) / 9.6), 4rem);
   }
 
   .concept-hero-copy h1.concept-hero-seo-title {
