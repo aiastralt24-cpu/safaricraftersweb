@@ -417,6 +417,7 @@ export function ConceptExperience() {
   const [navSection, setNavSection] = useState("The wild, considered");
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeHeroLine, setActiveHeroLine] = useState(0);
+  const HeroLine = homepage ? "h1" : "div";
   const [activeDestinationIndex, setActiveDestinationIndex] = useState(0);
   const [expeditionFilter, setExpeditionFilter] = useState("India");
   const [activeExpeditionSlug, setActiveExpeditionSlug] = useState(expeditions[0].slug);
@@ -467,18 +468,23 @@ export function ConceptExperience() {
   }, []);
 
   useEffect(() => {
-    if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      window.matchMedia("(max-width: 720px)").matches
-    ) {
-      return;
-    }
-
-    const interval = window.setInterval(() => {
-      setActiveHeroLine((current) => (current + 1) % heroLines.length);
-    }, 6200);
-
+    if (heroLines.length < 2) return;
+    const staticHero = window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 720px)");
+    let interval: number | undefined;
+    const syncRotation = () => {
+      window.clearInterval(interval);
+      if (staticHero.matches) {
+        setActiveHeroLine(0);
+        return;
+      }
+      interval = window.setInterval(() => {
+        setActiveHeroLine((current) => (current + 1) % heroLines.length);
+      }, 6200);
+    };
+    syncRotation();
+    staticHero.addEventListener("change", syncRotation);
     return () => {
+      staticHero.removeEventListener("change", syncRotation);
       window.clearInterval(interval);
     };
   }, []);
@@ -676,8 +682,8 @@ export function ConceptExperience() {
         <div className="concept-hero-shade" />
         <div className="concept-hero-grid">
           <div className="concept-hero-copy">
-            {homepage ? <h1
-              key={heroLines[activeHeroLine].accent}
+            <HeroLine
+              key={activeHeroLine}
               className="concept-hero-line"
             >
               <span className="concept-hero-line-main">{heroLines[activeHeroLine].lead}</span>
@@ -685,10 +691,10 @@ export function ConceptExperience() {
               <span className="concept-hero-line-sub">{heroLines[activeHeroLine].rest}</span>
               {" "}
               <span className="concept-hero-line-accent">{heroLines[activeHeroLine].accent}</span>
-            </h1> : <>
-              <h1 className="concept-hero-seo-title">Private luxury wildlife safaris<br/>in India, Africa &amp; beyond</h1>
-              <p className="concept-hero-brand-line">Where the wild still breathes freely.</p>
-            </>}
+            </HeroLine>
+            {!homepage && (
+              <h1 className="concept-hero-seo-title">Private luxury wildlife safaris in India, Africa &amp; beyond</h1>
+            )}
             {homepage?.copy ? <p>{homepage.copy}</p> : null}
           </div>
           <div className="concept-hero-dossier" hidden>
